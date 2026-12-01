@@ -4612,13 +4612,21 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
 }
 
 .pnt-shot-card,
+.evo-shot-card,
+.pnt-shot-card *,
+.evo-shot-card *,
+.smooth-lightbox,
+.smooth-lightbox * {
+    cursor: none !important;
+}
+
+.pnt-shot-card,
 .evo-shot-card {
     position: relative !important;
     z-index: 15 !important;
     pointer-events: auto !important;
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent;
-    cursor: pointer !important;
 }
 
 .pnt-shot-card *,
