@@ -305,6 +305,13 @@ const mainWrapper = document.querySelector('.zoom-wrapper');
 if (cursor) cursor.style.zIndex = '2000000';
 
 let mouse = { x: -1000, y: -1000 };
+let gridParallax = { x: 0, y: 0 };
+
+// Обновляем координаты для подсветки ячеек сетки
+document.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
 
 function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 window.addEventListener('resize', resize); resize();
@@ -315,12 +322,25 @@ function drawGrid() {
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--current-accent').trim() || '#00ffd8';
     ctx.strokeStyle = accent;
     ctx.lineWidth = 0.5;
-    for (let x = 0; x < canvas.width; x += size) {
-        for (let y = 0; y < canvas.height; y += size) {
-            const dist = Math.hypot(x - mouse.x, y - mouse.y);
+
+    // Сетка плавно плывёт в противоположную сторону от курсора (эффект глубокого фона)
+    const targetGridX = mouse.x > -500 ? -(mouse.x - canvas.width / 2) * 0.035 : 0;
+    const targetGridY = mouse.y > -500 ? -(mouse.y - canvas.height / 2) * 0.035 : 0;
+
+    // Медленная, тягучая инерция (0.04 — плавнее, чем у карточек)
+    gridParallax.x += (targetGridX - gridParallax.x) * 0.04;
+    gridParallax.y += (targetGridY - gridParallax.y) * 0.04;
+
+    // Рисуем с запасом (-size .. +size), чтобы при сдвиге по краям экрана не появлялись пустые полосы
+    for (let x = -size; x < canvas.width + size; x += size) {
+        for (let y = -size; y < canvas.height + size; y += size) {
+            const drawX = x + gridParallax.x;
+            const drawY = y + gridParallax.y;
+
+            const dist = Math.hypot(drawX + size / 2 - mouse.x, drawY + size / 2 - mouse.y);
             const offset = Math.max(0, 10 - dist / 30);
             ctx.globalAlpha = offset > 0 ? 0.5 : 0.12;
-            ctx.strokeRect(x - offset/2, y - offset/2, size + offset, size + offset);
+            ctx.strokeRect(drawX - offset / 2, drawY - offset / 2, size + offset, size + offset);
         }
     }
     requestAnimationFrame(drawGrid);
@@ -580,21 +600,26 @@ function setNewYearMode(enable, persist = true) {
     isNewYearActive = Boolean(enable);
     const toggleBtn = document.getElementById('ny-toggle');
     const mainLogo = document.getElementById('logo-main');
+    const cornerBase = document.querySelector('#home-corner-logo .home-logo-base');
 
     if (isNewYearActive) {
         document.body.classList.add('ny-mode');
         if (toggleBtn) toggleBtn.classList.add('active');
         if (mainLogo) mainLogo.style.backgroundImage = "url('EV_New Year LOGO SAS.png')";
+        if (cornerBase) cornerBase.style.backgroundImage = "url('EV_New Year LOGO SAS.png')";
         buildGarland();
         startSnowfall();
     } else {
         document.body.classList.remove('ny-mode');
         if (toggleBtn) toggleBtn.classList.remove('active');
         document.querySelectorAll('.ny-card-garland').forEach(el => el.remove());
-        if (mainLogo) {
-            const isRed = document.body.classList.contains('red-mode');
-            mainLogo.style.backgroundImage = isRed ? '' : "url('EV_Dark_2k.png')";
-        }
+
+        const isRed = document.body.classList.contains('red-mode');
+        const currentLogoUrl = isRed ? "url('Project_Night_Icon.png')" : "url('EV_Dark_2k.png')";
+
+        if (mainLogo) mainLogo.style.backgroundImage = currentLogoUrl;
+        if (cornerBase) cornerBase.style.backgroundImage = currentLogoUrl;
+
         if (snowAnimationId) {
             cancelAnimationFrame(snowAnimationId);
             snowAnimationId = null;
@@ -810,18 +835,24 @@ attachUIEffects();
             }
         };
 
+        const logoImages = {
+            aqua: {
+                normal: 'EV_Dark_2k.png',
+                glitch: 'EV_Dark_2k_ERR.png'
+            },
+            red: {
+                normal: 'Project_Night_Icon.png',
+                glitch: 'Project_Night_Icon_ERR.png'
+            }
+        };
+
         // НАСТРОЙКИ ПОЗИЦИОНИРОВАНИЯ
         cursor.style.zIndex = '2000000';
         cursor.style.pointerEvents = 'none';
         cursor.style.position = 'fixed';
         cursor.style.width = '32px'; 
         cursor.style.height = '32px';
-        
-        /** * ВАЖНО: Убираем translate(-50%, -50%), чтобы верхний левый угол картинки 
-         * совпадал с координатами курсора (clientX, clientY).
-         */
         cursor.style.transform = 'translate(0, 0)'; 
-        
         cursor.style.backgroundSize = 'contain';
         cursor.style.backgroundRepeat = 'no-repeat';
         cursor.style.display = 'block';
@@ -833,45 +864,105 @@ attachUIEffects();
             cursor.style.backgroundImage = `url('${imgUrl}')`;
         };
 
-        // Слежение за мышью
+        const updateMainLogo = () => {
+            const isRed = document.body.classList.contains('red-mode');
+            const logos = isRed ? logoImages.red : logoImages.aqua;
+
+            const mainLogo = document.getElementById('logo-main');
+            const glitchLogo = document.getElementById('logo-err');
+            const cornerBase = document.querySelector('#home-corner-logo .home-logo-base');
+            const cornerGlitch = document.querySelector('#home-corner-logo .home-logo-glitch');
+
+            if (mainLogo && !document.body.classList.contains('ny-mode')) {
+                mainLogo.style.backgroundImage = `url('${logos.normal}')`;
+            }
+            if (glitchLogo) {
+                glitchLogo.style.backgroundImage = `url('${logos.glitch}')`;
+            }
+            if (cornerBase && !document.body.classList.contains('ny-mode')) {
+                cornerBase.style.backgroundImage = `url('${logos.normal}')`;
+            }
+            if (cornerGlitch) {
+                cornerGlitch.style.backgroundImage = `url('${logos.glitch}')`;
+            }
+        };
+
+        let targetMouseX = window.innerWidth / 2;
+        let targetMouseY = window.innerHeight / 2;
+        const layerStates = new WeakMap();
+
+        // Слежение за мышью (обновляем только координаты)
         document.addEventListener('mousemove', (e) => {
-            requestAnimationFrame(() => {
-                // Теперь координаты устанавливаются точно по кончику курсора
-                cursor.style.left = `${e.clientX}px`;
-                cursor.style.top = `${e.clientY}px`;
-            });
+            targetMouseX = e.clientX;
+            targetMouseY = e.clientY;
+
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
 
             document.documentElement.style.setProperty('--cursor-x', e.clientX + 'px');
             document.documentElement.style.setProperty('--cursor-y', e.clientY + 'px');
-            
-            // Логика параллакса слоев
-            document.querySelectorAll('.parallax-layer').forEach(layer => {
-                const str = layer.getAttribute('data-strength');
-                if (!str) return;
-                
-                const transX = (e.clientX - window.innerWidth / 2) / str;
-                const transY = (e.clientY - window.innerHeight / 2) / str;
+        });
 
-                if (layer.classList.contains('card')) {
-                    if (layer.matches(':hover')) {
-                        const rect = layer.getBoundingClientRect();
-                        const rotateY = (e.clientX - (rect.left + rect.width / 2)) / 25; 
-                        const rotateX = ((rect.top + rect.height / 2) - e.clientY) / 25;
-                        layer.style.transform = `translate3d(${transX}px, ${transY}px, 0) scale(1.03) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                    } else {
-                        layer.style.transform = `translate3d(${transX}px, ${transY}px, 0) scale(1) rotateX(0deg) rotateY(0deg)`;
-                    }
+        // Плавная инерция (задержка) + аккуратный 2.5D-поворот карточек
+        function animateParallaxLayers() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            document.querySelectorAll('.parallax-layer').forEach(layer => {
+                const str = parseFloat(layer.getAttribute('data-strength'));
+                if (!str) return;
+
+                if (!layerStates.has(layer)) {
+                    layerStates.set(layer, {
+                        tx: 0, ty: 0,
+                        rx: 0, ry: 0,
+                        scale: 1
+                    });
+                }
+                const state = layerStates.get(layer);
+
+                const isCard = layer.classList.contains('card');
+                const moveBoost = isCard ? 3.2 : 0.8;
+                const targetTx = ((targetMouseX - centerX) / str) * moveBoost;
+                const targetTy = ((targetMouseY - centerY) / str) * moveBoost;
+
+                let targetRx = 0;
+                let targetRy = 0;
+                let targetScale = 1;
+
+                if (isCard && layer.matches(':hover')) {
+                    const rect = layer.getBoundingClientRect();
+                    const normX = Math.max(-1, Math.min(1, (targetMouseX - (rect.left + rect.width / 2)) / (rect.width / 2)));
+                    const normY = Math.max(-1, Math.min(1, (targetMouseY - (rect.top + rect.height / 2)) / (rect.height / 2)));
+
+                    targetRx = -normY * 3.5;
+                    targetRy = normX * 4.5;
+                    targetScale = 1.025;
+                }
+
+                const ease = 0.085;
+                state.tx += (targetTx - state.tx) * ease;
+                state.ty += (targetTy - state.ty) * ease;
+                state.rx += (targetRx - state.rx) * ease;
+                state.ry += (targetRy - state.ry) * ease;
+                state.scale += (targetScale - state.scale) * ease;
+
+                if (isCard) {
+                    layer.style.transform = `perspective(1000px) translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) rotateX(${state.rx.toFixed(2)}deg) rotateY(${state.ry.toFixed(2)}deg) scale3d(${state.scale.toFixed(4)}, ${state.scale.toFixed(4)}, 1)`;
                 } else {
-                    layer.style.transform = `translate3d(${transX}px, ${transY}px, 0)`;
+                    layer.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0)`;
                 }
             });
-        });
+
+            requestAnimationFrame(animateParallaxLayers);
+        }
+
+        animateParallaxLayers();
 
         document.addEventListener('mousedown', (e) => {
             cursor.classList.add('pressed');
             updateCursorAppearance(true);
             
-            // Эффект кругов при клике (рипл)
             const ripple = document.createElement('div');
             ripple.className = 'click-ripple';
             ripple.style.left = e.clientX + 'px';
@@ -886,10 +977,11 @@ attachUIEffects();
         });
 
         updateCursorAppearance();
+        updateMainLogo();
 
-        // Слежение за изменением темы
         const themeObserver = new MutationObserver(() => {
             updateCursorAppearance(cursor.classList.contains('pressed'));
+            updateMainLogo();
         });
         themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -992,9 +1084,9 @@ function updateStaticStrings() {
 
         // Текст тега сверху справа (короткий и сразу говорит о паках для SAS4 Plus)
         const qolBadgeTexts = {
-            ru: "SAS4+ (QoL) ПАКИ",
-            en: "SAS4+ (QoL) PACKS",
-            es: "PACKS SAS4+ (QoL)"
+            ru: "SAS4+  ПАКИ",
+            en: "SAS4+  PACKS",
+            es: "PACKS SAS4+ "
         };
 
         // 1. Меняем название
@@ -1051,19 +1143,7 @@ function updateStaticStrings() {
         cardMin.onclick = null;
     }
 
-    const frozenCards = [cards[3], cards[4]];
-    frozenCards.forEach(card => {
-        if (card && typeof VanillaTilt !== 'undefined') {
-            VanillaTilt.init(card, {
-                max: 15,
-                speed: 1000,
-                perspective: 1000,
-                scale: 1.05,
-                transition: true,
-                gyroscope: true
-            });
-        }
-    });
+    
 
     // Стандартный сброс анимации печати
     typingIntervals.forEach(clearInterval);
@@ -1143,7 +1223,7 @@ inputEl.addEventListener('keypress', (e) => {
                         if (consoleEl) consoleEl.classList.remove('active');
 
                         const finalNotice = document.createElement('div');
-                        finalNotice.innerText = "SAMURAI PACK: COMING SOON";
+                        finalNotice.innerText = "SAMURAI PACK: Frozen :(";
                         Object.assign(finalNotice.style, {
                             position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%) scale(0.8)',
                             fontFamily: "'Orbitron', sans-serif", fontSize: 'clamp(24px, 6vw, 42px)', fontWeight: '900',
@@ -1487,6 +1567,105 @@ function showMenu(type, prevEl = mainWrapper) {
         section.dataset.menuId = type; 
         section.className = `evo-section active-center ${type === 'download' ? 'dl-menu' : ''}`;
 
+        function openSmoothLightbox(card, isNight = false) {
+    const imgSrc = card.getAttribute('data-full');
+    const imgCap = card.getAttribute('data-caption');
+    const thumbImg = card.querySelector('img');
+
+    if (typeof playSFX === 'function') playSFX('click');
+
+    // Удаляем старые экземпляры, если есть
+    document.querySelectorAll('.smooth-lightbox').forEach(el => el.remove());
+
+    // Координаты исходной картинки на экране
+    const rect = thumbImg ? thumbImg.getBoundingClientRect() : card.getBoundingClientRect();
+
+    const lightbox = document.createElement('div');
+    lightbox.className = `smooth-lightbox ${isNight ? 'is-night' : 'is-evo'}`;
+    lightbox.innerHTML = `
+        <div class="smooth-lightbox-inner">
+            <div class="smooth-lightbox-top">
+                <span>${imgCap}</span>
+                <button type="button" class="smooth-lightbox-close">[X]</button>
+            </div>
+            <div class="smooth-lightbox-img-box">
+                <img src="${imgSrc}" alt="${imgCap}">
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(lightbox);
+    if (typeof window.ensureCursorOnTop === 'function') window.ensureCursorOnTop();
+
+    const inner = lightbox.querySelector('.smooth-lightbox-inner');
+    const topBar = lightbox.querySelector('.smooth-lightbox-top');
+
+    // Вычисляем стартовое смещение и масштаб относительно центра экрана
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const thumbCenterX = rect.left + rect.width / 2;
+    const thumbCenterY = rect.top + rect.height / 2;
+
+    const deltaX = thumbCenterX - centerX;
+    const deltaY = thumbCenterY - centerY;
+    const targetWidth = Math.min(window.innerWidth * 0.88, 1280);
+    const startScale = Math.max(0.15, Math.min(0.95, rect.width / targetWidth));
+
+    // Начальное состояние (в позиции и размере миниатюры)
+    inner.style.transition = 'none';
+    inner.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${startScale})`;
+    inner.style.opacity = '0.2';
+    topBar.style.opacity = '0';
+
+    // Принудительный reflow для запуска CSS-перехода
+    inner.offsetHeight;
+
+    // Плавный разворот в центр экрана
+    requestAnimationFrame(() => {
+        lightbox.classList.add('is-open');
+        inner.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+        inner.style.transform = 'translate(0px, 0px) scale(1)';
+        inner.style.opacity = '1';
+        topBar.style.transition = 'opacity 0.25s ease 0.14s';
+        topBar.style.opacity = '1';
+    });
+
+    let isClosing = false;
+    const closeLightbox = () => {
+        if (isClosing) return;
+        isClosing = true;
+        if (typeof playSFX === 'function') playSFX('click');
+
+        // Пересчитываем текущие координаты карточки (на случай скролла)
+        const currentRect = thumbImg ? thumbImg.getBoundingClientRect() : card.getBoundingClientRect();
+        const curDeltaX = (currentRect.left + currentRect.width / 2) - (window.innerWidth / 2);
+        const curDeltaY = (currentRect.top + currentRect.height / 2) - (window.innerHeight / 2);
+        const curScale = Math.max(0.15, Math.min(0.95, currentRect.width / targetWidth));
+
+        lightbox.classList.remove('is-open');
+        topBar.style.transition = 'opacity 0.12s ease';
+        topBar.style.opacity = '0';
+
+        inner.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease';
+        inner.style.transform = `translate(${curDeltaX}px, ${curDeltaY}px) scale(${curScale})`;
+        inner.style.opacity = '0';
+
+        document.removeEventListener('keydown', onEsc);
+        setTimeout(() => lightbox.remove(), 310);
+    };
+
+    const onEsc = (ev) => {
+        if (ev.key === 'Escape') closeLightbox();
+    };
+
+    document.addEventListener('keydown', onEsc);
+
+    lightbox.onclick = (ev) => {
+        if (ev.target === lightbox || ev.target.closest('.smooth-lightbox-close')) {
+            closeLightbox();
+        }
+    };
+}
         
         if (type === 'main') {
             // === ГЛАВНОЕ МЕНЮ AQUA ===
@@ -1515,99 +1694,226 @@ function showMenu(type, prevEl = mainWrapper) {
             };
 
 
-        } else if (type === 'evo_about_article') {
-    const lang = translations[currentLang];
-    const subHeaderTop = "Evolution Pack - Dark-Aqua / Equipments & Skins / SFX-Pack";
-    const authorCredit = "By [EV] Energizer";
-    
-    const articleContent = {
-        ru: [
-            "<b>EVolution Pack</b> — это глобальное визуальное переосмысление SAS4.",
-            "Проект добавляет детализированные скины для огромного арсенала оружия и брони,",
-            "а также уникальный интерфейс в стиле <b>Dark-Aqua</b> с футуристичным дизайном.",
-            "<br>",
-            "Этот пак был моим самым первым проектом.",
-            "Изначально я создавал его исключительно для личного использования,",
-            "но со временем решил поделиться результатом своего труда",
-            "и продвинуть его в массы для всех фанатов SAS4."
-        ],
-        en: [
-            "<b>EVolution Pack</b> is a complete visual overhaul for SAS4.",
-            "The project introduces high-quality skins for a massive variety",
-            "of weapons and armor, paired with a unique <b>Dark-Aqua</b> interface.",
-            "<br>",
-            "This pack was my very first project.",
-            "Initially created for private use, but over time I",
-            "decided to share my work and bring this evolution",
-            "to the entire SAS4 fan community worldwide."
-        ],
-        es: [
-            "<b>EVolution Pack</b> es una renovación visual completa para SAS4.",
-            "El proyecto añade skins detalladas para un gran arsenal",
-            "de armas y armaduras, con una interfaz <b>Dark-Aqua</b> única.",
-            "<br>",
-            "Este paquete fue mi primer gran proyecto.",
-            "Originalmente era para uso personal, pero con el tiempo",
-            "decidí compartirlo y promocionarlo para todos los fans."
-        ]
-    };
+} else if (type === 'evo_about_article') {
+            const lang = translations[currentLang];
+            const subHeaderTop = "EVolution Pack — Dark-Aqua / Equipments & Skins / SFX-Pack";
+            const authorCredit = "By [EV] Energizer";
 
-    const currentTextArray = articleContent[currentLang] || articleContent.en;
-    const glowSpan = (text) => `<span style="color: var(--current-accent); text-shadow: 0 0 10px var(--current-accent);">${text}</span>`;
+            const evoContent = {
+                ru: {
+                    introTitle: "ОБЗОР ПРОЕКТА",
+                    p1: "<b>EVolution Pack</b> — это масштабное визуальное переосмысление SAS: Zombie Assault 4. Если вам хотелось увидеть в игре свежий взгляд, проработанные скины и обновлённую атмосферу — этот пак создан именно для этого.",
+                    p2: "Проект начинался как моя самая первая личная модификация «для себя», но со временем вырос в полноценную серию текстур-паков с поддержкой сообщества, фирменной тёмно-бирюзовой темой <b>Dark-Aqua</b>, переработкой снаряжения и адаптацией для <b>SAS4 Plus mod</b>.",
+                    archivesTitle: "МОДУЛЬНАЯ СТРУКТУРА АРХИВОВ",
+                    archives: [
+                        {
+                            name: "EVolution Pack (Full)",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "Оригинальный полный комплект для ПК и Android: объединяет тёмно-бирюзовый интерфейс Dark-Aqua, переработанную броню и скины оружия в одном паке без разделений. Идеально для тех, кто хочет получить максимум изменений сразу."
+                        },
+                        {
+                            name: "Dark-Aqua EVolution",
+                            tags: ["THEME ONLY", "PC"],
+                            desc: "Модуль, изменяющий исключительно интерфейс, меню, фон и иконки в фирменный тёмно-бирюзовый стиль Dark-Aqua. Оружие и броня остаются в оригинальном виде."
+                        },
+                        {
+                            name: "Equipment & Weapons EVolution",
+                            tags: ["SKINS ONLY", "PC"],
+                            desc: "Набор текстур, затрагивающий только вооружение и экипировку. Отличный выбор для тех, кто хочет обновить внешний вид арсенала, сохранив стандартный интерфейс игры."
+                        },
+                        {
+                            name: "EVolution Pack — SAS4 Plus mod",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "Универсальный архив для SAS4 Plus mod, включающий полный набор темы и скинов. Подходит как для ПК, так и для Android-версии мода без необходимости ручной замены игровых файлов."
+                        }
+                    ],
+                    galleryTitle: "СКРИНШОТЫ ИЗ ИГРЫ",
+                    screenshots: [
+                        { src: "evo_preview1.jpg", caption: "FIG.01 // СТАРТОВЫЙ ЭКРАН В СТИЛЕ DARK-AQUA" },
+                        { src: "evo_preview2.jpg", caption: "FIG.02 // ДЕМОНСТРАЦИЯ ОБНОВЛЁННОГО СКИНА ОРУЖИЯ" },
+                        { src: "evo_preview3.jpg", caption: "FIG.03 // ДЕМОНСТРАЦИЯ ПЕРЕРАБОТАННОЙ БРОНИ" },
+                        { src: "evo_preview4.jpg", caption: "FIG.04 // ЭЛИТНЫЙ ИНВЕНТАРЬ" },
+                        { src: "evo_preview5.jpg", caption: "FIG.05 // БОЕВОЙ ИНТЕРФЕЙС И СКИНЫ В МАТЧЕ" }
+                    ],
+                    footerTitle: "ГОТОВЫ ОБНОВИТЬ СВОЙ SAS4?",
+                    footerNote: "Поддерживаются оригинальные версии для PC (Steam) и Android, а также SAS4 Plus mod.",
+                    btnGoDl: "ПЕРЕЙТИ К ЗАГРУЗКЕ"
+                },
+                en: {
+                    introTitle: "PROJECT OVERVIEW",
+                    p1: "<b>EVolution Pack</b> is a complete visual overhaul for SAS: Zombie Assault 4. If you ever wanted something fresh in SAS4 — custom skins, redesigned gear, and a clean dark-aqua atmosphere — this pack was built for you.",
+                    p2: "This pack started as my very first personal project made just for myself, but over time it evolved into a full collection featuring the signature <b>Dark-Aqua</b> UI theme, custom equipment, and adapted support for the <b>SAS4 Plus mod</b>.",
+                    archivesTitle: "MODULAR ARCHIVE BREAKDOWN",
+                    archives: [
+                        {
+                            name: "EVolution Pack (Full)",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "The original all-in-one texture pack for both PC and Android, combining the Dark-Aqua interface with redesigned armor and weapon skins. Perfect for players who want the complete visual transformation."
+                        },
+                        {
+                            name: "Dark-Aqua EVolution",
+                            tags: ["THEME ONLY", "PC"],
+                            desc: "Changes only the user interface, menus, backgrounds, and icons into the signature dark-aqua style while keeping all weapons and armor vanilla."
+                        },
+                        {
+                            name: "Equipment & Weapons EVolution",
+                            tags: ["SKINS ONLY", "PC"],
+                            desc: "Focuses strictly on weapon and armor textures. Great for players who want upgraded gear visuals while keeping the classic game UI intact."
+                        },
+                        {
+                            name: "EVolution Pack — SAS4 Plus mod",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "Universal texture pack archive adapted for the SAS4 Plus mod, combining both the Dark-Aqua theme and equipment skins. Compatible with both PC and Android versions of the mod."
+                        }
+                    ],
+                    galleryTitle: "IN-GAME SCREENSHOTS",
+                    screenshots: [
+                        { src: "evo_preview1.jpg", caption: "FIG.01 // DARK-AQUA STARTUP SCREEN" },
+                        { src: "evo_preview2.jpg", caption: "FIG.02 // CUSTOM WEAPON SKIN SHOWCASE" },
+                        { src: "evo_preview3.jpg", caption: "FIG.03 // REDESIGNED ARMOR PIECE SHOWCASE" },
+                        { src: "evo_preview4.jpg", caption: "FIG.04 // ELITE INVENTORY UI" },
+                        { src: "evo_preview5.jpg", caption: "FIG.05 // IN-MATCH HUD & GAMEPLAY VISUALS" }
+                    ],
+                    footerTitle: "READY TO UPGRADE YOUR SAS4?",
+                    footerNote: "Available for vanilla PC (Steam), Android, and the SAS4 Plus mod.",
+                    btnGoDl: "GO TO DOWNLOADS"
+                },
+                es: {
+                    introTitle: "RESUMEN DEL PROYECTO",
+                    p1: "<b>EVolution Pack</b> es una renovación visual completa para SAS: Zombie Assault 4. Si alguna vez quisiste algo nuevo en SAS4 — skins detalladas, equipo rediseñado y una atmósfera Dark-Aqua — este paquete es para ti.",
+                    p2: "Este paquete comenzó como mi primer proyecto personal, pero con el tiempo creció hasta convertirse en una colección completa con la interfaz <b>Dark-Aqua</b>, equipamiento personalizado y soporte adaptado para <b>SAS4 Plus mod</b>.",
+                    archivesTitle: "ESTRUCTURA MODULAR DE ARCHIVOS",
+                    archives: [
+                        {
+                            name: "EVolution Pack (Full)",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "El paquete original todo en uno para PC y Android que combina la interfaz Dark-Aqua con skins de armas y armaduras. Perfecto para quienes quieren la experiencia completa."
+                        },
+                        {
+                            name: "Dark-Aqua EVolution",
+                            tags: ["THEME ONLY", "PC"],
+                            desc: "Cambia únicamente la interfaz, menús, fondos e iconos al estilo Dark-Aqua, manteniendo las armas y armaduras originales."
+                        },
+                        {
+                            name: "Equipment & Weapons EVolution",
+                            tags: ["SKINS ONLY", "PC"],
+                            desc: "Se centra exclusivamente en las texturas de armas y armaduras. Ideal si deseas mejorar el arsenal conservando la interfaz clásica."
+                        },
+                        {
+                            name: "EVolution Pack — SAS4 Plus mod",
+                            tags: ["THEME & SKINS", "PC & Android"],
+                            desc: "Archivo universal adaptado para SAS4 Plus mod que incluye tanto el tema Dark-Aqua como las skins de equipo. Compatible con las versiones de PC y Android del mod."
+                        }
+                    ],
+                    galleryTitle: "CAPTURAS DEL JUEGO",
+                    screenshots: [
+                        { src: "evo_preview1.jpg", caption: "FIG.01 // PANTALLA DE INICIO DARK-AQUA" },
+                        { src: "evo_preview2.jpg", caption: "FIG.02 // MUESTRA DE SKIN DE ARMA" },
+                        { src: "evo_preview3.jpg", caption: "FIG.03 // MUESTRA DE ARMADURA REDISEÑADA" },
+                        { src: "evo_preview4.jpg", caption: "FIG.04 // INVENTARIO ÉLITE" },
+                        { src: "evo_preview5.jpg", caption: "FIG.05 // INTERFAZ Y SKINS EN PARTIDA" }
+                    ],
+                    footerTitle: "¿LISTO PARA ACTUALIZAR TU SAS4?",
+                    footerNote: "Disponible para PC (Steam), Android y SAS4 Plus mod.",
+                    btnGoDl: "IR A DESCARGAS"
+                }
+            };
 
-    section.innerHTML = `
-        <div class="mobile-back-top">
-            <a href="#" class="btn btn-mobile-back" onclick="event.preventDefault(); history.back();">
-                <i class="fas fa-chevron-left"></i> ${lang.btn_back}
-            </a>
-        </div>
+            const t = evoContent[currentLang] || evoContent.en;
+            const glowSpan = (text) => `<span style="color: var(--current-accent); text-shadow: 0 0 10px var(--current-accent);">${text}</span>`;
 
-        <div class="header" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 30px;">
-            <img src="VK_AVATAR.png" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--current-accent); box-shadow: 0 0 30px var(--current-accent); margin-bottom: 10px;" alt="Avatar">
-            
-            <h1 style="margin: 0; font-size: 2.2rem; text-transform: uppercase; color: #fff;">
-                 ${glowSpan('Ev')}olution ${glowSpan('Pa')}ck
-            </h1>
-            
-            <div style="font-size: 1.1rem; font-weight: bold; color: var(--current-accent); text-align: center; text-transform: uppercase; letter-spacing: 1px; max-width: 80%; line-height: 1.3;">
-                ${subHeaderTop}
-            </div>
-            
-            <div style="font-size: 1.2rem; font-weight: 800; color: #fff; text-align: center; margin-top: 5px; text-shadow: 0 0 10px var(--current-accent);">
-                ${authorCredit}
-            </div>
-        </div>
-
-        <div class="article-scroll-container" style="max-height: 55vh; overflow-y: auto; text-align: left; margin-bottom: 20px; padding: 0 20px; scrollbar-width: thin;">
-            <div class="article-content" style="display: flex; flex-direction: column; align-items: flex-start;">
-                <div style="border-left: 4px solid var(--current-accent); padding-left: 20px; line-height: 1.6; color: #e0fcf9; font-size: 1.2rem; max-width: 600px;">
-                    ${currentTextArray.join('<br>')}
+            const archivesHTML = t.archives.map(item => `
+                <div class="evo-archive-card">
+                    <div class="evo-archive-top">
+                        <span class="evo-archive-name">${item.name}</span>
+                        <div class="evo-archive-badges">
+                            ${item.tags.map(tag => `<span class="evo-archive-badge">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <p class="evo-archive-desc">${item.desc}</p>
                 </div>
-                
-                <div style="background: rgba(0, 255, 216, 0.05); padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 255, 216, 0.2); margin-top: 30px; width: 100%; box-sizing: border-box;">
-                    <h4 style="color: var(--current-accent); margin-top: 0; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 15px;">
-                        ДОСТУПНЫЕ ВЕРСИИ / AVAILABLE VERSIONS:
-                    </h4>
-                    <ul style="font-size: 1.05rem; color: #a0ccc7; padding-left: 0; list-style: none; margin: 0;">
-                        <li style="margin-bottom: 8px;">• <b>PC:</b> 3 packs (Full / UI / Skins)</li>
-                        <li>• <b>Android:</b> 1 adapted pack</li>
-                    </ul>
+            `).join('');
+
+            const galleryHTML = t.screenshots.map(shot => `
+                <div class="evo-shot-card" data-full="${shot.src}" data-caption="${shot.caption}">
+                    <div class="evo-shot-img-wrap">
+                        <img src="${shot.src}" alt="${shot.caption}" loading="lazy" onerror="this.closest('.evo-shot-card').style.display='none'">
+                        <div class="evo-shot-zoom-hint"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="evo-shot-caption">${shot.caption}</div>
                 </div>
-            </div>
-        </div>
+            `).join('');
 
-        <div class="back-btn-wrapper">
-            <a href="#" class="btn" id="back-to-main-from-article">${lang.btn_back}</a>
-        </div>
-    `;
+            section.innerHTML = `
+                <div class="mobile-back-top">
+                    <a href="#" class="btn btn-mobile-back" onclick="event.preventDefault(); history.back();">
+                        <i class="fas fa-chevron-left"></i> ${lang.btn_back}
+                    </a>
+                </div>
 
-    // ИСПРАВЛЕННАЯ ЛОГИКА КЛИКА
-    section.querySelector('#back-to-main-from-article').onclick = (e) => {
-        e.preventDefault();
-        history.back(); // Возвращаемся через историю браузера
-    };
+                <div class="evo-article-full-scroll">
+                    <div class="header evo-article-header">
+                        <div class="evo-article-avatar-ring">
+                            <img src="VK_AVATAR.png" alt="EVolution Pack">
+                        </div>
+                        <h1>${glowSpan('EV')}olution ${glowSpan('Pa')}ck</h1>
+                        <div class="evo-article-subtitle">${subHeaderTop}</div>
+                        <div class="evo-article-author">${authorCredit}</div>
+                    </div>
 
-        } else if (type === 'download') {
+                    <div class="article-content evo-article-body">
+                        
+                        <div class="evo-article-intro">
+                            <div class="evo-section-label"><i class="fas fa-info-circle"></i> ${t.introTitle}</div>
+                            <p>${t.p1}</p>
+                            <p>${t.p2}</p>
+                        </div>
+
+                        <div class="evo-section-label"><i class="fas fa-layer-group"></i> ${t.archivesTitle}</div>
+                        <div class="evo-archives-grid">
+                            ${archivesHTML}
+                        </div>
+
+                        <div class="evo-section-label"><i class="fas fa-camera"></i> ${t.galleryTitle}</div>
+                        <div class="evo-screenshots-grid">
+                            ${galleryHTML}
+                        </div>
+
+                        <div class="evo-article-cta">
+                            <h3>${t.footerTitle}</h3>
+                            <p>${t.footerNote}</p>
+                            <a href="#" class="btn evo-cta-btn" id="evo-article-go-dl">
+                                <i class="fas fa-download"></i> ${t.btnGoDl}
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="back-btn-wrapper">
+                        <a href="#" class="btn" id="back-to-main-from-article">${lang.btn_back}</a>
+                    </div>
+                </div>
+            `;
+
+            section.querySelectorAll('.evo-shot-card').forEach(card => {
+        card.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openSmoothLightbox(card, false);
+        };
+    });
+
+            section.querySelector('#evo-article-go-dl').onclick = (e) => {
+                e.preventDefault();
+                showMenu('download', section);
+            };
+
+            section.querySelector('#back-to-main-from-article').onclick = (e) => {
+                e.preventDefault();
+                history.back();
+            };
+
+} else if (type === 'download') {
     // === МЕНЮ ВЫБОРА ФАЙЛОВ AQUA С КОМПАКТНЫМИ ТЕГАМИ ===
     section.innerHTML = `
         <div class="mobile-back-top">
@@ -1622,6 +1928,7 @@ function showMenu(type, prevEl = mainWrapper) {
                 <div class="platform-tags" style="position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; pointer-events: none;">
                     <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(0, 255, 216, 0.5); color: #00ffd8; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">PC</span>
                     <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(255, 157, 0, 0.5); color: #ff9d00; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">Android</span>
+                    <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(255, 215, 0, 0.5); color: #ffd700; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">SAS4+</span>
                 </div>
                 <h2>EVolution Pack</h2>
                 <div class="tag-info evolution-tag">${translations[currentLang].tag_theme_skins}</div>
@@ -1629,6 +1936,7 @@ function showMenu(type, prevEl = mainWrapper) {
             <div class="platform-drawer" id="platforms">
                 <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1Qw3G5LnlaEteiOD51bF1Oy1uh2A63R9O/view?usp=drive_link')">PC</div>
                 <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/19GXDO7E-SCvKzvF9ZIklORNZ1xmfN8dC/view?usp=drive_link')">ANDROID</div>
+                <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1at3sqvMh9IcsiJt3Pn8aRvbRPQlSMo7_/view?usp=drive_link')">SAS4 PLUS</div>
             </div>
         </div>
 
@@ -1743,10 +2051,11 @@ function showMenu(type, prevEl = mainWrapper) {
                             </div>
                         </div>
                         
-                        <div id="ny-platforms" style="display: flex; width: 100%; justify-content: center; gap: 10px; overflow: hidden; max-height: 0; transition: all 0.4s ease; opacity: 0;">
-                            <div class="mini-platform-btn" style="width: 120px; margin-top: 10px;" onclick="window.open('https://drive.google.com/file/d/1zQdaMpYY8EtXITAhSXVN8l6YgH5hyvAl/view?usp=drive_link')">PC</div>
-                            <div class="mini-platform-btn" style="width: 120px; margin-top: 10px;" onclick="window.open('https://drive.google.com/file/d/1OgIYHkroQPnPtbmTgjNoKWWb-WdF0kuo/view?usp=drive_link')">ANDROID</div>
-                        </div>
+                        <div id="ny-platforms" style="display: flex; width: 100%; max-width: 450px; justify-content: center; flex-wrap: wrap; gap: 10px; overflow: hidden; max-height: 0; transition: all 0.4s ease; opacity: 0;">
+    <div class="mini-platform-btn" style="flex: 1; min-width: 110px; margin-top: 10px; display: flex; align-items: center; justify-content: center;" onclick="window.open('https://drive.google.com/file/d/1zQdaMpYY8EtXITAhSXVN8l6YgH5hyvAl/view?usp=drive_link')">PC</div>
+    <div class="mini-platform-btn" style="flex: 1; min-width: 110px; margin-top: 10px; display: flex; align-items: center; justify-content: center;" onclick="window.open('https://drive.google.com/file/d/1OgIYHkroQPnPtbmTgjNoKWWb-WdF0kuo/view?usp=drive_link')">ANDROID</div>
+    <div class="mini-platform-btn" style="flex: 1; min-width: 120px; margin-top: 10px; display: flex; align-items: center; justify-content: center;" onclick="window.open('https://drive.google.com/file/d/1ONF7vnk8qx3G8Z21T8Uuo5qd0cSDbbRJ/view')">SAS4 PLUS</div>
+</div>
                     </div>
 
                     <!-- 4. SFX-PACK -->
@@ -1794,19 +2103,19 @@ function showMenu(type, prevEl = mainWrapper) {
             section.querySelector('#btn-guide-qol').onclick = () => showMenu('qol_guide', section);
 
             // Выдвижение у New Year Pack
-            section.querySelector('#ny-pack-trigger').onclick = function() {
-                const drawer = section.querySelector('#ny-platforms');
-                if (drawer.style.maxHeight === '0px' || !drawer.style.maxHeight) {
-                    drawer.style.maxHeight = '100px';
-                    drawer.style.opacity = '1';
-                    drawer.style.marginBottom = '10px';
-                } else {
-                    drawer.style.maxHeight = '0px';
-                    drawer.style.opacity = '0';
-                    drawer.style.marginBottom = '0px';
-                }
-                if (typeof playSFX === 'function') playSFX('click');
-            };
+section.querySelector('#ny-pack-trigger').onclick = function() {
+    const drawer = section.querySelector('#ny-platforms');
+    if (drawer.style.maxHeight === '0px' || !drawer.style.maxHeight) {
+        drawer.style.maxHeight = '160px';
+        drawer.style.opacity = '1';
+        drawer.style.marginBottom = '10px';
+    } else {
+        drawer.style.maxHeight = '0px';
+        drawer.style.opacity = '0';
+        drawer.style.marginBottom = '0px';
+    }
+    if (typeof playSFX === 'function') playSFX('click');
+};
 
             section.querySelector('#qol-mod-trigger').onclick = () => showMenu('sas4_plus', section);
             section.querySelector('#sfx-menu-trigger').onclick = () => showMenu('sfx_download', section);
@@ -2064,6 +2373,16 @@ function showMenu(type, prevEl = mainWrapper) {
                 font-size: 0.65rem !important;
                 letter-spacing: 0.5px;
             }
+            #drawer-evo,
+            #drawer-night {
+                flex-wrap: wrap;
+                max-width: 450px;
+            }
+            #drawer-evo .mini-platform-btn,
+            #drawer-night .mini-platform-btn {
+                flex: 1;
+                min-width: 110px;
+            }
         `;
         document.head.appendChild(sfxStyle);
     }
@@ -2075,7 +2394,8 @@ function showMenu(type, prevEl = mainWrapper) {
             with_night: "С Project Night",
             standalone: "SFX-Pack (Отдельный)",
             pc_dl: "PC",
-            android_dl: "ANDROID"
+            android_dl: "ANDROID",
+            plus_dl: "SAS4 PLUS"
         },
         en: {
             header: "SFX_DOWNLOAD_CENTRAL",
@@ -2083,7 +2403,8 @@ function showMenu(type, prevEl = mainWrapper) {
             with_night: "With Project Night",
             standalone: "SFX-Pack (Standalone)",
             pc_dl: "PC",
-            android_dl: "ANDROID"
+            android_dl: "ANDROID",
+            plus_dl: "SAS4 PLUS"
         },
         es: {
             header: "CENTRO_DE_DESCARGA_SFX",
@@ -2091,7 +2412,8 @@ function showMenu(type, prevEl = mainWrapper) {
             with_night: "Con Project Night",
             standalone: "SFX-Pack (Independiente)",
             pc_dl: "PC",
-            android_dl: "ANDROID"
+            android_dl: "ANDROID",
+            plus_dl: "SAS4 PLUS"
         }
     };
     const s = sfxStrings[currentLang] || sfxStrings.en;
@@ -2119,6 +2441,7 @@ function showMenu(type, prevEl = mainWrapper) {
                 <div class="platform-drawer" id="drawer-evo">
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1CFzc7VNsI62WJ-vqXmUrNQVsn-Hrx6V_/view?usp=drive_link')">${s.pc_dl}</div>
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1g9T2t5I5dK16JnGZAZDSQmXWLMYsGdYj/view?usp=sharing')">${s.android_dl}</div>
+                    <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1at3sqvMh9IcsiJt3Pn8aRvbRPQlSMo7_/view')">${s.plus_dl}</div>
                 </div>
             </div>
 
@@ -2134,6 +2457,7 @@ function showMenu(type, prevEl = mainWrapper) {
                 <div class="platform-drawer" id="drawer-night">
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1vTHRdhPLM-Y8fun7mB4f1gSPzC56NjeU/view?usp=drive_link')">${s.pc_dl}</div>
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1SmxEvSj8OprV0UoTg_9yb9KdL5WcT6Pd/view?usp=drive_link')">${s.android_dl}</div>
+                    <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1bkbJ6OEsHAvdOvUfWU6PatQUzx3kRTGE/view')">${s.plus_dl}</div>
                 </div>
             </div>
 
@@ -2152,31 +2476,14 @@ function showMenu(type, prevEl = mainWrapper) {
         </div>
     `;
 
-    const setupAccordion = (triggerId, blockId) => {
-        const trigger = section.querySelector(triggerId);
-        const block = section.querySelector(blockId);
-        
-        trigger.onclick = () => {
-            const isActive = block.classList.contains('active');
-            
-            section.querySelectorAll('.sfx-block').forEach(b => {
-                b.classList.remove('active');
-                b.querySelector('.card').style.borderColor = 'rgba(0, 255, 216, 0.3)';
-            });
-
-            if (!isActive) {
-                block.classList.add('active');
-                trigger.style.borderColor = 'var(--current-accent)';
-            }
-        };
-    };
-
     section.querySelector('#trigger-evo').onclick = () => {
         section.querySelector('#drawer-evo').classList.toggle('open');
+        if (typeof playSFX === 'function') playSFX('click');
     };
 
     section.querySelector('#trigger-night').onclick = () => {
         section.querySelector('#drawer-night').classList.toggle('open');
+        if (typeof playSFX === 'function') playSFX('click');
     };
 
     section.querySelector('#back-to-misc-from-sfx').onclick = (e) => {
@@ -2185,7 +2492,7 @@ function showMenu(type, prevEl = mainWrapper) {
     };
 
 
-        } else if (type === 'night_main') {
+} else if (type === 'night_main') {
     // === ОБНОВЛЕННОЕ МЕНЮ PROJECT NIGHT С ВЫПАДАЮЩИМ СПИСКОМ (DRAWER) ===
     section.innerHTML = `
         <div class="mobile-back-top">
@@ -2202,6 +2509,7 @@ function showMenu(type, prevEl = mainWrapper) {
                     <div class="platform-tags" style="position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; pointer-events: none;">
                         <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(255, 0, 0, 0.5); color: #ff4444; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">PC</span>
                         <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(255, 157, 0, 0.5); color: #ff9d00; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">Android</span>
+                        <span style="font-size: 0.55rem; padding: 1px 4px; border: 1px solid rgba(255, 215, 0, 0.5); color: #ffd700; border-radius: 3px; text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.3);">SAS4+</span>
                     </div>
                     <h2>${translations[currentLang].btn_night_download}</h2>
                     <div class="tag-info evolution-tag">STABLE</div>
@@ -2210,6 +2518,7 @@ function showMenu(type, prevEl = mainWrapper) {
                 <div class="platform-drawer" id="night-platforms">
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1nIO79tg17x5P7VQxxa_dwtIzr42Kk9fq/view?usp=drive_link')">PC</div>
                     <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1SmxEvSj8OprV0UoTg_9yb9KdL5WcT6Pd/view?usp=drive_link')">ANDROID</div>
+                    <div class="mini-platform-btn" onclick="window.open('https://drive.google.com/file/d/1bkbJ6OEsHAvdOvUfWU6PatQUzx3kRTGE/view')">SAS4 PLUS</div>
                 </div>
             </div>
 
@@ -2244,112 +2553,262 @@ function showMenu(type, prevEl = mainWrapper) {
         history.back(); 
     };
 
-        } else if (type === 'night_about_article') {
-    // === СТАТЬЯ PROJECT NIGHT С ОПТИМИЗИРОВАННЫМ РАЗМЕРОМ КОНТЕНТА ===
+} else if (type === 'night_about_article') {
     const lang = translations[currentLang];
-    section.classList.add("night-mode-article"); 
-    
-    // Тексты для локализации (RU, EN, ES)
-    const content = {
+    section.classList.add("night-mode-article");
+
+    const subHeaderTop = "Project Night — SAS4 Plus Mod // UI + Equipment & Weapons + SFX Pack";
+    const authorCredit = "BY [EV] ENERGIZER";
+
+    const nightContent = {
         ru: {
-            info: "Информация о",
-            p1: "Project Night — это глобальная модификация, полностью преобразующая визуальное восприятие игрового процесса. Основная концепция проекта заключается в глубокой переработке существующих локаций и их адаптации под условия ограниченной видимости и ночного времени суток.",
-            p2: "Помимо изменения карт, модификация включает в себя полную переработку пользовательского интерфейса. Система меню и внутриигровые элементы выполнены в стиле армейского терминала. В главном меню интегрирован динамический эффект сканирующей полосы, подчеркивающий технологичную атмосферу проекта.",
-            p3: "Дизайн интерфейса был практически полностью пересмотрен для соответствия эстетике ночных операций, обеспечивая максимальное погружение в атмосферу скрытности и высокого риска.",
-            p4: "На текущем этапе разработки доступна первая миссия, прохождение которой требует предельной концентрации в условиях абсолютной темноты. Последующие сценарии и карты будут внедряться в рамках плановых обновлений. Идентифицировать контент, адаптированный под режим Project Night, можно по специфическим тематическим обложкам.",
-            playNow: "Испытайте Project Night прямо сейчас",
-            platforms: "Доступно для систем PC и Android.",
-            caption: "Системный протокол: Визуализация интерфейса"
+            sysBoot: "PN.T OPERATING SYSTEM // VER 1.0",
+            sysTrace: ">> ESTABLISHING A SECURE CONNECTION... [OK]\n>> LOADING TACTICAL OVERHAUL ARCHIVE...",
+            introLog: "-- LOG 01: PROJECT OVERVIEW --",
+            p1: "<b>Project Night</b> — это комплексная атмосферная переработка для SAS: Zombie Assault 4, объединяющая три полноценных модуля в одном паке: <b>Project Night UI</b>, <b>Equipment & Weapons</b> и <b>SFX Pack</b>.",
+            p2: "Модификация радикально меняет визуальный стиль и атмосферу игры, превращая стандартные миссии в напряжённые ночные операции в стиле тактического терминала.",
+            featuresLog: "-- LOG 02: PACK MODULES --",
+            features: [
+                {
+                    code: "[MOD_01]",
+                    name: "Project Night UI",
+                    tags: ["THEME ONLY", "PC & Android"],
+                    desc: "Глобально отличается от Dark-Aqua — выполнен в тёмно-багровом тактическом стиле армейского терминала."
+                },
+                {
+                    code: "[MOD_02]",
+                    name: "Power Out & Фонарики",
+                    tags: ["MAPS & LIGHTING", "PC & Android"],
+                    desc: "Карта Power Out (в будущем появятся и другие) переработана в кромешной темноте. Ориентироваться помогают тусклый свет локации и фонарик — причём фонарики на оружии работают как активная механика освещения."
+                },
+                {
+                    code: "[MOD_03]",
+                    name: "Equipment & Weapons",
+                    tags: ["SKINS ONLY", "PC & Android"],
+                    desc: "Добавляет уникальные кастомные скины для большинства видов оружия и комплектов брони."
+                },
+                {
+                    code: "[MOD_04]",
+                    name: "SFX Pack",
+                    tags: ["SOUNDS ONLY", "PC & Android"],
+                    desc: "Атмосферный звуковой пакет, входящий в состав сборки и усиливающий эффект погружения в ночные операции."
+                }
+            ],
+            galleryLog: "-- LOG 03: VISUAL CAPTURE --",
+            screenshots: [
+                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+            ],
+            footerLog: "-- END LOG // DEPLOYMENT READY --",
+            footerTitle: "ИСПЫТАЙТЕ PROJECT NIGHT ПРЯМО СЕЙЧАС",
+            footerNote: "Поддерживаются PC (Steam) и Android (SAS4 Plus Mod).",
+            btnGoDl: "ПЕРЕЙТИ К ЗАГРУЗКЕ"
         },
         en: {
-            info: "Information about",
-            p1: "Project Night is a global modification that completely transforms the visual perception of the gameplay. The core concept of the project is a deep rework of existing locations and their adaptation to limited visibility and nighttime conditions.",
-            p2: "In addition to map changes, the modification includes a complete overhaul of the user interface. The menu system and in-game elements are designed in the style of a military terminal. A dynamic scanline effect is integrated into the main menu, emphasizing the high-tech atmosphere of the project.",
-            p3: "The interface design has been almost entirely revised to match the aesthetics of night operations, providing maximum immersion in an atmosphere of stealth and high risk.",
-            p4: "At the current stage of development, the first mission is available, requiring extreme concentration in conditions of absolute darkness. Subsequent scenarios and maps will be introduced in scheduled updates. Content adapted for Project Night mode can be identified by specific thematic covers.",
-            playNow: "Experience Project Night right now",
-            platforms: "Available for PC and Android systems.",
-            caption: "System Protocol: Interface Visualization"
+            sysBoot: "PN.T OPERATING SYSTEM // VER 1.0",
+            sysTrace: ">> ESTABLISHING A SECURE CONNECTION... [OK]\n>> LOADING TACTICAL OVERHAUL ARCHIVE...",
+            introLog: "-- LOG 01: PROJECT OVERVIEW --",
+            p1: "<b>Project Night</b> is a complete atmospheric overhaul pack that combines three core modules in one release: <b>Project Night UI</b>, <b>Equipment & Weapons</b>, and <b>SFX Pack</b>.",
+            p2: "Designed to completely transform the game's visual identity, it replaces the standard look with a dark crimson tactical terminal aesthetic and tense pitch-black combat.",
+            featuresLog: "-- LOG 02: PACK MODULES --",
+            features: [
+                {
+                    code: "[MOD_01]",
+                    name: "Project Night UI",
+                    tags: ["THEME ONLY", "PC & Android"],
+                    desc: "Globally differs from Dark-Aqua — features a dark crimson, tactical terminal-style interface."
+                },
+                {
+                    code: "[MOD_02]",
+                    name: "Power Out & Active Flashlights",
+                    tags: ["MAPS & LIGHTING", "PC & Android"],
+                    desc: "The Power Out map (with more maps planned in the future) is redesigned in pitch-black darkness, where you navigate using your flashlight and faint ambient map lighting. Weapon flashlights also act as an active lighting mechanic to illuminate your surroundings."
+                },
+                {
+                    code: "[MOD_03]",
+                    name: "Equipment & Weapons",
+                    tags: ["SKINS ONLY", "PC & Android"],
+                    desc: "Adds custom, unique skins for most weapons and armor sets."
+                },
+                {
+                    code: "[MOD_04]",
+                    name: "SFX Pack",
+                    tags: ["SOUNDS ONLY", "PC & Android"],
+                    desc: "Complete sound overhaul integrated into the pack to deepen immersion during night operations."
+                }
+            ],
+            galleryLog: "-- LOG 03: VISUAL CAPTURE --",
+            screenshots: [
+                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+            ],
+            footerLog: "-- END LOG // DEPLOYMENT READY --",
+            footerTitle: "EXPERIENCE PROJECT NIGHT RIGHT NOW",
+            footerNote: "Available for PC (Steam) and Android (SAS4 Plus Mod).",
+            btnGoDl: "GO TO DOWNLOADS"
         },
         es: {
-            info: "Información sobre",
-            p1: "Project Night es una modificación global que transforma completamente la percepción visual del juego. El concepto principal del proyecto es una remodelación profunda de las ubicaciones existentes и sus adaptación a condiciones de visibilidad limitada и nocturnidad.",
-            p2: "Además de los cambios en los mapas, la modificación incluye una revisión completa de la interfaz de usuario. El sistema de menús и los elementos del juego están diseñados al estilo de una terminal militar. Se integra un efecto de línea de escaneo dinámico en el menú principal, enfatizando la atmósfera de alta tecnología del proyecto.",
-            p3: "El diseño de la interfaz ha sido revisado casi por completo para coincidir con la estética de las operaciones nocturnas, proporcionando una inmersión máxima en una atmósfera de sigilo и alto riesgo.",
-            p4: "En la etapa actual de desarrollo, está disponible la primera misión, que requiere una concentración extrema en condiciones de oscuridad absoluta. Los siguientes escenarios и mapas se introducirán en actualizaciones programadas. El contenido adaptado para el modo Project Night se puede identificar por portadas temáticas específicas.",
-            playNow: "¡Prueba Project Night ahora mismo!",
-            platforms: "Disponible para sistemas PC and Android.",
-            caption: "Protocolo del sistema: Visualización de la interfaz"
+            sysBoot: "PN.T OPERATING SYSTEM // VER 1.0",
+            sysTrace: ">> ESTABLISHING A SECURE CONNECTION... [OK]\n>> LOADING TACTICAL OVERHAUL ARCHIVE...",
+            introLog: "-- LOG 01: PROJECT OVERVIEW --",
+            p1: "<b>Project Night</b> es un paquete completo de renovación atmosférica que combina tres módulos principales: <b>Project Night UI</b>, <b>Equipment & Weapons</b> y <b>SFX Pack</b>.",
+            p2: "Transforma por completo la identidad visual del juego con una interfaz táctica carmesí oscura y combates en oscuridad absoluta.",
+            featuresLog: "-- LOG 02: PACK MODULES --",
+            features: [
+                {
+                    code: "[MOD_01]",
+                    name: "Project Night UI",
+                    tags: ["THEME ONLY", "PC & Android"],
+                    desc: "Difiere globalmente de Dark-Aqua — cuenta con una interfaz estilo terminal táctica en tono carmesí oscuro."
+                },
+                {
+                    code: "[MOD_02]",
+                    name: "Power Out y Linternas Activas",
+                    tags: ["MAPS & LIGHTING", "PC & Android"],
+                    desc: "El mapa Power Out (con más mapas planeados a futuro) está rediseñado en oscuridad total, donde te guías con tu linterna y la tenue luz ambiental. Las linternas de las armas funcionan como una mecánica activa para iluminar el entorno."
+                },
+                {
+                    code: "[MOD_03]",
+                    name: "Equipment & Weapons",
+                    tags: ["SKINS ONLY", "PC & Android"],
+                    desc: "Añade skins personalizadas y únicas para la mayoría de armas y conjuntos de armadura."
+                },
+                {
+                    code: "[MOD_04]",
+                    name: "SFX Pack",
+                    tags: ["SOUNDS ONLY", "PC & Android"],
+                    desc: "Paquete de sonido completo integrado para una mayor inmersión en operaciones nocturnas."
+                }
+            ],
+            galleryLog: "-- LOG 03: VISUAL CAPTURE --",
+            screenshots: [
+                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+            ],
+            footerLog: "-- END LOG // DEPLOYMENT READY --",
+            footerTitle: "¡PRUEBA PROJECT NIGHT AHORA MISMO!",
+            footerNote: "Disponible para PC (Steam) y Android (SAS4 Plus Mod).",
+            btnGoDl: "IR A DESCARGAS"
         }
     };
 
-    const t = content[currentLang] || content['en'];
+    const t = nightContent[currentLang] || nightContent.en;
+
+    const featuresHTML = t.features.map(item => `
+        <div class="pnt-module-card">
+            <div class="pnt-module-top">
+                <div class="pnt-module-title-group">
+                    <span class="pnt-module-code">${item.code}</span>
+                    <span class="pnt-module-name">${item.name}</span>
+                </div>
+                <div class="pnt-module-badges">
+                    ${item.tags.map(tag => `<span class="pnt-module-badge">${tag}</span>`).join('')}
+                </div>
+            </div>
+            <p class="pnt-module-desc">${item.desc}</p>
+        </div>
+    `).join('');
+
+    const galleryHTML = t.screenshots.map(shot => `
+        <div class="pnt-shot-card" data-full="${shot.src}" data-caption="${shot.caption}">
+            <div class="pnt-shot-img-wrap">
+                <img src="${shot.src}" alt="${shot.caption}" loading="lazy" onerror="this.closest('.pnt-shot-card').style.display='none'">
+                <div class="pnt-shot-zoom-hint"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="pnt-shot-caption">${shot.caption}</div>
+        </div>
+    `).join('');
 
     section.innerHTML = `
-        <div class="terminal-overlay"></div>
+        <div class="pnt-terminal-bg"></div>
 
         <div class="mobile-back-top">
-            <a href="#" class="btn btn-mobile-back" onclick="event.preventDefault(); history.back();">
+            <a href="#" class="btn btn-night btn-mobile-back" onclick="event.preventDefault(); history.back();">
                 <i class="fas fa-chevron-left"></i> ${lang.btn_back}
             </a>
         </div>
 
-        <div class="header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0 0 0; gap: 0; line-height: 1;">
-            <div style="display: flex; flex-direction: row; align-items: center; gap: 15px; margin-bottom: 0;">
-                <h1 style="color: #fff; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; margin: 0; white-space: nowrap; text-shadow: 0 0 15px rgba(255,255,255,0.2);">
-                    ${t.info}
-                </h1>
-                <img src="kiwi_splash_Night_PN.png" alt="Project Night" style="width: 300px; height: auto; filter: drop-shadow(0 0 20px rgba(255,0,0,0.7)); display: block; margin: 0;">
-            </div>
-            <div style="font-size: 1.1rem; font-weight: 800; color: #fff; text-align: center; text-transform: uppercase; text-shadow: 0 0 10px #ff0000; letter-spacing: 3px; margin-top: -15px; padding: 0; line-height: 1; position: relative; z-index: 5;">
-                By [EV] Energizer
-            </div>
-        </div>
-        
-        <div class="article-scroll-container" style="max-height: 60vh; overflow-y: auto; margin: 15px 0 5px 0; padding-right: 10px; position: relative;">
-            <div class="article-image-wrapper" style="position: relative; width: 100%; max-width: 600px; margin: 15px auto 25px auto; min-height: 250px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid rgba(255, 0, 0, 0.2);">
-                <div class="image-bg" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('Project_night_Icon.png') no-repeat; background-size: cover; background-position: 50% 20%; opacity: 0.5; -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 95%); mask-image: radial-gradient(circle at center, black 40%, transparent 95%); z-index: 1;"></div>
-                <div style="position: relative; z-index: 2; width: 100%; height: 60px; background: linear-gradient(to top, rgba(10,0,0,1), transparent);"></div>
+        <div class="night-article-full-scroll">
+            <div class="pnt-top-telemetry">
+                <div class="pnt-boot-line">${t.sysBoot}</div>
+                <div class="pnt-trace-lines">${t.sysTrace}</div>
             </div>
 
-            <div class="article-content" style="max-width: 700px; margin: 0 auto; padding: 0 20px; font-family: 'Courier New', monospace; color: #eee;">
-                <div class="article-section" style="margin-bottom: 30px;">
-                    <p style="line-height: 1.7; text-align: justify; border-left: 3px solid #ff0000; padding-left: 15px;">${t.p1}</p>
-                    <p style="line-height: 1.7; margin-top: 15px;">${t.p2}</p>
-                    <div style="margin: 25px auto; border: 1px solid #333; padding: 4px; background: #000; max-width: 550px;">
-                        <img src="Night_preview4.jpg" alt="Preview 4" style="width: 100%; height: auto; display: block; opacity: 0.9;">
-                        <div style="font-size: 0.7rem; color: #ff0000; padding: 5px; text-transform: uppercase;">${t.caption}</div>
+            <div class="header pnt-hero-header">
+                <div class="pnt-square-icon-frame">
+                    <span class="pnt-corner tl"></span>
+                    <span class="pnt-corner tr"></span>
+                    <span class="pnt-corner bl"></span>
+                    <span class="pnt-corner br"></span>
+                    <img src="Project_night_Icon.png" alt="Project Night Icon">
+                </div>
+
+                <img src="kiwi_splash_Night_PN.png" alt="Project Night" class="pnt-title-png">
+
+                <div class="pnt-subtitle">${subHeaderTop}</div>
+                <div class="pnt-author">${authorCredit}</div>
+            </div>
+
+            <div class="article-content pnt-terminal-body">
+                <div class="pnt-log-block">
+                    <div class="pnt-log-divider">${t.introLog}</div>
+                    <div class="pnt-overview-box">
+                        <p>${t.p1}</p>
+                        <p>${t.p2}</p>
                     </div>
                 </div>
 
-                <div class="article-section" style="margin-bottom: 30px;">
-                    <p style="line-height: 1.7;">${t.p3}</p>
-                    <div style="margin: 25px auto; border: 1px solid #333; padding: 4px; background: #000; max-width: 550px;">
-                        <img src="Night_preview3.jpg" alt="Preview 3" style="width: 100%; height: auto; display: block;">
+                <div class="pnt-log-block">
+                    <div class="pnt-log-divider">${t.featuresLog}</div>
+                    <div class="pnt-modules-grid">
+                        ${featuresHTML}
                     </div>
                 </div>
 
-                <div class="article-section" style="margin-bottom: 30px;">
-                    <p style="line-height: 1.7;">${t.p4}</p>
-                    <div style="margin: 25px auto; border: 1px solid #333; padding: 4px; background: #000; max-width: 550px;">
-                        <img src="Night_preview2.jpg" alt="Preview 2" style="width: 100%; height: auto; display: block;">
+                <div class="pnt-log-block">
+                    <div class="pnt-log-divider">${t.galleryLog}</div>
+                    <div class="pnt-screenshots-grid">
+                        ${galleryHTML}
                     </div>
                 </div>
 
-                <div style="margin-top: 40px; text-align: center; border-top: 1px solid #333; padding-top: 20px;">
-                    <img src="Night_preview1.jpg" alt="Preview 1" style="width: 100%; max-width: 500px; height: auto; margin-bottom: 20px; border: 1px solid #ff0000;">
-                    <h2 style="color: #fff; text-transform: uppercase; letter-spacing: 2px; font-size: 1.2rem;">${t.playNow}</h2>
-                    <p style="color: #ff0000; font-weight: bold; margin-top: 10px;">${t.platforms}</p>
+                <div class="pnt-log-block">
+                    <div class="pnt-log-divider">${t.footerLog}</div>
+                    <div class="pnt-cta-terminal">
+                        <h3>${t.footerTitle}</h3>
+                        <p>${t.footerNote}</p>
+                        <a href="#" class="btn pnt-cta-btn" id="night-article-go-dl">
+                            <i class="fas fa-download"></i> ${t.btnGoDl}
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="back-btn-wrapper" style="padding: 15px 0; display: flex; justify-content: center;">
-            <a href="#" class="btn" id="back-to-night-main">${lang.btn_back}</a>
+            <div class="back-btn-wrapper">
+                <a href="#" class="btn btn-night" id="back-to-night-main">${lang.btn_back}</a>
+            </div>
         </div>
     `;
 
-    // ИСПРАВЛЕНО: Кнопка назад использует системную историю
+section.querySelectorAll('.pnt-shot-card').forEach(card => {
+    card.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openSmoothLightbox(card, true);
+    };
+});
+
+    section.querySelector('#night-article-go-dl').onclick = (e) => {
+        e.preventDefault();
+        history.back();
+    };
+
     section.querySelector('#back-to-night-main').onclick = (e) => {
         e.preventDefault();
         history.back();
