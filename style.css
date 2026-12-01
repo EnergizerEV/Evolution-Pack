@@ -3987,6 +3987,12 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     );
 }
 
+.evo-article-full-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
 .evo-article-header {
     width: 100%;
     max-width: 860px;
@@ -3999,21 +4005,34 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
 }
 
 .evo-article-avatar-ring {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    padding: 3px;
+    width: 110px !important;
+    height: 110px !important;
+    min-width: 110px !important;
+    min-height: 110px !important;
+    border-radius: 50% !important;
+    padding: 3px !important;
     border: 2px solid var(--current-accent);
     box-shadow: 0 0 25px rgba(0, 255, 216, 0.45), inset 0 0 15px rgba(0, 255, 216, 0.25);
-    margin-bottom: 6px;
+    margin: 0 auto 6px auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
 }
 
 .evo-article-avatar-ring img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
 }
 
 .evo-article-header h1 {
@@ -4247,56 +4266,6 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     gap: 8px;
 }
 
-/* Лайтбокс для увеличения скриншотов */
-.evo-lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 5, 8, 0.92);
-    backdrop-filter: blur(6px);
-    z-index: 2000005;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.evo-lightbox-inner {
-    max-width: 92vw;
-    max-height: 90vh;
-    border: 1px solid var(--current-accent);
-    background: #02080a;
-    box-shadow: 0 0 40px rgba(0, 255, 216, 0.3);
-    padding: 8px;
-}
-
-.evo-lightbox-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 6px 8px 6px;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.78rem;
-    color: var(--current-accent);
-    letter-spacing: 1px;
-}
-
-.evo-lightbox-close {
-    font-weight: bold;
-    padding: 2px 6px;
-}
-
-.evo-lightbox-close:hover {
-    background: var(--current-accent);
-    color: #000;
-}
-
-.evo-lightbox-inner img {
-    max-width: 88vw;
-    max-height: 78vh;
-    display: block;
-    object-fit: contain;
-}
-
 @media screen and (max-width: 768px) {
     .evo-archives-grid,
     .evo-screenshots-grid {
@@ -4308,8 +4277,10 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     }
 
     .evo-article-avatar-ring {
-        width: 84px;
-        height: 84px;
+        width: 96px !important;
+        height: 96px !important;
+        min-width: 96px !important;
+        min-height: 96px !important;
     }
 }
 
@@ -4483,13 +4454,6 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     z-index: 1;
 }
 
-@media screen and (max-width: 768px) {
-    .pnt-title-png {
-        width: 245px !important;
-        margin: -98px auto -98px auto !important;
-    }
-}
-
 .pnt-subtitle {
     font-family: 'Source Code Pro', monospace;
     font-size: 0.78rem;
@@ -4554,7 +4518,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     color: #ead6d6;
 }
 
-/* Карточки модулей — прежняя форма со скошенными углами, при наведении багрово-грязно-красная обводка */
+/* Карточки модулей */
 .pnt-modules-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4640,11 +4604,26 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     color: #c9a7a7;
 }
 
-/* Галерея визуальных логов — багрово-грязно-красная обводка при наведении */
+/* Галерея визуальных логов */
 .pnt-screenshots-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+}
+
+.pnt-shot-card,
+.evo-shot-card {
+    position: relative !important;
+    z-index: 15 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer !important;
+}
+
+.pnt-shot-card *,
+.evo-shot-card * {
+    pointer-events: none !important;
 }
 
 .pnt-shot-card {
@@ -4703,7 +4682,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     text-transform: uppercase;
 }
 
-/* Финальный блок и обычная прямоугольная кнопка "Перейти к загрузке" */
+/* Финальный блок и кнопка "Перейти к загрузке" */
 .pnt-cta-terminal {
     text-align: center;
     padding: 24px 20px;
@@ -4756,35 +4735,24 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     margin-bottom: 20px;
 }
 
-/* Лайтбокс с багрово-грязно-красной обводкой */
-.evo-lightbox.night-lightbox .evo-lightbox-inner {
-    border-color: #9e1414;
-    background: #0a0101;
-    box-shadow: 0 0 40px rgba(150, 12, 12, 0.5);
-}
-
-.evo-lightbox.night-lightbox .evo-lightbox-top {
-    color: #ff5555;
-}
-
-.evo-lightbox.night-lightbox .evo-lightbox-close:hover {
-    background: #9e1414;
-    color: #fff;
-}
-
 @media screen and (max-width: 768px) {
     .evo-section[data-type="night_about_article"],
     .evo-section.night-mode-article {
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
     }
 
     .night-article-full-scroll {
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-        padding: 20px 12px 40px 12px;
+        height: 100% !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        padding: 55px 12px 75px 12px;
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -4796,6 +4764,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
 
     .pnt-title-png {
         width: 245px !important;
+        margin: -98px auto -98px auto !important;
     }
 
     .pnt-modules-grid,
@@ -4804,84 +4773,17 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     }
 }
 
-/* Полноэкранный лайтбокс поверх виньетки Red Mode */
-.pnt-lightbox {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    background: rgba(3, 0, 0, 0.94) !important;
-    backdrop-filter: blur(6px);
-    z-index: 9999990 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 20px;
-    box-sizing: border-box;
-    pointer-events: all !important;
-}
-
-.pnt-lightbox-inner {
-    max-width: 92vw;
-    max-height: 90vh;
-    border: 1px solid #9e1414;
-    background: #0a0101;
-    box-shadow: 0 0 40px rgba(150, 12, 12, 0.55);
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    z-index: 9999991 !important;
-}
-
-.pnt-lightbox-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 4px 6px 8px 6px;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.78rem;
-    color: #ff5555;
-    letter-spacing: 1px;
-}
-
-.pnt-lightbox-close {
-    background: rgba(140, 10, 10, 0.25);
-    border: 1px solid #9e1414;
-    color: #ff6666;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.8rem;
-    font-weight: bold;
-    padding: 3px 9px;
-    pointer-events: all !important;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.pnt-lightbox-close:hover {
-    background: #9e1414;
-    color: #ffffff;
-}
-
-.pnt-lightbox-inner img {
-    max-width: 88vw;
-    max-height: 78vh;
-    width: auto;
-    height: auto;
-    display: block;
-    object-fit: contain;
-}
-
 /* === ПЛАВНЫЙ ЛАЙТБОКС ДЛЯ EVO_ABOUT_ARTICLE И NIGHT_ABOUT_ARTICLE === */
 .smooth-lightbox {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
+    height: 100dvh !important;
     background: rgba(0, 0, 0, 0);
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
-    z-index: 9999990 !important;
+    z-index: 999990 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -4904,6 +4806,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
 .smooth-lightbox-inner {
     max-width: 90vw;
     max-height: 90vh;
+    max-height: 90dvh;
     padding: 8px;
     border-radius: 4px;
     display: flex;
@@ -4911,7 +4814,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     will-change: transform, opacity;
     transform-origin: center center;
     position: relative;
-    z-index: 9999991 !important;
+    z-index: 999991 !important;
 }
 
 /* Тема EVolution Pack (Dark-Aqua) */
@@ -4974,8 +4877,11 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     font-size: 0.8rem;
     font-weight: bold;
     padding: 3px 9px;
+    min-width: 40px;
+    min-height: 34px;
     border-radius: 3px;
     pointer-events: all !important;
+    touch-action: manipulation !important;
     transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -4989,6 +4895,7 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
 .smooth-lightbox-img-box img {
     max-width: 86vw;
     max-height: 78vh;
+    max-height: 78dvh;
     width: auto;
     height: auto;
     display: block;

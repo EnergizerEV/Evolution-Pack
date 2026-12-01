@@ -1597,6 +1597,7 @@ function showMenu(type, prevEl = mainWrapper) {
     document.body.appendChild(lightbox);
     if (typeof window.ensureCursorOnTop === 'function') window.ensureCursorOnTop();
 
+    
     const inner = lightbox.querySelector('.smooth-lightbox-inner');
     const topBar = lightbox.querySelector('.smooth-lightbox-top');
 
@@ -2797,10 +2798,29 @@ section.querySelector('#ny-pack-trigger').onclick = function() {
     `;
 
 section.querySelectorAll('.pnt-shot-card').forEach(card => {
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+
+    card.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
+        e.stopPropagation();
+    }, true);
+
+    card.addEventListener('pointermove', (e) => {
+        if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) {
+            moved = true;
+        }
+    }, true);
+
     card.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openSmoothLightbox(card, true);
+        if (!moved) {
+            openSmoothLightbox(card, true);
+        }
     };
 });
 
