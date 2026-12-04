@@ -1,11 +1,23 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <!-- ========================================================================
+         ОГЛАВЛЕНИЕ INDEX.HTML (Evolution | Terminal)
+         [01] Мета-данные, аналитика, шрифты и подключение style.css
+         [02] Фоновые слои (снег, плавно движущаяся сетка, курсор, виньетка)
+         [03] Верхняя панель управления (звук, язык RU/EN/ES, зимний режим)
+         [04] Боковые соцсети, кнопка возврата и консоль EVO_OS (~)
+         [05] Экран загрузки и главный терминал (логотип + 5 карточек)
+         [06] Статус-бар, футер (пасхалка M45T0D0NM4N) и виджет патчноутов
+         ======================================================================== -->
+
+    <!-- [01] МЕТА-ДАННЫЕ И ШРИФТЫ -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Evolution | Terminal</title>
-    
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4HCTM7RPBW"></script>
+    <meta name="description" content="Evolution | Terminal — EVolution Pack, Project Night, QoL mods and guides for SAS: Zombie Assault 4.">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4HCTM7RPBW"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -14,163 +26,168 @@
     </script>
 
     <link rel="icon" type="image/png" href="EV_Dark_2k.png">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Tektur:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="aqua-mode">
+
+    <!-- [02] ФОНОВЫЕ СЛОИ (СНЕГ, СЕТКА, КУРСОР, ВИНЬЕТКА) -->
     <canvas id="snow-canvas"></canvas>
+    <div class="ny-visor-glow" aria-hidden="true"></div>
     <div class="ambient-breathing"></div>
-<div class="lang-switcher">
-    <div onclick="toggleMute()" id="sound-toggle" class="lang-btn" title="Mute / Unmute">
-        <i class="fas fa-volume-up" id="sound-icon"></i>
-    </div>
-    <div onclick="setLanguage('ru')" id="lang-ru" class="lang-btn active">RU</div>
-    <div onclick="setLanguage('en')" id="lang-en" class="lang-btn">EN</div>
-    <div onclick="setLanguage('es')" id="lang-es" class="lang-btn">ES</div>
-    <div onclick="toggleNewYearMode()" id="ny-toggle" class="lang-btn" title="New Year Theme">
-        <i class="fas fa-snowflake" id="ny-icon"></i>
-    </div>
-</div>
     <canvas id="grid-canvas"></canvas>
     <div id="custom-cursor"></div>
     <div class="vignette" id="vignette"></div>
-    
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Твои остальные ссылки на шрифты и стили -->
-
-    <div class="social-sidebar">
-        
-        <a href="https://www.youtube.com/@energizerSAS4" target="_blank" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://discord.gg/6heUegeJWj" target="_blank" class="social-link" title="Discord"><i class="fab fa-discord"></i></a>
-        <a href="https://www.tiktok.com/@energizerev_sas4" target="_blank" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    <!-- [03] ВЕРХНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ (ЗВУК / ЯЗЫК / НОВЫЙ ГОД) -->
+    <div class="lang-switcher">
+        <div onclick="toggleMute()" id="sound-toggle" class="lang-btn" title="Mute / Unmute">
+            <i class="fas fa-volume-up" id="sound-icon"></i>
+        </div>
+        <div onclick="setLanguage('ru')" id="lang-ru" class="lang-btn active">RU</div>
+        <div onclick="setLanguage('en')" id="lang-en" class="lang-btn">EN</div>
+        <div onclick="setLanguage('es')" id="lang-es" class="lang-btn">ES</div>
+        <div onclick="toggleNewYearMode()" id="ny-toggle" class="lang-btn" title="New Year Theme">
+            <i class="fas fa-snowflake" id="ny-icon"></i>
+        </div>
     </div>
-    <!-- Плавающий логотип возврата на главный экран -->
+
+    <button type="button" id="cmd-tray-pill" class="cmd-tray-pill" style="display: none;" title="Restore CMD Console">
+        <span class="cmd-tray-dot"></span>
+        <span class="cmd-tray-label">[ &gt;_ CMD // MINIMIZED ]</span>
+    </button>
+
+    <!-- [04] СОЦСЕТИ, КНОПКА ВОЗВРАТА НА ГЛАВНУЮ И КОНСОЛЬ EVO_OS -->
+    <div class="social-sidebar">
+        <a href="https://www.youtube.com/@energizerSAS4" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://discord.gg/6heUegeJWj" target="_blank" rel="noopener noreferrer" class="social-link" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://www.tiktok.com/@energizerev_sas4" target="_blank" rel="noopener noreferrer" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <!-- Плавающий логотип возврата на главный экран (появляется в подменю) -->
     <div id="home-corner-logo" title="Return to Main Terminal">
         <div class="home-logo-base"></div>
         <div class="home-logo-glitch"></div>
     </div>
 
+    <!-- Выпадающая консоль команд (клавиша ~ или клик по M45T0D0NM4N) -->
     <div id="term-console">
-        <span style="color:var(--current-accent)">EVO_OS ></span>
+        <span style="color:var(--current-accent)">EVO_OS &gt;</span>
         <input type="text" id="term-input" placeholder="Type command..." autocomplete="off">
     </div>
 
+    <!-- [05] ЭКРАН ЗАГРУЗКИ И ГЛАВНЫЙ ТЕРМИНАЛ -->
     <div id="loading-screen">
         <div class="loading-text">INITIALIZING EVO_OS...</div>
         <div class="progress-bar-container"><div class="progress-bar-fill"></div></div>
     </div>
 
-<div id="main-content">
-    <div class="crt-scanlines"></div>
-    <div class="scan-line"></div>
-    
-    <!-- zoom-wrapper — это главный контейнер (mainWrapper в JS) -->
-    <div class="zoom-wrapper">
-        
-        <!-- ЛОГОТИП -->
-        <div class="logo-wrapper parallax-layer" data-strength="60">
-            <div id="logo-main" class="glitch-logo logo-base"></div>
-            <div id="logo-err" class="glitch-logo logo-glitch"></div>
-        </div>
+    <div id="main-content">
+        <div class="crt-scanlines"></div>
+        <div class="scan-line"></div>
 
-        <!-- ЗАГОЛОВОК -->
-        <div class="header parallax-layer" data-strength="90">
-            <h1><span>EV</span>olution</h1>
-        </div>
+        <!-- zoom-wrapper — главный контейнер стартового экрана -->
+        <div class="zoom-wrapper">
 
-        <!-- КАРТОЧКА №1: EVOLUTION PACK -->
-        <div class="card aqua-style parallax-layer" data-strength="150">
-            <div class="card-body">
-                <h2><span class="glow-part">EV</span>olution <span class="glow-part">Pa</span>ck</h2>
-                <p class="type-output" data-text="Классический текстур пак, включая Dark-Aqua, снаряжение и скины."></p>
-                <div class="card-btns">
-                    <!-- Кнопки добавятся через JS или вручную здесь -->
+            <!-- Центральный логотип -->
+            <div class="logo-wrapper parallax-layer" data-strength="60">
+                <div id="logo-main" class="glitch-logo logo-base"></div>
+                <div id="logo-err" class="glitch-logo logo-glitch"></div>
+                <div id="logo-slice" class="glitch-logo logo-slice"></div>
+            </div>
+
+            <!-- Главный графический заголовок -->
+            <div class="header header-title-gfx parallax-layer" data-strength="90" aria-label="EVolution">
+                <img src="EV_Title_Text.png" alt="EVolution" class="ev-title-img ev-title-aqua" draggable="false">
+                <img src="EV_Title_Text_Red.png" alt="EVolution" class="ev-title-img ev-title-red" draggable="false">
+            </div>
+
+            <!-- КАРТОЧКА №1: EVOLUTION PACK -->
+            <div class="card aqua-style parallax-layer" data-strength="150">
+                <div class="card-body">
+                    <h2><span class="glow-part">EV</span>olution <span class="glow-part">Pa</span>ck</h2>
+                    <p class="type-output" data-text="Классический текстур пак, включая Dark-Aqua, снаряжение и скины."></p>
+                    <div class="card-btns"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- КАРТОЧКА №2: PROJECT NIGHT -->
-        <div class="card night-style parallax-layer" data-strength="150">
-            <h2>PROJECT <span class="night-glow">NIGHT</span></h2>
-            <p class="type-output" data-text="Ночная тема, новый интерфейс и многое другое!"></p>
-        </div>
+            <!-- КАРТОЧКА №2: PROJECT NIGHT -->
+            <div class="card night-style parallax-layer" data-strength="150">
+                <h2>PROJECT <span class="night-glow">NIGHT</span></h2>
+                <p class="type-output" data-text="Ночная тема, новый интерфейс и многое другое!"></p>
+            </div>
 
-        <!-- КАРТОЧКА №3: MISC_DATA -->
-        <div class="card misc-style parallax-layer" data-strength="150">
-            <h2><span class="glow-part">MI</span>SC<span>_DATA</span></h2>
-            <p class="type-output" data-text="Additional modifications, music, and experimental files."></p>
-        </div>
+            <!-- КАРТОЧКА №3: MISC_DATA -->
+            <div class="card misc-style parallax-layer" data-strength="150">
+                <h2><span class="glow-part">MI</span>SC<span>_DATA</span></h2>
+                <p class="type-output" data-text="Additional modifications, music, and experimental files."></p>
+            </div>
 
-        <!-- КОНТЕЙНЕР ДЛЯ НИЖНИХ КАРТОЧЕК (ТЕПЕРЬ ВНУТРИ) -->
+            <!-- НИЖНИЕ КАРТОЧКИ (ЗАМОРОЖЕННЫЕ ПАКИ) -->
             <div class="bottom-row-container">
-    <!-- SAMURAI -->
-    <div class="card samurai-frozen parallax-layer half-card" data-strength="150">
-        <div class="frozen-badge" id="frozen-tag-1">FROZEN</div>
-        <h3 id="samurai-title">SAMURAI_PACK</h3>
-        <p class="type-output" id="samurai-desc" data-text="[RESTRICTED]"></p>
-    </div>
+                <div class="card samurai-frozen parallax-layer half-card" data-strength="150">
+                    <div class="frozen-badge" id="frozen-tag-1">FROZEN</div>
+                    <h3 id="samurai-title">SAMURAI_PACK</h3>
+                    <p class="type-output" id="samurai-desc" data-text="[RESTRICTED]"></p>
+                </div>
 
-    <!-- MINIMALISM -->
-    <div class="card minimalism-frozen parallax-layer half-card" data-strength="150">
-        <div class="frozen-badge" id="frozen-tag-2">FROZEN</div>
-        <h3 id="minimalism-title">MINIMALISM_PACK</h3>
-        <p class="type-output" id="minimalism-desc" data-text="[ENCRYPTED]"></p>
-    </div>
-</div>
+                <div class="card minimalism-frozen parallax-layer half-card" data-strength="150">
+                    <div class="frozen-badge" id="frozen-tag-2">FROZEN</div>
+                    <h3 id="minimalism-title">MINIMALISM_PACK</h3>
+                    <p class="type-output" id="minimalism-desc" data-text="[ENCRYPTED]"></p>
+                </div>
+            </div>
 
-        </div> <!-- /bottom-row-container -->
+        </div> <!-- /zoom-wrapper -->
+    </div> <!-- /main-content -->
 
-    </div> <!-- /zoom-wrapper -->
-</div> <!-- /main-content -->
-
-
+    <!-- [06] СТАТУС-БАР, ФУТЕР И ВИДЖЕТ ПАТЧНОУТОВ -->
     <div id="sys-status">
-    CPU_LOAD: <span id="cpu-val">00</span>% 
-    <span>SYSTEM: STABLE</span> 
-    MODE: <span id="mode-text">AQUA_CORE</span>
-    <span class="terminal-stats" style="margin-left: 15px; color: var(--current-accent); text-shadow: 0 0 5px var(--current-accent); opacity: 0.8;">
-        SESS_ID: <span id="visitor-count">--------</span>
-    </span>
-</div>
+        CPU_LOAD: <span id="cpu-val">00</span>%
+        <span>SYSTEM: STABLE</span>
+        MODE: <span id="mode-text">AQUA_CORE</span>
+        <span class="terminal-stats" style="margin-left: 15px; color: var(--current-accent); text-shadow: 0 0 5px var(--current-accent); opacity: 0.8;">
+            SESS_ID: <span id="visitor-count">--------</span>
+        </span>
+    </div>
 
-    <div class="footer">
-        UNAUTHORIZED ACCESS // <div class="scramble-text" id="nickname">M45T0D0NM4N</div> // V.6.3
+    <div class="footer" id="footer-access-bar">
+        <span class="footer-default-line" id="footer-default-line"><span id="footer-access-status">UNAUTHORIZED ACCESS</span> // <span class="scramble-text" id="nickname">M45T0D0NM4N</span> // V.6.5</span>
+        <span class="footer-core-hint" id="footer-core-hint" aria-live="polite"></span>
     </div>
 
     <div class="demo-footer-text">By [EV] Energizer</div>
 
+    <!-- Виджет патчноутов (на ПК — сбоку от карточек, на мобильных — сворачивается за кнопку PATCH_NOTES) -->
     <div class="patch-widget" id="patch-widget">
-    <div class="patch-header">
-        <span class="patch-title"><i class="fas fa-terminal"></i> <span id="patch-header-title">SYSTEM_LOG</span></span>
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span id="patch-version" class="patch-ver">V.5.5</span>
-            <i class="fas fa-times close-patch" onclick="closePatchWidget()"></i>
+        <div class="patch-header">
+            <span class="patch-title"><i class="fas fa-terminal"></i> <span id="patch-header-title">SYSTEM_LOG</span></span>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span id="patch-version" class="patch-ver">V.5.5</span>
+                <i class="fas fa-times close-patch" onclick="closePatchWidget()"></i>
+            </div>
         </div>
-    </div>
-    
-    <div class="patch-body">
-        <div class="patch-img-container">
-            <img id="patch-img" src="patch_evo.jpg" alt="patch">
-        </div>
-        <div class="patch-content">
-            <p id="patch-text">Загрузка данных...</p>
-        </div>
-    </div>
 
-    <div class="patch-footer">
-        <button type="button" onclick="prevPatch()" class="p-nav">
-            <i class="fas fa-angle-left"></i> <span id="btn-patch-prev">PREV</span>
-        </button>
-        <div id="patch-dots" class="p-dots"></div>
-        <button type="button" onclick="nextPatch()" class="p-nav">
-            <span id="btn-patch-next">NEXT</span> <i class="fas fa-angle-right"></i>
-        </button>
+        <div class="patch-body">
+            <div class="patch-img-container">
+                <img id="patch-img" src="patch_evo.jpg" alt="patch">
+            </div>
+            <div class="patch-content">
+                <p id="patch-text">Загрузка данных...</p>
+            </div>
+        </div>
+
+        <div class="patch-footer">
+            <button type="button" onclick="prevPatch()" class="p-nav">
+                <i class="fas fa-angle-left"></i> <span id="btn-patch-prev">PREV</span>
+            </button>
+            <div id="patch-dots" class="p-dots"></div>
+            <button type="button" onclick="nextPatch()" class="p-nav">
+                <span id="btn-patch-next">NEXT</span> <i class="fas fa-angle-right"></i>
+            </button>
+        </div>
     </div>
-</div>
 
     <div id="patch-notes-trigger" onclick="openPatchWidget()">
         PATCH_NOTES
