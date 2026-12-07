@@ -1910,7 +1910,7 @@ body.red-mode .sub-card:hover .tag-info {
     flex-direction: row;
     justify-content: center;
     align-items: flex-start;
-    gap: 45px;
+    gap: 36px;
     width: 100%;
     max-width: 850px;
     margin: 25px auto 25px auto;
@@ -1922,7 +1922,7 @@ body.red-mode .sub-card:hover .tag-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 200px;
+    width: 224px;
     position: relative;
 }
 
@@ -1930,6 +1930,7 @@ body.red-mode .sub-card:hover .tag-info {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     user-select: none;
 }
@@ -1975,32 +1976,93 @@ body.red-mode .sub-card:hover .tag-info {
     filter: drop-shadow(0 0 25px rgba(0, 215, 255, 0.95));
 }
 
-.qol-pack-title {
-    margin: 16px 0 0 0;
-    font-size: 0.95rem;
-    color: #fff;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+.qol-pack-item[data-theme="aqua"] {
+    --title-hl-color: #00ffd8;
 }
 
-.qol-pack-item[data-theme="aqua"]:hover .qol-pack-title,
-.qol-pack-item[data-theme="aqua"].open .qol-pack-title {
-    color: var(--aqua);
-    text-shadow: 0 0 10px var(--aqua);
+.qol-pack-item[data-theme="red"] {
+    --title-hl-color: #d91e1e;
 }
 
-.qol-pack-item[data-theme="red"]:hover .qol-pack-title,
-.qol-pack-item[data-theme="red"].open .qol-pack-title {
-    color: #c82222;
-    text-shadow: 0 0 10px rgba(158, 20, 20, 0.85);
+.qol-pack-item[data-theme="ny"] {
+    --title-hl-color: #8be9ff;
 }
 
-.qol-pack-item[data-theme="ny"]:hover .qol-pack-title,
-.qol-pack-item[data-theme="ny"].open .qol-pack-title {
-    color: #00d9ff;
-    text-shadow: 0 0 10px #00d9ff;
+.sas4-plus-title-slot {
+    position: relative;
+    width: 100%;
+    height: 36px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sas4-plus-title-slot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 276px;
+    aspect-ratio: 1558 / 258;
+    transform: translate(-50%, -50%) scaleX(1);
+    transform-origin: center;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-mask-image: url('BG_HighLight.png');
+    mask-image: url('BG_HighLight.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-color: var(--title-hl-color, #00ffd8);
+    opacity: 0.48;
+    transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.qol-pack-item:hover .sas4-plus-title-slot::before,
+.qol-pack-item.open .sas4-plus-title-slot::before {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scaleX(1.1);
+}
+
+.sas4-plus-title-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 20px;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.sas4-plus-title-img--evo {
+    height: 20px;
+}
+
+.sas4-plus-title-img--ny {
+    height: 19px;
+}
+
+.sas4-plus-title-img--night {
+    width: 224px;
+    max-width: none;
+    height: auto;
+    margin: -88px 0;
+    flex-shrink: 0;
 }
 
 .qol-dl-drawer {
@@ -4966,9 +5028,35 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
         gap: 25px;
     }
 
+    .qol-pack-item {
+        width: min(240px, 88vw);
+    }
+
     .qol-logo-img {
         width: 120px;
         height: 120px;
+    }
+
+    .sas4-plus-title-slot {
+        height: 32px;
+        margin-top: 8px;
+    }
+
+    .sas4-plus-title-slot::before {
+        width: min(252px, 84vw);
+    }
+
+    .sas4-plus-title-img--evo {
+        height: 18px;
+    }
+
+    .sas4-plus-title-img--ny {
+        height: 17px;
+    }
+
+    .sas4-plus-title-img--night {
+        width: 204px;
+        margin: -82px 0;
     }
 
     .sas4-author-banner {

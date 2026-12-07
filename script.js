@@ -3680,7 +3680,7 @@ function renderSas4Plus(section) {
     const backText = lang.btn_back || "BACK";
 
     const modLinks = {
-        pc: "https://mega.nz/folder/uzw1CABK#7JIY7DZWs85El7FQQUO9Bg",
+        pc: "https://drive.google.com/file/d/1n3cp4RVlTuja6rXXU4jv7_O7lsTk2tzw/view",
         android: "https://drive.google.com/file/d/10YmpQyRynAtVArUCmO_uVAe30w0Wm8So/view",
         ios: "https://drive.google.com/file/d/166U0eGraUqF0yJQ_3NxNrwcRDbFlWD0J/view"
     };
@@ -3693,7 +3693,9 @@ function renderSas4Plus(section) {
             <div class="qol-pack-item" data-theme="aqua">
                 <div class="qol-logo-trigger">
                     <img src="EV_Dark_2k.png" alt="EVolution Pack" class="qol-logo-img">
-                    <h3 class="qol-pack-title">EVolution Pack</h3>
+                    <div class="sas4-plus-title-slot">
+                        <img src="EV_Pack_Text.png" alt="EVolution Pack" class="sas4-plus-title-img sas4-plus-title-img--evo" draggable="false">
+                    </div>
                 </div>
                 <div class="qol-dl-drawer">
                     <a href="https://drive.google.com/file/d/1at3sqvMh9IcsiJt3Pn8aRvbRPQlSMo7_/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="qol-dl-btn"><span class="i18n-label">${dlText}</span></a>
@@ -3703,7 +3705,9 @@ function renderSas4Plus(section) {
             <div class="qol-pack-item" data-theme="red">
                 <div class="qol-logo-trigger">
                     <img src="Project_Night_Icon.png" alt="Project Night" class="qol-logo-img">
-                    <h3 class="qol-pack-title">Project Night</h3>
+                    <div class="sas4-plus-title-slot sas4-plus-title-slot--night">
+                        <img src="kiwi_splash_Night_PN.png" alt="Project Night" class="sas4-plus-title-img sas4-plus-title-img--night" draggable="false">
+                    </div>
                 </div>
                 <div class="qol-dl-drawer">
                     <a href="https://drive.google.com/file/d/1bkbJ6OEsHAvdOvUfWU6PatQUzx3kRTGE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="qol-dl-btn"><span class="i18n-label">${dlText}</span></a>
@@ -3712,8 +3716,10 @@ function renderSas4Plus(section) {
 
             <div class="qol-pack-item" data-theme="ny">
                 <div class="qol-logo-trigger">
-                    <img src="EV_New Year LOGO SAS.png" alt="New Year" class="qol-logo-img">
-                    <h3 class="qol-pack-title">New Year</h3>
+                    <img src="EV_New Year LOGO SAS.png" alt="New Year Pack" class="qol-logo-img">
+                    <div class="sas4-plus-title-slot">
+                        <img src="New_Year_TXT.png" alt="New Year Pack" class="sas4-plus-title-img sas4-plus-title-img--ny" draggable="false">
+                    </div>
                 </div>
                 <div class="qol-dl-drawer">
                     <a href="https://drive.google.com/file/d/1ONF7vnk8qx3G8Z21T8Uuo5qd0cSDbbRJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="qol-dl-btn"><span class="i18n-label">${dlText}</span></a>
@@ -3841,6 +3847,19 @@ function renderSas4Plus(section) {
             const lbl = setSpotlightLabel(btn, nDlText);
             if (lbl) targets.push(lbl);
         });
+
+        const packAltNames = {
+            ru: { evo: "EVolution Pack", night: "Project Night", ny: "Новогодний пак" },
+            en: { evo: "EVolution Pack", night: "Project Night", ny: "New Year Pack" },
+            es: { evo: "EVolution Pack", night: "Project Night", ny: "Pack de Año Nuevo" }
+        };
+        const alts = packAltNames[currentLang] || packAltNames.en;
+        const evoTitleImg = section.querySelector('.sas4-plus-title-img--evo');
+        const nightTitleImg = section.querySelector('.sas4-plus-title-img--night');
+        const nyTitleImg = section.querySelector('.sas4-plus-title-img--ny');
+        if (evoTitleImg) evoTitleImg.alt = alts.evo;
+        if (nightTitleImg) nightTitleImg.alt = alts.night;
+        if (nyTitleImg) nyTitleImg.alt = alts.ny;
 
         const modH2 = section.querySelector('#sas4-plus-mod-trigger h2');
         const modTag = section.querySelector('#sas4-plus-mod-trigger .tag-info');
