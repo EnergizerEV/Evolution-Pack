@@ -3680,7 +3680,7 @@ function renderSas4Plus(section) {
     const backText = lang.btn_back || "BACK";
 
     const modLinks = {
-        pc: "https://drive.google.com/file/d/1n3cp4RVlTuja6rXXU4jv7_O7lsTk2tzw/view",
+        pc: "https://mega.nz/folder/uzw1CABK#7JIY7DZWs85El7FQQUO9Bg",
         android: "https://drive.google.com/file/d/10YmpQyRynAtVArUCmO_uVAe30w0Wm8So/view",
         ios: "https://drive.google.com/file/d/166U0eGraUqF0yJQ_3NxNrwcRDbFlWD0J/view"
     };
