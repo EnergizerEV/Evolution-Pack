@@ -2195,6 +2195,9 @@ body.red-mode .sub-card:hover .tag-info {
 
 /* Компактный баннер автора Scorcher */
 .sas4-author-banner {
+    --spot-rgb: 155, 65, 195;
+    --spot-color: #9b41c3;
+    --spot-color-soft: #d685ff;
     position: relative;
     width: fit-content;
     min-width: 340px;
@@ -2202,19 +2205,16 @@ body.red-mode .sub-card:hover .tag-info {
     margin: 22px auto 0;
     border-radius: 12px;
     overflow: hidden;
-    background:
-        radial-gradient(circle at 82% 70%, rgba(185, 28, 28, 0.28), transparent 55%),
-        linear-gradient(125deg, #1a0a0c 0%, #260d11 45%, #120809 100%);
-    background-size: 200% 200%;
-    animation: scorch-banner-flow 8s ease-in-out infinite;
-    border: 1px solid rgba(255, 72, 72, 0.34);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), inset 0 0 18px rgba(255, 45, 45, 0.08);
+    background: linear-gradient(105deg, rgba(14, 17, 38, 0.9) 0%, rgba(24, 12, 32, 0.9) 52%, rgba(36, 9, 18, 0.9) 100%);
+    border: 1px solid rgba(155, 65, 195, 0.48);
+    box-shadow: 0 0 24px rgba(125, 68, 184, 0.22);
     box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-@keyframes scorch-banner-flow {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
+.sas4-author-banner:hover {
+    border-color: rgba(185, 95, 225, 0.78);
+    box-shadow: 0 0 32px rgba(125, 68, 184, 0.38), 0 0 18px rgba(75, 92, 230, 0.24), inset 0 0 16px rgba(179, 39, 104, 0.14);
 }
 
 .sas4-author-badge {
@@ -2229,27 +2229,22 @@ body.red-mode .sub-card:hover .tag-info {
     text-transform: uppercase;
     padding: 2px 7px;
     border-radius: 4px;
-    color: #ff9c9c;
-    background: rgba(15, 5, 6, 0.75);
-    border: 1px solid rgba(255, 72, 72, 0.5);
-    box-shadow: 0 0 10px rgba(255, 50, 50, 0.22);
+    color: #f3d4f7;
+    background: linear-gradient(90deg, rgba(75, 92, 230, 0.28), rgba(222, 22, 36, 0.28));
+    border: 1px solid rgba(179, 39, 104, 0.65);
+    box-shadow: 0 0 10px rgba(143, 59, 163, 0.24);
     backdrop-filter: blur(2px);
 }
 
 .sas4-author-strip {
     height: 38px;
-    background: linear-gradient(115deg, #1e0b0d 0%, #4a1419 28%, #7a1c1c 50%, #361115 72%, #18090b 100%);
-    background-size: 240% 240%;
-    animation: scorch-strip-shimmer 6s ease-in-out infinite;
-    border-bottom: 1px solid rgba(255, 95, 95, 0.16);
-}
-
-@keyframes scorch-strip-shimmer {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
+    background: linear-gradient(90deg, rgba(75, 92, 230, 0.42) 0%, rgba(143, 59, 163, 0.38) 50%, rgba(222, 22, 36, 0.42) 100%);
+    border-bottom: 1px solid rgba(165, 65, 185, 0.35);
 }
 
 .sas4-author-content {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     gap: 18px;
@@ -2258,30 +2253,54 @@ body.red-mode .sub-card:hover .tag-info {
 }
 
 .sas4-author-avatar-wrap {
+    position: relative;
     flex-shrink: 0;
     width: 86px;
     height: 86px;
     border-radius: 50%;
-    overflow: hidden;
-    background: #140c0d;
-    border: 3px solid #140c0d;
-    animation: scorch-avatar-pulse 4s ease-in-out infinite;
-}
-
-@keyframes scorch-avatar-pulse {
-    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 65, 65, 0.7), 0 6px 18px rgba(0, 0, 0, 0.7); }
-    50%      { box-shadow: 0 0 0 2px rgba(255, 130, 95, 0.95), 0 0 18px rgba(255, 55, 45, 0.45); }
+    overflow: visible;
+    background: transparent;
+    border: none;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(125, 68, 184, 0.35));
 }
 
 .sas4-author-logo {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    z-index: 1;
+    object-fit: contain;
     display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.sas4-author-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    background: linear-gradient(95deg, #4b5ce6 0%, #7d44b8 35%, #b32768 70%, #de1624 100%);
+    -webkit-mask-image: url('Scorch_Logo_Ring.png');
+    mask-image: url('Scorch_Logo_Ring.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
 }
 
 .sas4-author-meta {
     display: flex;
+    flex: 1;
     flex-direction: column;
     justify-content: center;
     padding-top: 26px;
@@ -2290,47 +2309,62 @@ body.red-mode .sub-card:hover .tag-info {
 
 .sas4-author-text-wrap {
     position: relative;
-    display: inline-flex;
-    align-items: center;
+    display: block;
     width: 195px;
     max-width: 100%;
-}
-
-.sas4-author-text-img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: left center;
-    display: block;
+    aspect-ratio: 1440 / 212;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
     animation: scorch-text-glow 4s ease-in-out infinite;
 }
 
+.sas4-author-text-fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    background: linear-gradient(95deg, #4b5ce6 0%, #7d44b8 35%, #b32768 70%, #de1624 100%);
+    -webkit-mask-image: url('Scorch_TEXT.png');
+    mask-image: url('Scorch_TEXT.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+}
+
 @keyframes scorch-text-glow {
-    0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 55, 45, 0.4)); }
-    50%      { filter: drop-shadow(0 0 15px rgba(255, 110, 75, 0.75)); }
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(125, 68, 184, 0.36)); }
+    50%      { filter: drop-shadow(0 0 14px rgba(179, 39, 104, 0.65)); }
 }
 
 .sas4-author-text-shimmer {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     background: linear-gradient(
         110deg,
         transparent 20%,
-        rgba(255, 145, 110, 0.55) 45%,
-        rgba(255, 225, 200, 0.85) 50%,
-        rgba(255, 75, 65, 0.55) 55%,
+        rgba(145, 165, 255, 0.42) 45%,
+        rgba(255, 225, 255, 0.65) 50%,
+        rgba(255, 85, 125, 0.42) 55%,
         transparent 80%
     );
     background-size: 250% 100%;
     mix-blend-mode: screen;
     -webkit-mask-image: url('Scorch_TEXT.png');
-    -webkit-mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: left center;
     mask-image: url('Scorch_TEXT.png');
+    -webkit-mask-size: contain;
     mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
     mask-position: left center;
     animation: scorch-letters-sweep 4.5s ease-in-out infinite;
 }
@@ -2437,7 +2471,16 @@ body.red-mode .sub-card:hover .tag-info {
     font-size: 0.85rem;
     margin: 12px 0;
     border-left: 3px solid var(--current-accent);
+    overflow-wrap: anywhere;
     word-break: break-all;
+}
+
+.guide-card .code-path:last-child {
+    margin-bottom: 4px;
+}
+
+.qol-and-s2-fallback {
+    margin: 14px 0 8px;
 }
 
 /* Переключатель платформ PC / Android */
@@ -5069,8 +5112,8 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
     .sas4-author-strip { height: 32px; }
     .sas4-author-content { gap: 14px; padding: 0 16px 14px 14px; margin-top: -20px; }
     .sas4-author-avatar-wrap { width: 68px; height: 68px; }
-    .sas4-author-meta { padding-top: 22px; }
-    .sas4-author-text-wrap { width: 150px; }
+    .sas4-author-meta { padding-top: 22px; flex: 1; min-width: 0; }
+    .sas4-author-text-wrap { width: 150px; max-width: 100%; }
 
     .evo-archives-grid,
     .evo-screenshots-grid,

@@ -1530,7 +1530,8 @@ const SPOTLIGHT_SELECTOR = [
     '.btn-fullscreen-video',
     '#patch-notes-trigger',
     '.evo-archive-card',
-    '.evo-shot-card'
+    '.evo-shot-card',
+    '.sas4-author-banner'
 ].join(', ');
 
 let activeSpotHost = null;
@@ -3704,7 +3705,7 @@ function renderSas4Plus(section) {
 
             <div class="qol-pack-item" data-theme="red">
                 <div class="qol-logo-trigger">
-                    <img src="Project_Night_Icon.png" alt="Project Night" class="qol-logo-img">
+                    <img src="ProjectNight_Logo_Pack.png" alt="Project Night" class="qol-logo-img">
                     <div class="sas4-plus-title-slot sas4-plus-title-slot--night">
                         <img src="kiwi_splash_Night_PN.png" alt="Project Night" class="sas4-plus-title-img sas4-plus-title-img--night" draggable="false">
                     </div>
@@ -3716,7 +3717,7 @@ function renderSas4Plus(section) {
 
             <div class="qol-pack-item" data-theme="ny">
                 <div class="qol-logo-trigger">
-                    <img src="EV_New Year LOGO SAS.png" alt="New Year Pack" class="qol-logo-img">
+                    <img src="NewYear_Logo_Pack.png" alt="New Year Pack" class="qol-logo-img">
                     <div class="sas4-plus-title-slot">
                         <img src="New_Year_TXT.png" alt="New Year Pack" class="sas4-plus-title-img sas4-plus-title-img--ny" draggable="false">
                     </div>
@@ -3752,11 +3753,12 @@ function renderSas4Plus(section) {
             <div class="sas4-author-strip"></div>
             <div class="sas4-author-content">
                 <div class="sas4-author-avatar-wrap">
-                    <img src="Scorch_Logo.png" alt="Scorcher" class="sas4-author-logo">
+                    <img src="Scorch_Logo.png" alt="Scorcher" class="sas4-author-logo" draggable="false">
+                    <span class="sas4-author-ring" aria-hidden="true"></span>
                 </div>
                 <div class="sas4-author-meta">
-                    <div class="sas4-author-text-wrap">
-                        <img src="Scorch_TEXT.png" alt="Scorcher" class="sas4-author-text-img">
+                    <div class="sas4-author-text-wrap" role="img" aria-label="Scorcher">
+                        <span class="sas4-author-text-fill" aria-hidden="true"></span>
                         <span class="sas4-author-text-shimmer" aria-hidden="true"></span>
                     </div>
                 </div>
@@ -4481,13 +4483,14 @@ function renderQolGuide(section) {
             pc_s1: "Убедитесь, что мод <b>QoL (SAS4-Plus)</b> уже установлен.",
             pc_s2: "Перейдите в корневую папку с игрой:",
             pc_s3: "Найдите папку <b>TexturePacks</b> (создайте её, если она отсутствует).",
-            pc_s4: "Скопируйте архив <b>EVolution Pack 2.3.2 for QoL.zip</b> напрямую в папку <b>TexturePacks</b>. <span style='color:#ff4444; font-weight:bold;'>Не распаковывайте zip-архив!</span>",
+            pc_s4: "Скопируйте архив <b>EVolution Pack for QoL.zip</b> напрямую в папку <b>TexturePacks</b>. <span style='color:#ff4444; font-weight:bold;'>Не распаковывайте zip-архив!</span>",
             pc_s5: "Запустите игру.",
             and_header: "Как установить EVolution Pack (для QoL Mod) — Android",
             and_warn: "Перед началом обязательно сделайте принудительное сохранение (Force Backup) вашего профиля в настройках игры. Вход через Google Play не работает на модифицированном APK.",
             and_s1: "Установите APK мода <b>QoL</b> и запустите игру хотя бы один раз, чтобы создались необходимые системные папки.",
             and_s2: "Используя любой файловый менеджер (например, <b>ZArchiver</b>), перейдите по пути:",
-            and_s3: "Скопируйте <b>EVolution Pack 2.3.2 for QoL.zip</b> в эту папку. <span style='color:#ff4444; font-weight:bold;'>Не распаковывайте архив!</span>",
+            and_s2_fallback: "Если эта папка не создалась, используйте резервный путь:",
+            and_s3: "Скопируйте <b>EVolution Pack for QoL.zip</b> в эту папку. <span style='color:#ff4444; font-weight:bold;'>Не распаковывайте архив!</span>",
             and_s4: "Запустите игру."
         },
         en: {
@@ -4500,13 +4503,14 @@ function renderQolGuide(section) {
             pc_s1: "Make sure the <b>QoL mod</b> is already installed.",
             pc_s2: "Navigate to your game's root directory:",
             pc_s3: "Locate the <b>TexturePacks</b> folder (create one if it does not exist).",
-            pc_s4: "Copy <b>EVolution Pack 2.3.2 for QoL.zip</b> directly into the <b>TexturePacks</b> folder. <span style='color:#ff4444; font-weight:bold;'>Do not extract the zip file.</span>",
+            pc_s4: "Copy <b>EVolution Pack for QoL.zip</b> directly into the <b>TexturePacks</b> folder. <span style='color:#ff4444; font-weight:bold;'>Do not extract the zip file.</span>",
             pc_s5: "Launch the game.",
             and_header: "How to Install EVolution Pack (for QoL Mod) — Android",
             and_warn: "Before proceeding, make sure to perform a Force Backup of your profile in the game settings. Google Play login does not work on the modded APK.",
             and_s1: "Install the <b>QoL mod APK</b> and launch the game at least once so the required system directories are created.",
             and_s2: "Using any file manager (e.g., <b>ZArchiver</b>), navigate to:",
-            and_s3: "Copy <b>EVolution Pack 2.3.2 for QoL.zip</b> into this folder. <span style='color:#ff4444; font-weight:bold;'>Do not extract the file.</span>",
+            and_s2_fallback: "If this folder was not created, use the fallback path:",
+            and_s3: "Copy <b>EVolution Pack for QoL.zip</b> into this folder. <span style='color:#ff4444; font-weight:bold;'>Do not extract the file.</span>",
             and_s4: "Launch the game."
         },
         es: {
@@ -4519,13 +4523,14 @@ function renderQolGuide(section) {
             pc_s1: "Asegúrate de que el <b>mod QoL</b> ya esté instalado.",
             pc_s2: "Ve al directorio raíz de tu juego:",
             pc_s3: "Busca la carpeta <b>TexturePacks</b> (créala si no existe).",
-            pc_s4: "Copia <b>EVolution Pack 2.3.2 for QoL.zip</b> directamente en la carpeta <b>TexturePacks</b>. <span style='color:#ff4444; font-weight:bold;'>No extraigas el archivo zip.</span>",
+            pc_s4: "Copia <b>EVolution Pack for QoL.zip</b> directamente en la carpeta <b>TexturePacks</b>. <span style='color:#ff4444; font-weight:bold;'>No extraigas el archivo zip.</span>",
             pc_s5: "Inicia el juego.",
             and_header: "Cómo instalar EVolution Pack (para QoL Mod) — Android",
             and_warn: "Antes de continuar, asegúrate de realizar un Force Backup de tu perfil en los ajustes del juego. El inicio de sesión con Google Play no funciona en el APK modificado.",
             and_s1: "Instala el <b>APK del mod QoL</b> e inicia el juego al menos una vez para que se creen los directorios necesarios del sistema.",
             and_s2: "Usando cualquier gestor de archivos (por ejemplo, <b>ZArchiver</b>), navega hasta:",
-            and_s3: "Copia <b>EVolution Pack 2.3.2 for QoL.zip</b> en esta carpeta. <span style='color:#ff4444; font-weight:bold;'>No extraigas el archivo.</span>",
+            and_s2_fallback: "Si esta carpeta no se creó, usa la ruta de respaldo:",
+            and_s3: "Copia <b>EVolution Pack for QoL.zip</b> en esta carpeta. <span style='color:#ff4444; font-weight:bold;'>No extraigas el archivo.</span>",
             and_s4: "Inicia el juego."
         }
     };
@@ -4589,7 +4594,13 @@ function renderQolGuide(section) {
                     </div>
                 </div>
                 <div class="guide-card"><div class="step-num">01</div><p class="qol-and-s1">${g.and_s1}</p></div>
-                <div class="guide-card"><div class="step-num">02</div><p class="qol-and-s2">${g.and_s2}</p><div class="code-path">Android/media/com.ninjakiwi.sasza4/SAS4/TexturePacks/</div></div>
+                <div class="guide-card">
+                    <div class="step-num">02</div>
+                    <p class="qol-and-s2">${g.and_s2}</p>
+                    <div class="code-path">Android/media/com.ninjakiwi.sasza4/SAS4/TexturePacks/</div>
+                    <p class="qol-and-s2-fallback">${g.and_s2_fallback}</p>
+                    <div class="code-path">storage/emulated/0/SAS4/TexturePacks/</div>
+                </div>
                 <div class="guide-card"><div class="step-num">03</div><p class="qol-and-s3">${g.and_s3}</p></div>
                 <div class="guide-card finish-card"><div class="step-num">04</div><h3 class="qol-and-s4" style="color: var(--current-accent); text-align: center; margin: 5px 0 0 0;">${g.and_s4}</h3></div>
             </div>
@@ -4695,6 +4706,7 @@ function renderQolGuide(section) {
             ['.qol-and-header', ng.and_header, false],
             ['.qol-and-s1', ng.and_s1, true],
             ['.qol-and-s2', ng.and_s2, false],
+            ['.qol-and-s2-fallback', ng.and_s2_fallback, false],
             ['.qol-and-s3', ng.and_s3, true],
             ['.qol-and-s4', ng.and_s4, false]
         ];
