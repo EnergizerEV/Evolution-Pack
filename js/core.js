@@ -1356,6 +1356,7 @@ const SPOTLIGHT_SELECTOR = [
     '.evo-shot-card',
     '.sas4-author-banner',
     '.cp-card',
+    '.cp-showcase-card',
     '.cp-action-btn',
     '.cp-filter-btn',
     '.cp-card-btn',

@@ -725,13 +725,10 @@ function renderMiscMain(section) {
                     <div class="cp-showcase-grid-fx"></div>
                     <div class="cp-showcase-mask-fx"></div>
                 </div>
-                <span class="cp-showcase-arrow" aria-hidden="true">[ &rarr; ]</span>
                 <div class="cp-showcase-content">
                     <h2 class="cp-showcase-title" data-i18n="misc_community_btn">${s.community_btn}</h2>
                     <p class="cp-showcase-desc" id="community-packs-desc">${s.community_desc}</p>
                     <div class="cp-showcase-meta">
-                        <span class="cp-showcase-plat cp-showcase-plat-pc">PC</span>
-                        <span class="cp-showcase-plat cp-showcase-plat-android">ANDROID</span>
                         <span class="cp-showcase-count" id="community-packs-count">${s.community_tag}</span>
                     </div>
                 </div>
@@ -799,12 +796,22 @@ function renderMiscMain(section) {
                 .map((item) => getCommunityCoverSrc(item))
                 .filter(Boolean)
                 .slice(0, 3);
-            cpTileImgs.forEach((img, idx) => {
-                const src = covers[idx] || fallbackCovers[idx];
-                if (src && img.getAttribute('src') !== src) {
-                    img.src = src;
+            if (covers.length > 0) {
+                const orderedCovers = covers.slice();
+                const trailingFallbacks = ['Icon_SFX_PACK.png', 'ProjectNight_Logo_Pack.png', 'VK_AVATAR.png'];
+                for (const fb of trailingFallbacks) {
+                    if (orderedCovers.length >= 3) break;
+                    if (!orderedCovers.includes(fb)) orderedCovers.push(fb);
                 }
-            });
+                // tile-1 (idx 0) = самый дальний/задний, tile-2 (idx 1) = средний, tile-3 (idx 2) = передний/справа
+                const visualSlots = [orderedCovers[2], orderedCovers[1], orderedCovers[0]];
+                cpTileImgs.forEach((img, idx) => {
+                    const src = visualSlots[idx] || fallbackCovers[idx];
+                    if (src && img.getAttribute('src') !== src) {
+                        img.src = src;
+                    }
+                });
+            }
         })
         .catch(() => {
             // При ошибке или пустом архиве оставляем аккуратную метку ARCHIVE и фолбэк-иконки

@@ -7472,7 +7472,7 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
         box-shadow 0.28s ease;
 }
 
-/* Левая акцентная полоска: в покое тусклая 2px, при наведении — яркая сегментированная */
+/* Левая акцентная полоска: в покое тусклая 2px, при наведении — яркая сплошная */
 .cp-showcase-rail {
     position: absolute;
     left: 0;
@@ -7482,7 +7482,57 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
     z-index: 4;
     pointer-events: none;
     background: color-mix(in srgb, var(--current-accent), transparent 68%);
-    transition: width 0.22s ease, opacity 0.22s ease, box-shadow 0.26s ease;
+    transition: width 0.22s ease, background 0.22s ease, opacity 0.22s ease, box-shadow 0.26s ease;
+}
+
+.cp-showcase-card > .spot-border-fx {
+    z-index: 7;
+}
+
+/* Спокойный периодический блик в режиме ожидания */
+.cp-showcase-card::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -40%;
+    width: 34%;
+    height: 140%;
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--current-accent), transparent 90%) 35%,
+        rgba(255, 255, 255, 0.14) 50%,
+        color-mix(in srgb, var(--current-accent), transparent 90%) 65%,
+        transparent 100%
+    );
+    transform: translateX(-160%) skewX(-22deg);
+    animation: cpShowcaseSheen 6.5s ease-in-out infinite;
+}
+
+.cp-showcase-card:hover::after,
+.cp-showcase-card:focus-visible::after {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes cpShowcaseSheen {
+    0%, 58% {
+        transform: translateX(-160%) skewX(-22deg);
+        opacity: 0;
+    }
+    64% {
+        opacity: 1;
+    }
+    88% {
+        transform: translateX(460%) skewX(-22deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(460%) skewX(-22deg);
+        opacity: 0;
+    }
 }
 
 .cp-showcase-card:hover,
@@ -7519,14 +7569,8 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
 .cp-showcase-card:hover .cp-showcase-rail,
 .cp-showcase-card:focus-visible .cp-showcase-rail {
     width: 4px;
-    background: repeating-linear-gradient(
-        180deg,
-        var(--current-accent) 0px,
-        var(--current-accent) 12px,
-        rgba(0, 0, 0, 0.28) 12px,
-        rgba(0, 0, 0, 0.28) 16px
-    );
-    box-shadow: 0 0 14px color-mix(in srgb, var(--current-accent), transparent 36%);
+    background: var(--current-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--current-accent), transparent 32%);
 }
 
 /* Правая фоновая витрина с маской затухания влево */
@@ -7587,6 +7631,7 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
     top: 10px;
     transform: rotate(-9deg);
     z-index: 1;
+    animation: cpTileFloat1 7.2s ease-in-out infinite;
 }
 
 .cp-showcase-tile-2 {
@@ -7594,6 +7639,7 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
     top: 30px;
     transform: rotate(-2deg);
     z-index: 2;
+    animation: cpTileFloat2 6.4s ease-in-out -1.8s infinite;
 }
 
 .cp-showcase-tile-3 {
@@ -7601,6 +7647,22 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
     bottom: -6px;
     transform: rotate(7deg);
     z-index: 3;
+    animation: cpTileFloat3 5.8s ease-in-out -0.9s infinite;
+}
+
+@keyframes cpTileFloat1 {
+    0%, 100% { transform: translateY(0) rotate(-9deg); }
+    50% { transform: translateY(-6px) translateX(-2px) rotate(-6.5deg); }
+}
+
+@keyframes cpTileFloat2 {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(6px) translateX(2px) rotate(-4.2deg); }
+}
+
+@keyframes cpTileFloat3 {
+    0%, 100% { transform: translateY(0) rotate(7deg); }
+    50% { transform: translateY(-7px) translateX(-2px) rotate(9.5deg); }
 }
 
 .cp-showcase-grid-fx {
@@ -7628,27 +7690,6 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
         rgba(6, 14, 18, 0.16) 78%,
         transparent 100%
     );
-}
-
-.cp-showcase-arrow {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    z-index: 5;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--current-accent), transparent 46%);
-    pointer-events: none;
-    transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.24s ease;
-}
-
-.cp-showcase-card:hover .cp-showcase-arrow,
-.cp-showcase-card:focus-visible .cp-showcase-arrow {
-    color: var(--current-accent);
-    transform: translateX(3px);
-    text-shadow: 0 0 10px color-mix(in srgb, var(--current-accent), transparent 45%);
 }
 
 .cp-showcase-content {
@@ -7699,38 +7740,14 @@ body.ny-mode.red-mode .cp-modal-dl-btn {
     margin-top: 3px;
 }
 
-.cp-showcase-plat {
-    display: inline-flex;
-    align-items: center;
-    padding: 1px 6px;
-    border-radius: 0;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.56rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.35;
-    background: rgba(0, 0, 0, 0.42);
-}
-
-.cp-showcase-plat-pc {
-    color: #8ee7ff;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-}
-
-.cp-showcase-plat-android {
-    color: #ffbe66;
-    border: 1px solid rgba(255, 157, 0, 0.45);
-}
-
 .cp-showcase-count {
     font-family: 'Source Code Pro', monospace;
-    font-size: 0.62rem;
+    font-size: 0.64rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     font-variant-numeric: tabular-nums;
-    color: color-mix(in srgb, var(--current-accent), transparent 22%);
-    padding: 1px 0 1px 4px;
+    color: color-mix(in srgb, var(--current-accent), transparent 18%);
+    padding: 1px 0;
     white-space: nowrap;
 }
 
@@ -8012,11 +8029,13 @@ body.ny-mode.red-mode .cp-showcase-desc {
     .evo-archive-card:hover, .cp-card:hover, .cp-card:hover .cp-preview-img.is-cover,
     .cp-action-btn:hover, .cp-card-btn-primary:hover, .cp-modal-dl-btn:hover,
     .cp-showcase-card:hover .cp-showcase-collage,
-    .cp-showcase-card:focus-visible .cp-showcase-collage,
-    .cp-showcase-card:hover .cp-showcase-arrow,
-    .cp-showcase-card:focus-visible .cp-showcase-arrow {
+    .cp-showcase-card:focus-visible .cp-showcase-collage {
         transform: none !important;
     }
+    .cp-showcase-card::after,
+    .cp-showcase-tile-1,
+    .cp-showcase-tile-2,
+    .cp-showcase-tile-3,
     .cp-demo-card,
     .cp-demo-card::before,
     .cp-demo-cover,
@@ -8025,6 +8044,7 @@ body.ny-mode.red-mode .cp-showcase-desc {
     .cp-demo-cursor {
         animation: none !important;
     }
+    .cp-showcase-card::after { opacity: 0 !important; }
     .cp-demo-cover { opacity: 1 !important; }
     .cp-demo-slide,
     .cp-demo-counter-item,

@@ -36,5 +36,45 @@
     ],
     "virusTotalUrl": "https://www.virustotal.com/gui/url/21ff3d1652b95f313274cb4241aaf4c86fd5a58ff46dc0c7884410f774feda7f",
     "credits": "All original art belongs to Ninja Kiwi (Flash version of SAS4). Unofficial fan pack, ported and arranged by Minifraga. No art from other community packs is included."
+  },
+  {
+    "id": "tf-white-nightmare",
+    "title": "TF White Nightmare",
+    "author": "XautraiHetcuu",
+    "verified": true,
+    "updated": "2026-12-26",
+    "platforms": [
+      "ANDROID"
+    ],
+    "tags": [
+      "UI",
+      "VISUAL",
+      "MUSIC"
+    ],
+    "cover": "TF_White_Nightmare_logo.png",
+    "screenshots": [
+      "TF_White_Nightmare_Preview1.jpg",
+      "TF_White_Nightmare_Preview2.jpg",
+      "TF_White_Nightmare_Preview3.jpg",
+      "TF_White_Nightmare_Preview4.jpg"
+    ],
+    "shortDescription": {
+      "ru": "Белая версия оригинального красного интерфейса на базе EVolution Pack и Project Night. Только для Android.",
+      "en": "A white reimagining of the original red UI based on EVolution Pack & Project Night. Android only.",
+      "es": "Una versión blanca de la interfaz roja original basada en EVolution Pack y Project Night. Solo para Android."
+    },
+    "fullDescription": {
+      "ru": "Как выглядел бы оригинальный красный интерфейс SAS: Zombie Assault 4, если бы он был белым? Этот текстур-пак основан на EVolution Pack (от Evolution) и Project Night.\n\nСовместимость: только Android (несовместим с PC и SAS4+).\n\nЧто входит в эту версию:\n- Белое меню, внутриигровой HUD и другие элементы интерфейса\n- Улучшенные текстуры джойстиков (стрельба и передвижение)\n- Изменённая музыка в меню (от Capzlock)",
+      "en": "What would the original red UI look like if it were white? This texture pack is based on EVolution Pack (by Evolution) and Project Night.\n\nCompatibility: Android only (not compatible with PC or SAS4+).\n\nThis version includes:\n- White menu, in-game HUD, and UI elements\n- Improved joystick textures (shoot and move)\n- Changed menu music (by Capzlock)",
+      "es": "¿Cómo se vería la interfaz roja original si fuera blanca? Este paquete de texturas está basado en EVolution Pack (por Evolution) y Project Night.\n\nCompatibilidad: solo Android (incompatible con PC y SAS4+).\n\nEsta versión incluye:\n- Menú blanco, HUD dentro del juego y otros elementos de interfaz\n- Texturas mejoradas para los joysticks (disparo y movimiento)\n- Música del menú cambiada (por Capzlock)"
+    },
+    "downloads": [
+      {
+        "label": "Google Drive",
+        "url": "https://drive.google.com/file/d/1MxIm0N-onp-UkEg4WAr1FWjggwedukF5/view?usp=drivesdk"
+      }
+    ],
+    "virusTotalUrl": "https://www.virustotal.com/gui/file/94a155e3a4e11ee934432316c88ead58ba5b947ef8747bc37dd797aeef7ea7af?nocache=1",
+    "credits": "Based on EVolution Pack (by Evolution) & Project Night. Menu music by Capzlock."
   }
 ]
