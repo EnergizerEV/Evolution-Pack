@@ -1488,6 +1488,8 @@ body.red-mode .sub-card::before {
     font-size: 1.1rem !important;
     letter-spacing: 4px;
     margin: 0 !important;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .sub-card h2,
@@ -4846,7 +4848,9 @@ body.ny-mode #home-corner-logo .home-logo-glitch {
         text-align: center !important;
         margin-top: 0 !important;
         margin-bottom: 8px !important;
+        max-width: 100%;
         word-break: break-word;
+        overflow-wrap: anywhere;
     }
 
     .card .type-output {
@@ -5427,16 +5431,2836 @@ body #main-content .nav-state-active {
     transform: scale(1) !important;
 }
 
+/* ============================================================================
+   [10] АРХИВ COMMUNITY PACKS (#community_packs) И МОДАЛЬНОЕ ОКНО (#cp-detail-modal)
+        Строгий CRT-терминальный стиль EVO_OS
+   ============================================================================ */
+/* Фиксация вкладки #community_packs по верхнему краю:
+   панели не съезжают к центру экрана при пустом фильтре [ NO_MATCH ] */
+body:has(.evo-section[data-type="community_packs"]:not(.nav-transition-outgoing)) {
+    justify-content: flex-start;
+}
+
+body:has(.evo-section[data-type="community_packs"]:not(.nav-transition-outgoing)) #main-content {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 64px 0 44px;
+    justify-content: flex-start;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: stable both-edges;
+    box-sizing: border-box;
+}
+
+.evo-section[data-type="community_packs"] {
+    max-width: min(1180px, 94vw) !important;
+    width: 100%;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+}
+
+.cp-container {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+/* Стеклянные BIOS/CLI поверхности в духе EVolution Pack:
+   полупрозрачный фон, backdrop-filter, горизонтальный полосатый паттерн и левый акцентный край */
+.cp-info-bar,
+.cp-toolbar,
+.cp-card,
+.cp-state-box,
+.cp-modal-panel {
+    position: relative;
+    background-color: rgba(8, 28, 34, 0.44);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(var(--spot-rgb), 0.06) 2px,
+            rgba(var(--spot-rgb), 0.06) 4px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--current-accent), transparent 90%) 0%,
+            rgba(var(--spot-rgb), 0.02) 28%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(var(--spot-rgb), 0.065) 0%,
+            rgba(0, 10, 14, 0.08) 100%
+        );
+    background-repeat: repeat, no-repeat, no-repeat;
+    background-size: 100% 4px, 100% 100%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 56%);
+    border-left: 3px solid color-mix(in srgb, var(--current-accent), transparent 18%);
+    border-radius: 0;
+    box-shadow:
+        inset 10px 0 22px -14px color-mix(in srgb, var(--current-accent), transparent 58%),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055),
+        0 8px 28px rgba(0, 0, 0, 0.28);
+    box-sizing: border-box;
+}
+
+/* Единая верхняя системная строка (BIOS/CLI label strip) */
+.cp-info-bar::before,
+.cp-toolbar::before,
+.cp-card::before,
+.cp-state-box::before,
+.cp-modal-panel::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--current-accent);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(var(--spot-rgb), 0.075) 2px,
+            rgba(var(--spot-rgb), 0.075) 4px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--current-accent), transparent 80%) 0%,
+            color-mix(in srgb, var(--current-accent), transparent 92%) 62%,
+            rgba(4, 14, 18, 0.28) 100%
+        );
+    border-bottom: 1px solid color-mix(in srgb, var(--current-accent), transparent 62%);
+    pointer-events: none;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.cp-info-bar::before { content: "SYS // POLICY"; }
+.cp-toolbar::before { content: "QUERY // FILTER"; }
+.cp-card::before { content: "ENTRY_" counter(cp-entry, decimal-leading-zero); }
+.cp-state-box::before { content: "SYS // STATUS"; }
+.cp-modal-panel::before { content: "SYS // ARCHIVE_ENTRY"; }
+.cp-submit-panel::before { content: "SYS // SUBMIT_REQ"; }
+
+/* Чёткие L-образные угловые засечки поверх рамки (не перекрываются полосой и превью) */
+.cp-info-bar::after,
+.cp-toolbar::after,
+.cp-card::after,
+.cp-state-box::after,
+.cp-modal-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background-image:
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent)),
+        linear-gradient(var(--current-accent), var(--current-accent));
+    background-repeat: no-repeat;
+    background-size:
+        11px 2px, 2px 11px,
+        11px 2px, 2px 11px,
+        11px 2px, 2px 11px,
+        11px 2px, 2px 11px;
+    background-position:
+        left top, left top,
+        right top, right top,
+        left bottom, left bottom,
+        right bottom, right bottom;
+}
+
+/* Убираем статичное/туманное пятно поверх превью в карточке и модалке,
+   оставляя только живую бегущую подсветку рамки (.spot-border-fx::before) */
+.cp-card > .spot-border-fx,
+.cp-modal-panel > .spot-border-fx,
+.cp-card-preview-btn > .spot-border-fx {
+    background: none !important;
+    z-index: 5;
+}
+
+/* Информационная шапка */
+.cp-info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 36px 20px 16px;
+    border-left: 3px solid var(--current-accent);
+}
+
+/* Кнопка BACK во вкладке #community_packs в том же стеклянном стиле */
+.evo-section[data-type="community_packs"] #back-to-misc-from-cp,
+.evo-section[data-type="community_packs"] .btn-mobile-back {
+    background-color: rgba(8, 28, 34, 0.44);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(var(--spot-rgb), 0.06) 2px,
+            rgba(var(--spot-rgb), 0.06) 4px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--current-accent), transparent 90%) 0%,
+            transparent 65%
+        );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 54%);
+    border-left: 3px solid color-mix(in srgb, var(--current-accent), transparent 16%);
+    border-radius: 0;
+    box-shadow:
+        inset 10px 0 20px -14px color-mix(in srgb, var(--current-accent), transparent 55%),
+        0 6px 20px rgba(0, 0, 0, 0.24);
+}
+
+.evo-section[data-type="community_packs"] #back-to-misc-from-cp:hover,
+.evo-section[data-type="community_packs"] .btn-mobile-back:hover {
+    background-color: rgba(12, 38, 46, 0.62);
+    border-color: var(--current-accent);
+    border-left-color: var(--current-accent);
+    box-shadow:
+        inset 14px 0 24px -12px color-mix(in srgb, var(--current-accent), transparent 44%),
+        0 0 22px color-mix(in srgb, var(--current-accent), transparent 76%);
+}
+
+.cp-info-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cp-info-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--current-accent);
+}
+
+.cp-disclaimer {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: rgba(224, 240, 240, 0.88);
+}
+
+.cp-info-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+/* Акцентная терминальная кнопка (SUBMIT PACK / RESET FILTERS) в едином стиле с DOWNLOAD */
+.cp-action-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: 176px;
+    min-height: 36px;
+    height: 36px;
+    margin: 0 !important;
+    padding: 0 18px !important;
+    font-family: 'Source Code Pro', monospace !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.11em !important;
+    text-transform: uppercase !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    color: var(--current-accent) !important;
+    background-color: color-mix(in srgb, var(--current-accent), #02090d 86%) !important;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.34) 0px,
+        rgba(0, 0, 0, 0.34) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 3px
+    ) !important;
+    border: 1px solid var(--current-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 2px 0 0 var(--current-accent) !important;
+    text-shadow: none !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    box-sizing: border-box;
+}
+
+.cp-action-btn:hover {
+    color: var(--spot-color-soft, #e6fffb) !important;
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 78%) !important;
+    border-color: var(--current-accent) !important;
+    box-shadow: inset 2px 0 0 var(--current-accent), inset 0 0 0 1px color-mix(in srgb, var(--current-accent), transparent 62%) !important;
+}
+
+.cp-report-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.73rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(202, 224, 224, 0.76);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(202, 224, 224, 0.34);
+    padding-bottom: 2px;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.cp-report-prefix {
+    color: var(--current-accent);
+    font-weight: 700;
+}
+
+.cp-report-link:hover {
+    color: var(--current-accent);
+    border-bottom-color: var(--current-accent);
+}
+
+/* Поиск (командная строка) и строгие фильтры */
+.cp-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 36px 20px 16px;
+}
+
+.cp-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 52%);
+    border-bottom-color: color-mix(in srgb, var(--current-accent), transparent 22%);
+    background: rgba(4, 16, 22, 0.56);
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.42);
+    box-sizing: border-box;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.cp-search-wrap:focus-within {
+    border-color: var(--current-accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--current-accent), transparent 72%), inset 0 0 16px rgba(0, 0, 0, 0.65);
+}
+
+.cp-search-prefix {
+    flex-shrink: 0;
+    padding-left: 12px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--current-accent);
+    pointer-events: none;
+    user-select: none;
+}
+
+.cp-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #eafaf9;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.cp-search-input::placeholder {
+    color: rgba(182, 212, 212, 0.45);
+}
+
+.cp-search-input::-webkit-search-cancel-button {
+    filter: invert(1) opacity(0.6);
+}
+
+.cp-count-badge {
+    flex-shrink: 0;
+    padding: 0 12px 0 8px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--current-accent);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.cp-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.cp-filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cp-filter-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: rgba(198, 224, 224, 0.66);
+    margin-right: 2px;
+}
+
+.cp-filter-label::after {
+    content: ":";
+    opacity: 0.65;
+}
+
+.cp-filter-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cp-filter-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    min-height: 30px;
+    height: 30px;
+    background-color: rgba(5, 18, 24, 0.56);
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(var(--spot-rgb), 0.045) 2px,
+        rgba(var(--spot-rgb), 0.045) 4px
+    );
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 64%);
+    border-radius: 0;
+    color: rgba(218, 238, 238, 0.8);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.cp-filter-btn:hover {
+    color: var(--current-accent);
+    border-color: color-mix(in srgb, var(--current-accent), transparent 22%);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 90%);
+}
+
+/* Строгое активное состояние фильтра: акцентная рамка + сканлайн-подложка без глянца */
+.cp-filter-btn.is-active {
+    color: #f0fefa;
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 82%);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.34) 0px,
+        rgba(0, 0, 0, 0.34) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 3px
+    );
+    border-color: var(--current-accent);
+    box-shadow: inset 2px 0 0 var(--current-accent), inset 0 -1px 0 var(--current-accent);
+}
+
+/* Сетка карточек с автоматической BIOS-нумерацией ENTRY_01, ENTRY_02... */
+.community-grid {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    counter-reset: cp-entry;
+    box-sizing: border-box;
+}
+
+/* Состояния терминала: загрузка / пустой архив / ничего не найдено / ошибка */
+.cp-state-box {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 58px 24px 40px;
+    text-align: center;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--current-accent), transparent 44%);
+}
+
+.cp-state-code {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--current-accent);
+}
+
+.cp-state-text {
+    margin: 0;
+    max-width: 560px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: rgba(220, 238, 238, 0.86);
+}
+
+/* Карточка пака */
+.cp-card {
+    counter-increment: cp-entry;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-top: 22px;
+    border-color: var(--spot-border-rest, color-mix(in srgb, var(--current-accent), transparent 52%));
+    border-left: 3px solid color-mix(in srgb, var(--current-accent), transparent 22%);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cp-card:hover {
+    border-color: var(--current-accent);
+    border-left-color: var(--current-accent);
+    background-color: rgba(12, 38, 46, 0.6);
+    box-shadow:
+        inset 14px 0 26px -12px color-mix(in srgb, var(--current-accent), transparent 44%),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 26px color-mix(in srgb, var(--current-accent), transparent 78%);
+}
+
+.cp-card:hover::before {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(var(--spot-rgb), 0.085) 2px,
+            rgba(var(--spot-rgb), 0.085) 4px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--current-accent), transparent 72%) 0%,
+            color-mix(in srgb, var(--current-accent), transparent 88%) 66%,
+            rgba(4, 14, 18, 0.34) 100%
+        );
+}
+
+.cp-card-preview-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+    background: transparent;
+    text-align: left;
+    overflow: hidden;
+}
+
+/* CRT-слот превью: сканлайны + лёгкая виньетка, БЕЗ статичного светового пятна */
+.cp-preview-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: rgba(3, 12, 16, 0.72);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.26) 0px,
+            rgba(0, 0, 0, 0.26) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(to right, color-mix(in srgb, var(--current-accent), transparent 90%) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--current-accent), transparent 90%) 1px, transparent 1px);
+    background-size: 100% 3px, 24px 24px, 24px 24px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.cp-preview-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.16) 0px,
+            rgba(0, 0, 0, 0.16) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            transparent 56%,
+            rgba(0, 0, 0, 0.42) 100%
+        );
+    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.56);
+}
+
+.cp-preview-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.cp-preview-img,
+.cp-preview-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    box-sizing: border-box;
+    transition: opacity 0.42s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-preview-img {
+    z-index: 2;
+    opacity: 1;
+}
+
+.cp-preview-img.is-contain,
+.cp-preview-slide.is-contain {
+    object-fit: contain;
+    padding: 14px;
+}
+
+.cp-preview-img.is-cover,
+.cp-preview-slide.is-cover {
+    object-fit: cover;
+    padding: 0;
+}
+
+.cp-preview-slide {
+    opacity: 0;
+    z-index: 1;
+}
+
+.cp-preview-slide.is-active {
+    opacity: 1;
+}
+
+.cp-preview-box.is-slideshow-active .cp-preview-cover-img,
+.cp-preview-box.is-slideshow-active .cp-preview-placeholder {
+    opacity: 0;
+}
+
+.cp-card:hover .cp-preview-img.is-cover {
+    transform: scale(1.025);
+}
+
+.cp-slide-counter {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 4;
+    padding: 2px 7px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    color: var(--current-accent);
+    background: rgba(3, 12, 16, 0.84);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 36%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+}
+
+.cp-preview-box.is-slideshow-active .cp-slide-counter {
+    opacity: 1;
+}
+
+.cp-preview-box--gallery {
+    cursor: pointer;
+}
+
+.cp-modal-gallery-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+    background: rgba(4, 16, 22, 0.72);
+    border-top: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+}
+
+.cp-gallery-nav-btn {
+    padding: 4px 10px;
+    background: rgba(5, 20, 26, 0.68);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 52%);
+    border-radius: 0;
+    color: var(--current-accent);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.cp-gallery-nav-btn:hover {
+    color: var(--spot-color-soft, #e6fffb);
+    border-color: var(--current-accent);
+    background: color-mix(in srgb, var(--current-accent), #041016 80%);
+}
+
+.cp-gallery-counter {
+    color: rgba(224, 242, 242, 0.88);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+.cp-preview-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: opacity 0.35s ease;
+}
+
+.cp-preview-placeholder-text {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--current-accent), transparent 24%);
+    border: 1px dashed color-mix(in srgb, var(--current-accent), transparent 56%);
+    border-radius: 0;
+    background-color: rgba(0, 5, 8, 0.78);
+    padding: 6px 12px;
+}
+
+.cp-card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px 16px 16px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.cp-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.cp-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.cp-card-title {
+    margin: 0;
+    font-family: 'Orbitron', 'Tektur', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: #eefbfa;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Бейдж [ VERIFIED ] в едином моноширинном ритме */
+.cp-badge-verified {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 2px 6px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    color: var(--current-accent);
+    background-color: rgba(0, 8, 12, 0.85);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 32%);
+    white-space: nowrap;
+}
+
+.cp-badge-verified::before {
+    content: "[ ";
+    opacity: 0.72;
+}
+
+.cp-badge-verified::after {
+    content: " ]";
+    opacity: 0.72;
+}
+
+.cp-badge-verified[hidden],
+.cp-modal-dl-btn[hidden] {
+    display: none !important;
+}
+
+/* Метаданные: единый моноширинный ритм + tabular-nums */
+.cp-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 5px 0;
+    border-top: 1px dashed color-mix(in srgb, var(--current-accent), transparent 76%);
+    border-bottom: 1px dashed color-mix(in srgb, var(--current-accent), transparent 76%);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.71rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: rgba(198, 224, 224, 0.74);
+}
+
+.cp-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cp-meta-label {
+    opacity: 0.72;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Некликабельный подсвеченный никнейм автора */
+.community-author-name {
+    display: inline-block;
+    padding: 1px 6px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.71rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--current-accent);
+    text-shadow: 0 0 6px color-mix(in srgb, var(--current-accent), transparent 62%);
+    background: color-mix(in srgb, var(--current-accent), transparent 90%);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 60%);
+    border-radius: 0;
+    text-decoration: none;
+    cursor: default;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.cp-card-date {
+    color: rgba(186, 214, 214, 0.68);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cp-card-badges,
+.cp-modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cp-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.cp-badge-plat.cp-plat-pc {
+    color: #9ae9ff;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+}
+
+.cp-badge-plat.cp-plat-android {
+    color: #82f0aa;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.48);
+}
+
+.cp-badge-plat.cp-plat-sas4plus {
+    color: #ffd98a;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+}
+
+.cp-badge-plat.cp-plat-vanilla {
+    color: #d8e4ea;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.cp-badge-plat.cp-plat-other {
+    color: rgba(220, 238, 238, 0.85);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.cp-badge-tag {
+    color: color-mix(in srgb, var(--current-accent), #ffffff 22%);
+    background: rgba(0, 8, 12, 0.72);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+}
+
+.cp-card-desc {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.78rem;
+    line-height: 1.52;
+    color: rgba(214, 234, 234, 0.84);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.cp-card-footer-stack {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cp-card-actions {
+    margin-top: 0;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Единая высота 36px у DETAILS и DOWNLOAD, строгий терминальный вид без глянца */
+.cp-card-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.cp-card-btn-secondary {
+    color: rgba(224, 242, 242, 0.88);
+    background-color: rgba(2, 9, 13, 0.88);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+}
+
+.cp-card-btn-secondary:hover {
+    color: var(--current-accent);
+    border-color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #02090d 90%);
+}
+
+.cp-card-btn-primary {
+    color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #02090d 86%);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.34) 0px,
+        rgba(0, 0, 0, 0.34) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 3px
+    );
+    border: 1px solid var(--current-accent);
+    box-shadow: inset 2px 0 0 var(--current-accent);
+}
+
+.cp-card-btn-primary:hover {
+    color: var(--spot-color-soft, #e6fffb);
+    background-color: color-mix(in srgb, var(--current-accent), #02090d 78%);
+}
+
+/* Если кнопка DOWNLOAD отсутствует — DETAILS растягивается на всю ширину */
+.cp-card-actions > .cp-card-btn:only-child {
+    grid-column: 1 / -1;
+}
+
+/* Компактная кнопка прослушивания под DETAILS / DOWNLOAD (только для SFX/MUSIC паков с валидной ссылкой) */
+.cp-card-listen-btn {
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+    font-size: 0.69rem;
+    letter-spacing: 0.1em;
+    color: var(--current-accent);
+    background-color: rgba(2, 10, 14, 0.86);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.28) 0px,
+        rgba(0, 0, 0, 0.28) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 95%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 95%) 3px
+    );
+    border: 1px dashed color-mix(in srgb, var(--current-accent), transparent 36%);
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--current-accent), transparent 35%);
+}
+
+.cp-card-listen-btn:hover {
+    color: var(--spot-color-soft, #e6fffb);
+    border-style: solid;
+    border-color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 84%);
+}
+
+.cp-listen-label {
+    white-space: nowrap;
+}
+
+/* Модальное окно подробностей */
+.cp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(1, 5, 8, 0.88);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cp-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.cp-modal-panel {
+    overflow: hidden;
+    width: min(760px, 100%);
+    max-width: 100%;
+    max-height: min(90vh, 90dvh);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(6, 22, 28, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: color-mix(in srgb, var(--current-accent), transparent 22%);
+    border-left: 3px solid var(--current-accent);
+    box-shadow:
+        0 20px 56px rgba(0, 0, 0, 0.78),
+        inset 12px 0 28px -16px color-mix(in srgb, var(--current-accent), transparent 50%),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: scale(0.97) translateY(4px);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    box-sizing: border-box;
+}
+
+.cp-modal-backdrop.is-open .cp-modal-panel {
+    transform: scale(1) translateY(0);
+}
+
+.cp-modal-header,
+.cp-modal-body,
+.cp-modal-footer {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.cp-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 20px 13px;
+    border-bottom: 1px solid color-mix(in srgb, var(--current-accent), transparent 64%);
+    flex-shrink: 0;
+}
+
+.cp-modal-title-block {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cp-modal-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cp-modal-title {
+    margin: 0;
+    max-width: 100%;
+    font-family: 'Orbitron', 'Tektur', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #f0fefa;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.cp-modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    min-width: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: rgba(202, 228, 228, 0.78);
+    overflow-wrap: anywhere;
+}
+
+.cp-modal-close {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    background: rgba(2, 10, 14, 0.9);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 44%);
+    color: var(--current-accent);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.cp-modal-close:hover {
+    color: var(--spot-color-soft, #e6fffb);
+    background: color-mix(in srgb, var(--current-accent), #020a0e 82%);
+    border-color: var(--current-accent);
+}
+
+.cp-modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--current-accent), transparent 28%) rgba(0, 6, 10, 0.84);
+}
+
+.cp-modal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 0;
+}
+
+.cp-modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 6, 10, 0.84);
+    border-left: 1px solid color-mix(in srgb, var(--current-accent), transparent 82%);
+}
+
+.cp-modal-body::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--current-accent), transparent 34%);
+    border-radius: 0;
+}
+
+.cp-modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--current-accent);
+}
+
+.cp-modal-body::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.cp-modal-preview {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 52%);
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.cp-modal-desc {
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+    line-height: 1.72;
+    color: rgba(224, 242, 242, 0.9);
+    white-space: pre-line;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+}
+
+.cp-modal-credits {
+    margin: 0;
+    padding: 8px 12px;
+    max-width: 100%;
+    min-width: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.77rem;
+    line-height: 1.5;
+    color: rgba(210, 232, 232, 0.84);
+    background: rgba(0, 6, 10, 0.74);
+    border-left: 2px solid var(--current-accent);
+    border-top: 1px solid color-mix(in srgb, var(--current-accent), transparent 76%);
+    border-right: 1px solid color-mix(in srgb, var(--current-accent), transparent 76%);
+    border-bottom: 1px solid color-mix(in srgb, var(--current-accent), transparent 76%);
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+}
+
+.cp-modal-credits[hidden] {
+    display: none !important;
+}
+
+.cp-credits-label {
+    color: var(--current-accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.cp-modal-listen-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 20px;
+    background: rgba(2, 10, 14, 0.56);
+    border-top: 1px dashed color-mix(in srgb, var(--current-accent), transparent 62%);
+    flex-shrink: 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.cp-modal-listen-row[hidden] {
+    display: none !important;
+}
+
+.cp-modal-listen-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 16px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 90%);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.3) 0px,
+        rgba(0, 0, 0, 0.3) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 94%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 94%) 3px
+    );
+    border: 1px dashed color-mix(in srgb, var(--current-accent), transparent 34%);
+    box-shadow: inset 2px 0 0 var(--current-accent);
+    box-sizing: border-box;
+    max-width: 100%;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.cp-modal-listen-btn:hover {
+    color: var(--spot-color-soft, #e6fffb);
+    border-style: solid;
+    border-color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 80%);
+}
+
+.cp-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px 15px;
+    border-top: 1px solid color-mix(in srgb, var(--current-accent), transparent 64%);
+    flex-shrink: 0;
+}
+
+.cp-modal-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cp-vt-btn,
+.cp-submit-copy-btn,
+.cp-submit-join-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    min-height: 32px;
+    height: 32px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    color: rgba(218, 238, 238, 0.88);
+    background-color: rgba(2, 10, 14, 0.88);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 50%);
+    box-sizing: border-box;
+    white-space: nowrap;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.cp-vt-btn:hover,
+.cp-submit-copy-btn:hover,
+.cp-submit-join-btn:hover {
+    color: var(--current-accent);
+    border-color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 88%);
+}
+
+.cp-vt-btn[hidden] {
+    display: none !important;
+}
+
+.cp-modal-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cp-modal-dl-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: 152px;
+    min-height: 36px;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    font-family: 'Source Code Pro', monospace !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    color: var(--current-accent) !important;
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 86%) !important;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.34) 0px,
+        rgba(0, 0, 0, 0.34) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 1px,
+        color-mix(in srgb, var(--current-accent), transparent 92%) 3px
+    ) !important;
+    border: 1px solid var(--current-accent) !important;
+    border-radius: 0 !important;
+    box-shadow: inset 2px 0 0 var(--current-accent) !important;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    box-sizing: border-box;
+    text-align: center;
+    max-width: 100%;
+}
+
+.cp-modal-dl-btn:hover {
+    color: var(--spot-color-soft, #e6fffb) !important;
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 78%) !important;
+}
+
+/* Модальное окно требований и шаблона (#community-submit-modal) */
+.cp-submit-panel {
+    width: min(820px, 100%);
+}
+
+.cp-submit-title {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+    color: var(--current-accent);
+}
+
+.cp-submit-block,
+.cp-submit-template-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.cp-submit-section-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--current-accent);
+}
+
+.cp-submit-checklist {
+    margin: 0;
+    padding: 12px 14px 12px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.8rem;
+    line-height: 1.54;
+    color: rgba(220, 238, 238, 0.88);
+    background: rgba(0, 6, 10, 0.72);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 64%);
+    border-left: 2px solid var(--current-accent);
+    box-sizing: border-box;
+    max-width: 100%;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+}
+
+.cp-submit-checklist li {
+    padding-left: 4px;
+    overflow-wrap: anywhere;
+}
+
+.cp-submit-checklist li::marker {
+    color: var(--current-accent);
+    font-weight: 700;
+}
+
+.cp-submit-template-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+
+.cp-submit-copy-btn.is-copied {
+    color: var(--spot-color-soft, #e6fffb);
+    border-color: var(--current-accent);
+    background-color: color-mix(in srgb, var(--current-accent), #020a0e 80%);
+}
+
+.cp-submit-template {
+    margin: 0;
+    padding: 14px 16px;
+    max-width: 100%;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.78rem;
+    line-height: 1.62;
+    color: rgba(232, 248, 248, 0.92);
+    background: rgba(0, 5, 8, 0.9);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 56%);
+    border-radius: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+}
+
+.cp-submit-footer {
+    justify-content: space-between;
+}
+
+.cp-submit-join-btn {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.71rem;
+}
+
+/* ============================================================================
+   Неинтерактивная демо-карточка (PREVIEW // HOVER_DEMO) в #community-submit-modal
+   ============================================================================ */
+.cp-submit-demo-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-top: 6px;
+    border-top: 1px dashed color-mix(in srgb, var(--current-accent), transparent 68%);
+}
+
+.cp-submit-demo-caption {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: rgba(212, 234, 234, 0.8);
+}
+
+.cp-demo-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px 26px;
+    background: rgba(2, 10, 14, 0.42);
+    border: 1px dashed color-mix(in srgb, var(--current-accent), transparent 62%);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.cp-demo-card {
+    counter-increment: none;
+    width: min(340px, 100%);
+    pointer-events: none;
+    animation: cpDemoCardGlow 12s infinite ease-in-out;
+}
+
+.cp-demo-card::before {
+    content: "ENTRY_DEMO";
+    animation: cpDemoStripGlow 12s infinite ease-in-out;
+}
+
+.cp-demo-preview {
+    color: var(--current-accent);
+}
+
+.cp-demo-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    box-sizing: border-box;
+    animation: cpDemoCoverFade 12s infinite ease-in-out;
+}
+
+.cp-demo-cover-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+.cp-demo-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.cp-demo-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    opacity: 0;
+}
+
+.cp-demo-slide-1 { animation: cpDemoSlide1 12s infinite ease-in-out; }
+.cp-demo-slide-2 { animation: cpDemoSlide2 12s infinite ease-in-out; }
+.cp-demo-slide-3 { animation: cpDemoSlide3 12s infinite ease-in-out; }
+.cp-demo-slide-4 { animation: cpDemoSlide4 12s infinite ease-in-out; }
+.cp-demo-slide-5 { animation: cpDemoSlide5 12s infinite ease-in-out; }
+
+.cp-demo-counter-wrap {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 4;
+    width: 78px;
+    height: 18px;
+}
+
+.cp-demo-counter-item {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--current-accent);
+    background: rgba(3, 12, 16, 0.88);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 36%);
+    opacity: 0;
+    white-space: nowrap;
+}
+
+.cp-demo-c1 { animation: cpDemoSlide1 12s infinite ease-in-out; }
+.cp-demo-c2 { animation: cpDemoSlide2 12s infinite ease-in-out; }
+.cp-demo-c3 { animation: cpDemoSlide3 12s infinite ease-in-out; }
+.cp-demo-c4 { animation: cpDemoSlide4 12s infinite ease-in-out; }
+.cp-demo-c5 { animation: cpDemoSlide5 12s infinite ease-in-out; }
+
+.cp-demo-body {
+    padding: 12px 14px 14px;
+    gap: 9px;
+}
+
+.cp-demo-desc {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+/* Фейковый курсор из реального Cursor1-AQ1.png, затемнённый и без яркого свечения */
+.cp-demo-cursor {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    transform-origin: 4px 3px;
+    opacity: 0;
+    pointer-events: none;
+    animation: cpDemoCursorMove 12s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-demo-cursor-img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    filter: brightness(0.58) saturate(0.7);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes cpDemoCursorMove {
+    0%, 7% {
+        opacity: 0;
+        transform: translate(128px, 126px) scale(0.94);
+    }
+    14% {
+        opacity: 1;
+        transform: translate(14px, -6px) scale(1);
+    }
+    18%, 82% {
+        opacity: 1;
+        transform: translate(6px, -12px) scale(1);
+    }
+    90% {
+        opacity: 0;
+        transform: translate(128px, 118px) scale(0.94);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(128px, 126px) scale(0.94);
+    }
+}
+
+@keyframes cpDemoCardGlow {
+    0%, 12%, 88%, 100% {
+        border-color: color-mix(in srgb, var(--current-accent), transparent 56%);
+        border-left-color: color-mix(in srgb, var(--current-accent), transparent 22%);
+        box-shadow:
+            inset 10px 0 22px -14px color-mix(in srgb, var(--current-accent), transparent 58%),
+            inset 0 1px 0 rgba(255, 255, 255, 0.055),
+            0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+    16%, 83% {
+        border-color: var(--current-accent);
+        border-left-color: var(--current-accent);
+        box-shadow:
+            inset 14px 0 26px -12px color-mix(in srgb, var(--current-accent), transparent 40%),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+            0 0 26px color-mix(in srgb, var(--current-accent), transparent 72%);
+    }
+}
+
+@keyframes cpDemoStripGlow {
+    0%, 12%, 88%, 100% {
+        color: color-mix(in srgb, var(--current-accent), transparent 14%);
+    }
+    16%, 83% {
+        color: var(--spot-color-soft, #e6fffb);
+    }
+}
+
+@keyframes cpDemoCoverFade {
+    0%, 15%, 88%, 100% { opacity: 1; }
+    20%, 82% { opacity: 0; }
+}
+
+@keyframes cpDemoSlide1 {
+    0%, 16% { opacity: 0; }
+    20%, 30% { opacity: 1; }
+    34%, 100% { opacity: 0; }
+}
+
+@keyframes cpDemoSlide2 {
+    0%, 29% { opacity: 0; }
+    33%, 43% { opacity: 1; }
+    47%, 100% { opacity: 0; }
+}
+
+@keyframes cpDemoSlide3 {
+    0%, 42% { opacity: 0; }
+    46%, 56% { opacity: 1; }
+    60%, 100% { opacity: 0; }
+}
+
+@keyframes cpDemoSlide4 {
+    0%, 55% { opacity: 0; }
+    59%, 69% { opacity: 1; }
+    73%, 100% { opacity: 0; }
+}
+
+@keyframes cpDemoSlide5 {
+    0%, 68% { opacity: 0; }
+    72%, 81% { opacity: 1; }
+    86%, 100% { opacity: 0; }
+}
+
+body.red-mode .cp-demo-stage,
+body.ny-mode.red-mode .cp-demo-stage {
+    background: rgba(16, 3, 5, 0.5);
+}
+
+body.red-mode .cp-demo-counter-item,
+body.ny-mode.red-mode .cp-demo-counter-item {
+    background: rgba(22, 4, 6, 0.88);
+}
+
+body.red-mode .cp-demo-cursor-img,
+body.ny-mode.red-mode .cp-demo-cursor-img {
+    filter: hue-rotate(165deg) brightness(0.62) saturate(0.85);
+}
+
+/* Переопределения стеклянных поверхностей для тем NEW YEAR (ny-mode) и NIGHT_PROTOCOL (red-mode) */
+body.ny-mode .cp-info-bar,
+body.ny-mode .cp-toolbar,
+body.ny-mode .cp-card,
+body.ny-mode .cp-state-box,
+body.ny-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp,
+body.ny-mode .evo-section[data-type="community_packs"] .btn-mobile-back {
+    background-color: rgba(10, 26, 44, 0.46);
+}
+
+body.ny-mode .cp-modal-panel {
+    background-color: rgba(6, 20, 36, 0.8);
+}
+
+body.ny-mode .cp-card:hover,
+body.ny-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp:hover,
+body.ny-mode .evo-section[data-type="community_packs"] .btn-mobile-back:hover {
+    background-color: rgba(14, 38, 62, 0.62);
+}
+
+body.red-mode .cp-info-bar,
+body.red-mode .cp-toolbar,
+body.red-mode .cp-card,
+body.red-mode .cp-state-box,
+body.red-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp,
+body.red-mode .evo-section[data-type="community_packs"] .btn-mobile-back,
+body.ny-mode.red-mode .cp-info-bar,
+body.ny-mode.red-mode .cp-toolbar,
+body.ny-mode.red-mode .cp-card,
+body.ny-mode.red-mode .cp-state-box,
+body.ny-mode.red-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp,
+body.ny-mode.red-mode .evo-section[data-type="community_packs"] .btn-mobile-back {
+    background-color: rgba(34, 8, 12, 0.48);
+}
+
+body.red-mode .cp-modal-panel,
+body.ny-mode.red-mode .cp-modal-panel {
+    background-color: rgba(24, 5, 8, 0.82);
+}
+
+body.red-mode .cp-card:hover,
+body.ny-mode.red-mode .cp-card:hover,
+body.red-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp:hover,
+body.ny-mode.red-mode .evo-section[data-type="community_packs"] #back-to-misc-from-cp:hover,
+body.red-mode .evo-section[data-type="community_packs"] .btn-mobile-back:hover,
+body.ny-mode.red-mode .evo-section[data-type="community_packs"] .btn-mobile-back:hover {
+    background-color: rgba(48, 10, 15, 0.66);
+}
+
+body.red-mode .cp-preview-box,
+body.ny-mode.red-mode .cp-preview-box {
+    background-color: rgba(16, 3, 5, 0.78);
+}
+
+body.red-mode .cp-modal-gallery-bar,
+body.ny-mode.red-mode .cp-modal-gallery-bar,
+body.red-mode .cp-slide-counter,
+body.ny-mode.red-mode .cp-slide-counter {
+    background: rgba(22, 4, 6, 0.82);
+}
+
+body.red-mode .cp-search-wrap,
+body.ny-mode.red-mode .cp-search-wrap {
+    background: rgba(18, 3, 5, 0.64);
+}
+
+body.red-mode .cp-filter-btn,
+body.ny-mode.red-mode .cp-filter-btn {
+    background-color: rgba(22, 4, 6, 0.58);
+}
+
+body.red-mode .cp-card-btn-secondary,
+body.ny-mode.red-mode .cp-card-btn-secondary,
+body.red-mode .cp-card-listen-btn,
+body.ny-mode.red-mode .cp-card-listen-btn,
+body.red-mode .cp-modal-listen-btn,
+body.ny-mode.red-mode .cp-modal-listen-btn,
+body.red-mode .cp-vt-btn,
+body.ny-mode.red-mode .cp-vt-btn,
+body.red-mode .cp-submit-copy-btn,
+body.ny-mode.red-mode .cp-submit-copy-btn,
+body.red-mode .cp-submit-join-btn,
+body.ny-mode.red-mode .cp-submit-join-btn,
+body.red-mode .cp-modal-close,
+body.ny-mode.red-mode .cp-modal-close,
+body.red-mode .cp-gallery-nav-btn,
+body.ny-mode.red-mode .cp-gallery-nav-btn {
+    background-color: rgba(20, 3, 5, 0.82) !important;
+}
+
+body.red-mode .cp-modal-listen-row,
+body.ny-mode.red-mode .cp-modal-listen-row {
+    background: rgba(20, 3, 5, 0.62);
+}
+
+body.red-mode .cp-action-btn,
+body.ny-mode.red-mode .cp-action-btn,
+body.red-mode .cp-filter-btn.is-active,
+body.ny-mode.red-mode .cp-filter-btn.is-active,
+body.red-mode .cp-card-btn-primary,
+body.ny-mode.red-mode .cp-card-btn-primary,
+body.red-mode .cp-modal-dl-btn,
+body.ny-mode.red-mode .cp-modal-dl-btn {
+    background-color: color-mix(in srgb, var(--current-accent), #140204 78%) !important;
+}
+
+/* ============================================================================
+   Карточка-витрина «ПАКИ СООБЩЕСТВА» и разделитель во вкладке #misc_main
+   ============================================================================ */
+.cp-showcase-divider {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 0;
+    box-sizing: border-box;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cp-showcase-divider-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: color-mix(in srgb, var(--current-accent), transparent 76%);
+}
+
+.cp-showcase-divider-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(206, 226, 226, 0.46);
+    white-space: nowrap;
+}
+
+.cp-showcase-card {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    min-height: 142px;
+    padding: 20px 22px 18px 24px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    box-sizing: border-box;
+    border-radius: 0;
+    background-color: rgba(6, 14, 18, 0.68);
+    background-image: linear-gradient(180deg, rgba(var(--spot-rgb), 0.025) 0%, rgba(0, 8, 12, 0.18) 100%);
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 76%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    outline: none;
+    transition:
+        border-color 0.26s ease,
+        background-color 0.26s ease,
+        box-shadow 0.28s ease;
+}
+
+/* Левая акцентная полоска: в покое тусклая 2px, при наведении — яркая сегментированная */
+.cp-showcase-rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    z-index: 4;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--current-accent), transparent 68%);
+    transition: width 0.22s ease, opacity 0.22s ease, box-shadow 0.26s ease;
+}
+
+.cp-showcase-card:hover,
+.cp-showcase-card:focus-visible {
+    background-color: rgba(8, 28, 34, 0.72);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(var(--spot-rgb), 0.07) 2px,
+            rgba(var(--spot-rgb), 0.07) 4px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--current-accent), transparent 86%) 0%,
+            rgba(var(--spot-rgb), 0.025) 38%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(var(--spot-rgb), 0.075) 0%,
+            rgba(0, 10, 14, 0.14) 100%
+        );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: color-mix(in srgb, var(--current-accent), transparent 18%);
+    box-shadow:
+        0 0 34px color-mix(in srgb, var(--current-accent), transparent 80%),
+        inset 14px 0 28px -16px color-mix(in srgb, var(--current-accent), transparent 46%),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.cp-showcase-card:hover .cp-showcase-rail,
+.cp-showcase-card:focus-visible .cp-showcase-rail {
+    width: 4px;
+    background: repeating-linear-gradient(
+        180deg,
+        var(--current-accent) 0px,
+        var(--current-accent) 12px,
+        rgba(0, 0, 0, 0.28) 12px,
+        rgba(0, 0, 0, 0.28) 16px
+    );
+    box-shadow: 0 0 14px color-mix(in srgb, var(--current-accent), transparent 36%);
+}
+
+/* Правая фоновая витрина с маской затухания влево */
+.cp-showcase-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 25%, transparent 100%);
+}
+
+.cp-showcase-collage {
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    filter: grayscale(0.3);
+    transform: translateX(0) scale(1);
+    transition:
+        opacity 0.36s ease,
+        filter 0.36s ease,
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-showcase-card:hover .cp-showcase-collage,
+.cp-showcase-card:focus-visible .cp-showcase-collage {
+    opacity: 0.34;
+    filter: grayscale(0);
+    transform: translateX(-4px) scale(1.03);
+}
+
+.cp-showcase-tile {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+    background: rgba(4, 14, 18, 0.85);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.cp-showcase-tile img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.cp-showcase-tile-1 {
+    right: 112px;
+    top: 10px;
+    transform: rotate(-9deg);
+    z-index: 1;
+}
+
+.cp-showcase-tile-2 {
+    right: 48px;
+    top: 30px;
+    transform: rotate(-2deg);
+    z-index: 2;
+}
+
+.cp-showcase-tile-3 {
+    right: -12px;
+    bottom: -6px;
+    transform: rotate(7deg);
+    z-index: 3;
+}
+
+.cp-showcase-grid-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--current-accent), transparent 90%) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--current-accent), transparent 90%) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.55;
+}
+
+/* Запасной градиент поверх коллажа для безупречной читаемости левой зоны */
+.cp-showcase-mask-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 14, 18, 0.96) 0%,
+        rgba(6, 14, 18, 0.72) 42%,
+        rgba(6, 14, 18, 0.16) 78%,
+        transparent 100%
+    );
+}
+
+.cp-showcase-arrow {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 5;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--current-accent), transparent 46%);
+    pointer-events: none;
+    transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.24s ease;
+}
+
+.cp-showcase-card:hover .cp-showcase-arrow,
+.cp-showcase-card:focus-visible .cp-showcase-arrow {
+    color: var(--current-accent);
+    transform: translateX(3px);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--current-accent), transparent 45%);
+}
+
+.cp-showcase-content {
+    position: relative;
+    z-index: 3;
+    width: 65%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-sizing: border-box;
+}
+
+.cp-showcase-title {
+    margin: 0 !important;
+    font-family: 'Orbitron', 'Tektur', sans-serif;
+    font-size: 1.08rem !important;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.24;
+    color: #eefbfa;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    transition: color 0.24s ease, text-shadow 0.24s ease;
+    word-break: break-word;
+}
+
+.cp-showcase-card:hover .cp-showcase-title,
+.cp-showcase-card:focus-visible .cp-showcase-title {
+    color: var(--current-accent);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--current-accent), transparent 54%);
+}
+
+.cp-showcase-desc {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.72rem;
+    line-height: 1.44;
+    color: rgba(206, 228, 228, 0.72);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.cp-showcase-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.cp-showcase-plat {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 0;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    background: rgba(0, 0, 0, 0.42);
+}
+
+.cp-showcase-plat-pc {
+    color: #8ee7ff;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.cp-showcase-plat-android {
+    color: #ffbe66;
+    border: 1px solid rgba(255, 157, 0, 0.45);
+}
+
+.cp-showcase-count {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--current-accent), transparent 22%);
+    padding: 1px 0 1px 4px;
+    white-space: nowrap;
+}
+
+/* Темы NEW YEAR и NIGHT_PROTOCOL для карточки-витрины */
+body.ny-mode .cp-showcase-card {
+    background-color: rgba(10, 22, 38, 0.68);
+}
+
+body.ny-mode .cp-showcase-card:hover,
+body.ny-mode .cp-showcase-card:focus-visible {
+    background-color: rgba(12, 34, 56, 0.72);
+}
+
+body.ny-mode .cp-showcase-mask-fx {
+    background: linear-gradient(
+        90deg,
+        rgba(10, 22, 38, 0.96) 0%,
+        rgba(10, 22, 38, 0.72) 42%,
+        rgba(10, 22, 38, 0.16) 78%,
+        transparent 100%
+    );
+}
+
+body.red-mode .cp-showcase-card,
+body.ny-mode.red-mode .cp-showcase-card {
+    background-color: rgba(24, 6, 9, 0.72);
+}
+
+body.red-mode .cp-showcase-card:hover,
+body.ny-mode.red-mode .cp-showcase-card:hover,
+body.red-mode .cp-showcase-card:focus-visible,
+body.ny-mode.red-mode .cp-showcase-card:focus-visible {
+    background-color: rgba(42, 9, 13, 0.74);
+}
+
+body.red-mode .cp-showcase-mask-fx,
+body.ny-mode.red-mode .cp-showcase-mask-fx {
+    background: linear-gradient(
+        90deg,
+        rgba(24, 6, 9, 0.97) 0%,
+        rgba(24, 6, 9, 0.76) 44%,
+        rgba(24, 6, 9, 0.18) 80%,
+        transparent 100%
+    );
+}
+
+body.red-mode .cp-showcase-divider-label,
+body.ny-mode.red-mode .cp-showcase-divider-label {
+    color: rgba(240, 200, 200, 0.46);
+}
+
+body.red-mode .cp-showcase-desc,
+body.ny-mode.red-mode .cp-showcase-desc {
+    color: rgba(232, 208, 208, 0.74);
+}
+
+/* Адаптив */
+@media screen and (max-width: 1024px) {
+    .community-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .cp-info-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cp-info-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 18px;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body:has(.evo-section[data-type="community_packs"]:not(.nav-transition-outgoing)) #main-content {
+        padding: 56px 0 36px;
+        scrollbar-gutter: auto;
+    }
+
+    .evo-section[data-type="community_packs"] {
+        max-width: 100% !important;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .cp-info-bar,
+    .cp-toolbar {
+        padding: 34px 14px 14px;
+    }
+
+    .cp-search-input {
+        font-size: 0.82rem;
+        padding: 9px 6px 9px 8px;
+    }
+
+    .cp-count-badge {
+        padding: 0 10px 0 4px;
+        font-size: 0.68rem;
+    }
+
+    .cp-filters-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cp-filter-group {
+        width: 100%;
+    }
+
+    .cp-filter-btn {
+        padding: 0 9px;
+        min-height: 32px;
+        height: 32px;
+        font-size: 0.7rem;
+    }
+
+    .community-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cp-action-btn {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .cp-modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .cp-modal-panel {
+        width: 100%;
+        max-height: 90dvh;
+    }
+
+    .cp-modal-header {
+        padding: 14px 14px 12px;
+    }
+
+    .cp-modal-title {
+        font-size: 1.02rem;
+    }
+
+    .cp-modal-body {
+        padding: 14px;
+    }
+
+    .cp-modal-footer {
+        padding: 12px 14px 14px;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cp-modal-footer-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .cp-modal-downloads {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cp-modal-dl-btn,
+    .cp-vt-btn,
+    .cp-submit-join-btn,
+    .cp-submit-copy-btn {
+        width: 100% !important;
+        min-width: 0;
+        height: auto;
+        min-height: 38px;
+        padding: 8px 12px !important;
+        line-height: 1.3 !important;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .cp-submit-checklist {
+        padding: 10px 12px 10px 28px;
+        font-size: 0.76rem;
+    }
+
+    .cp-submit-template {
+        padding: 11px 12px;
+        font-size: 0.73rem;
+    }
+
+    .cp-modal-footer .cp-report-link {
+        justify-content: center;
+        border-bottom: none;
+    }
+
+    .cp-card-listen-btn {
+        height: auto;
+        min-height: 38px;
+        padding: 8px 10px;
+    }
+
+    .cp-modal-listen-row {
+        padding: 10px 14px;
+    }
+
+    .cp-modal-listen-btn {
+        width: 100%;
+        height: auto;
+        min-height: 38px;
+        padding: 8px 12px;
+        text-align: center;
+    }
+
+    .cp-showcase-card {
+        min-height: 138px;
+        padding: 18px 16px 16px 20px;
+    }
+
+    .cp-showcase-content {
+        width: 84%;
+    }
+
+    .cp-showcase-title {
+        font-size: 0.96rem !important;
+        letter-spacing: 0.06em;
+    }
+
+    .cp-showcase-bg {
+        width: 68%;
+    }
+
+    .cp-showcase-collage {
+        opacity: 0.1;
+    }
+
+    .cp-showcase-card:hover .cp-showcase-collage,
+    .cp-showcase-card:focus-visible .cp-showcase-collage {
+        opacity: 0.16;
+    }
+
+    .cp-showcase-mask-fx {
+        background: linear-gradient(
+            90deg,
+            rgba(6, 14, 18, 0.98) 0%,
+            rgba(6, 14, 18, 0.86) 52%,
+            rgba(6, 14, 18, 0.34) 100%
+        );
+    }
+
+    body.red-mode .cp-showcase-mask-fx,
+    body.ny-mode.red-mode .cp-showcase-mask-fx {
+        background: linear-gradient(
+            90deg,
+            rgba(24, 6, 9, 0.98) 0%,
+            rgba(24, 6, 9, 0.86) 52%,
+            rgba(24, 6, 9, 0.36) 100%
+        );
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .card, .sub-card, .mini-platform-btn, .btn, .qol-plat-btn,
     .qol-dl-btn, .p-nav, #unlock-android,
-    .btn-fullscreen-video, #patch-notes-trigger, .evo-archive-card {
+    .btn-fullscreen-video, #patch-notes-trigger, .evo-archive-card,
+    .cp-card, .cp-action-btn, .cp-filter-btn, .cp-card-btn, .cp-card-listen-btn,
+    .cp-modal-dl-btn, .cp-modal-listen-btn, .cp-modal-close, .cp-vt-btn,
+    .cp-submit-copy-btn, .cp-submit-join-btn, .cp-preview-img, .cp-preview-slide,
+    .cp-slide-counter, .cp-gallery-nav-btn,
+    .cp-showcase-card, .cp-showcase-collage, .cp-showcase-arrow, .cp-showcase-rail {
         transition: border-color 0.15s ease, color 0.15s ease !important;
     }
     .card:hover, .sub-card:hover, .mini-platform-btn:hover, .btn:hover,
     .qol-plat-btn:hover, .qol-dl-btn:hover, .p-nav:hover,
     #unlock-android:not(:disabled):hover, .btn-fullscreen-video:hover,
-    .evo-archive-card:hover {
+    .evo-archive-card:hover, .cp-card:hover, .cp-card:hover .cp-preview-img.is-cover,
+    .cp-action-btn:hover, .cp-card-btn-primary:hover, .cp-modal-dl-btn:hover,
+    .cp-showcase-card:hover .cp-showcase-collage,
+    .cp-showcase-card:focus-visible .cp-showcase-collage,
+    .cp-showcase-card:hover .cp-showcase-arrow,
+    .cp-showcase-card:focus-visible .cp-showcase-arrow {
         transform: none !important;
+    }
+    .cp-demo-card,
+    .cp-demo-card::before,
+    .cp-demo-cover,
+    .cp-demo-slide,
+    .cp-demo-counter-item,
+    .cp-demo-cursor {
+        animation: none !important;
+    }
+    .cp-demo-cover { opacity: 1 !important; }
+    .cp-demo-slide,
+    .cp-demo-counter-item,
+    .cp-demo-cursor { opacity: 0 !important; }
+}
+
+/* ============================================================================
+   SHARE BAR / GUIDE TOC & CHECKLIST / COPY PATH / CP EXTRA META
+   ============================================================================ */
+
+.share-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px auto 16px;
+    width: 100%;
+    max-width: 780px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.share-link-btn,
+.cp-modal-share-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border-radius: 0;
+    border: 1px solid rgba(0, 255, 255, 0.38);
+    background: rgba(6, 20, 26, 0.56);
+    color: rgba(215, 255, 255, 0.94);
+    font-family: 'Courier New', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.share-link-btn:hover,
+.cp-modal-share-btn:hover {
+    border-color: rgba(0, 255, 255, 0.85);
+    background: rgba(0, 255, 255, 0.14);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.22);
+}
+
+.share-link-btn.is-copied,
+.cp-modal-share-btn.is-copied {
+    border-color: rgba(90, 255, 175, 0.88);
+    background: rgba(20, 95, 65, 0.42);
+    color: #c8ffe4;
+    box-shadow: 0 0 12px rgba(90, 255, 175, 0.25);
+}
+
+.share-link-btn.is-night,
+body.red-mode .share-link-btn,
+body.red-mode .cp-modal-share-btn {
+    border-color: rgba(220, 60, 60, 0.46);
+    background: rgba(28, 7, 10, 0.62);
+    color: rgba(255, 224, 224, 0.94);
+}
+
+.share-link-btn.is-night:hover,
+body.red-mode .share-link-btn:hover,
+body.red-mode .cp-modal-share-btn:hover {
+    border-color: rgba(255, 95, 95, 0.9);
+    background: rgba(200, 30, 30, 0.2);
+    box-shadow: 0 0 12px rgba(200, 30, 30, 0.28);
+}
+
+.share-link-btn.is-night.is-copied,
+body.red-mode .share-link-btn.is-copied,
+body.red-mode .cp-modal-share-btn.is-copied {
+    border-color: rgba(255, 195, 110, 0.9);
+    background: rgba(120, 65, 12, 0.44);
+    color: #ffe9c8;
+}
+
+.share-link-icon {
+    font-size: 0.82rem;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+/* Copyable .code-path rows inside guides */
+.code-path-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 6px 0;
+}
+
+.code-path-row .code-path {
+    flex: 1 1 200px;
+    margin: 0 !important;
+    min-width: 0;
+    word-break: break-all;
+}
+
+.code-path-copy-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 0;
+    border: 1px solid rgba(0, 255, 255, 0.36);
+    background: rgba(6, 20, 26, 0.62);
+    color: rgba(190, 255, 255, 0.92);
+    font-family: 'Courier New', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.code-path-copy-btn:hover {
+    border-color: rgba(0, 255, 255, 0.85);
+    background: rgba(0, 255, 255, 0.16);
+    color: #fff;
+}
+
+.code-path-copy-btn.is-copied {
+    border-color: rgba(90, 255, 175, 0.85);
+    background: rgba(20, 95, 65, 0.44);
+    color: #c8ffe4;
+}
+
+/* Optional rich metadata chips inside Community Pack cards */
+.cp-card-extra-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 2px 0 6px;
+}
+
+.cp-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border: 1px solid rgba(0, 255, 255, 0.24);
+    background: rgba(4, 18, 24, 0.56);
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    color: rgba(220, 250, 255, 0.88);
+    border-radius: 0;
+}
+
+.cp-meta-chip-label {
+    color: rgba(0, 255, 255, 0.72);
+    font-weight: 700;
+}
+
+/* Keyboard accessibility focus rings */
+.share-link-btn:focus-visible,
+.cp-modal-share-btn:focus-visible,
+.code-path-copy-btn:focus-visible,
+.cp-filter-btn:focus-visible,
+.cp-card-btn:focus-visible,
+.cp-card-listen-btn:focus-visible,
+.cp-action-btn:focus-visible,
+.btn:focus-visible,
+.card:focus-visible,
+.sub-card:focus-visible {
+    outline: 2px solid rgba(0, 255, 255, 0.9);
+    outline-offset: 2px;
+}
+
+body.red-mode .share-link-btn:focus-visible,
+body.red-mode .cp-modal-share-btn:focus-visible,
+body.red-mode .btn:focus-visible,
+body.red-mode .card:focus-visible,
+body.red-mode .sub-card:focus-visible {
+    outline-color: rgba(255, 90, 90, 0.92);
+}
+
+/* Theme overrides: ny-mode & red-mode */
+body.red-mode .cp-meta-chip-label {
+    color: rgba(255, 130, 130, 0.92);
+}
+
+body.red-mode .cp-meta-chip {
+    border-color: rgba(220, 60, 60, 0.34);
+    background: rgba(30, 8, 12, 0.56);
+}
+
+body.ny-mode .share-link-btn {
+    border-color: rgba(140, 235, 255, 0.42);
+}
+
+@media (max-width: 768px) {
+    .share-bar {
+        margin: 8px auto 12px;
+        padding: 0 8px;
+    }
+
+    .share-link-btn,
+    .cp-modal-share-btn {
+        width: 100%;
+        min-height: 40px;
+        font-size: 0.72rem;
+    }
+
+    .code-path-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .code-path-copy-btn {
+        width: 100%;
+        min-height: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .share-link-btn,
+    .cp-modal-share-btn,
+    .code-path-copy-btn {
+        transition: border-color 0.15s ease, color 0.15s ease !important;
     }
 }

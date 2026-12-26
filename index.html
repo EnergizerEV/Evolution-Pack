@@ -13,9 +13,59 @@
 
     <!-- [01] МЕТА-ДАННЫЕ И ШРИФТЫ -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Evolution | Terminal</title>
-    <meta name="description" content="Evolution | Terminal — EVolution Pack, Project Night, QoL mods and guides for SAS: Zombie Assault 4.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution | Terminal — SAS: ZA4 Packs &amp; Guides</title>
+    <meta name="description" content="EVolution Pack &amp; Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.">
+    <meta name="theme-color" content="#031216">
+    <meta name="robots" content="index, follow">
+
+    <!-- OpenGraph / Discord / Telegram -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Evolution | Terminal">
+    <meta property="og:title" content="Evolution | Terminal — SAS: ZA4 Packs &amp; Guides">
+    <meta property="og:description" content="EVolution Pack &amp; Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.">
+    <meta property="og:image" content="VK_AVATAR.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Evolution | Terminal — SAS: ZA4 Packs &amp; Guides">
+    <meta name="twitter:description" content="EVolution Pack &amp; Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.">
+    <meta name="twitter:image" content="VK_AVATAR.png">
+
+    <script>
+      (function () {
+        var canonical = window.location.origin + window.location.pathname;
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = canonical;
+        document.head.appendChild(link);
+        var ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        ogUrl.content = canonical;
+        document.head.appendChild(ogUrl);
+        var imgUrl = new URL('VK_AVATAR.png', canonical).href;
+        var ogImg = document.querySelector('meta[property="og:image"]');
+        if (ogImg) ogImg.content = imgUrl;
+        var twImg = document.querySelector('meta[name="twitter:image"]');
+        if (twImg) twImg.content = imgUrl;
+      })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Evolution | Terminal",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Windows, Android",
+      "description": "EVolution Pack & Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4HCTM7RPBW"></script>
     <script>
@@ -193,6 +243,160 @@
         PATCH_NOTES
     </div>
 
-    <script src="script.js"></script>
+    <!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ COMMUNITY PACK (#community_packs) -->
+    <div class="cp-modal-backdrop" id="cp-detail-modal" data-lang-scramble="force" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cp-modal-title">
+        <div class="cp-modal-panel evo-spotlight-host" id="cp-modal-panel">
+            <span class="spot-border-fx" aria-hidden="true"></span>
+            <div class="cp-modal-header">
+                <div class="cp-modal-title-block">
+                    <div class="cp-modal-title-row">
+                        <h2 class="cp-modal-title" id="cp-modal-title"></h2>
+                        <span class="cp-badge-verified" id="cp-modal-verified" hidden><span id="cp-modal-verified-text">VERIFIED</span></span>
+                    </div>
+                    <div class="cp-modal-meta" id="cp-modal-meta"></div>
+                </div>
+                <button type="button" class="cp-modal-close evo-spotlight-host" id="cp-modal-close" aria-label="Close">
+                    <span class="spot-border-fx" aria-hidden="true"></span>
+                    <span aria-hidden="true">[ &times; ]</span>
+                </button>
+            </div>
+            <div class="cp-modal-body">
+                <div class="cp-modal-preview" id="cp-modal-preview"></div>
+                <div class="cp-modal-badges" id="cp-modal-badges"></div>
+                <p class="cp-modal-desc selectable-text" id="cp-modal-desc"></p>
+                <p class="cp-modal-credits selectable-text" id="cp-modal-credits" hidden></p>
+            </div>
+            <div class="cp-modal-listen-row" id="cp-modal-listen-row" hidden>
+                <a href="#" class="cp-modal-listen-btn evo-spotlight-host" id="cp-modal-listen-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="spot-border-fx" aria-hidden="true"></span>
+                    <span class="cp-listen-label" id="cp-modal-listen-text">[ &#9654; LISTEN ]</span>
+                </a>
+            </div>
+            <div class="cp-modal-footer">
+                <div class="cp-modal-footer-links">
+                    <a href="https://discord.com/channels/1099025358059221102/1140290188287955104" class="cp-report-link" id="cp-modal-report" target="_blank" rel="noopener noreferrer">
+                        <span class="cp-report-prefix" aria-hidden="true">[!]</span>
+                        <span id="cp-modal-report-text">Report broken link</span>
+                    </a>
+                    <a href="#" class="cp-vt-btn evo-spotlight-host" id="cp-modal-vt" target="_blank" rel="noopener noreferrer" hidden>
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span id="cp-modal-vt-text">VIRUSTOTAL SCAN</span>
+                    </a>
+                    <button type="button" class="cp-vt-btn cp-modal-share-btn evo-spotlight-host" id="cp-modal-share-btn">
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span id="cp-modal-share-text" data-ui-key="share_pack_btn">COPY PACK LINK</span>
+                    </button>
+                </div>
+                <div class="cp-modal-downloads" id="cp-modal-downloads"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ТРЕБОВАНИЙ И ШАБЛОНА ЗАЯВКИ (#community-submit-modal) -->
+    <div class="cp-modal-backdrop" id="community-submit-modal" data-lang-scramble="force" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cp-submit-modal-title">
+        <div class="cp-modal-panel cp-submit-panel evo-spotlight-host" id="cp-submit-modal-panel">
+            <span class="spot-border-fx" aria-hidden="true"></span>
+            <div class="cp-modal-header">
+                <div class="cp-modal-title-block">
+                    <h2 class="cp-modal-title cp-submit-title" id="cp-submit-modal-title">&gt;_ SUBMIT_PACK // REQUIREMENTS</h2>
+                </div>
+                <button type="button" class="cp-modal-close evo-spotlight-host" id="cp-submit-modal-close" aria-label="Close">
+                    <span class="spot-border-fx" aria-hidden="true"></span>
+                    <span aria-hidden="true">[ &times; ]</span>
+                </button>
+            </div>
+            <div class="cp-modal-body">
+                <div class="cp-submit-block">
+                    <div class="cp-submit-section-label" id="cp-submit-checklist-label"></div>
+                    <ol class="cp-submit-checklist selectable-text" id="cp-submit-checklist"></ol>
+                </div>
+                <div class="cp-submit-template-box">
+                    <div class="cp-submit-template-head">
+                        <span class="cp-submit-section-label" id="cp-submit-template-label"></span>
+                        <button type="button" class="cp-submit-copy-btn evo-spotlight-host" id="cp-submit-copy-btn">
+                            <span class="spot-border-fx" aria-hidden="true"></span>
+                            <span id="cp-submit-copy-text">COPY TEMPLATE</span>
+                        </button>
+                    </div>
+                    <pre class="cp-submit-template selectable-text" id="cp-submit-template"></pre>
+                </div>
+                <div class="cp-submit-demo-box" aria-hidden="true">
+                    <div class="cp-submit-section-label" id="cp-submit-demo-label">PREVIEW // HOVER_DEMO</div>
+                    <p class="cp-submit-demo-caption" id="cp-submit-demo-caption"></p>
+                    <div class="cp-demo-stage">
+                        <div class="cp-card cp-demo-card">
+                            <div class="cp-preview-box cp-demo-preview">
+                                <div class="cp-demo-cover">
+                                    <img src="VK_AVATAR.png" alt="" class="cp-demo-cover-img" draggable="false">
+                                </div>
+                                <div class="cp-demo-slides">
+                                    <img src="evo_preview1.jpg" alt="" class="cp-demo-slide cp-demo-slide-1" draggable="false" decoding="async">
+                                    <img src="evo_preview2.jpg" alt="" class="cp-demo-slide cp-demo-slide-2" draggable="false" decoding="async">
+                                    <img src="evo_preview3.jpg" alt="" class="cp-demo-slide cp-demo-slide-3" draggable="false" decoding="async">
+                                    <img src="evo_preview4.jpg" alt="" class="cp-demo-slide cp-demo-slide-4" draggable="false" decoding="async">
+                                    <img src="evo_preview5.jpg" alt="" class="cp-demo-slide cp-demo-slide-5" draggable="false" decoding="async">
+                                </div>
+                                <div class="cp-demo-counter-wrap">
+                                    <span class="cp-demo-counter-item cp-demo-c1">[ 01 / 05 ]</span>
+                                    <span class="cp-demo-counter-item cp-demo-c2">[ 02 / 05 ]</span>
+                                    <span class="cp-demo-counter-item cp-demo-c3">[ 03 / 05 ]</span>
+                                    <span class="cp-demo-counter-item cp-demo-c4">[ 04 / 05 ]</span>
+                                    <span class="cp-demo-counter-item cp-demo-c5">[ 05 / 05 ]</span>
+                                </div>
+                            </div>
+                            <div class="cp-card-body cp-demo-body">
+                                <div class="cp-card-head">
+                                    <div class="cp-card-title-row">
+                                        <div class="cp-card-title">EVolution Pack</div>
+                                        <span class="cp-badge-verified"><span id="cp-demo-verified-text">VERIFIED</span></span>
+                                    </div>
+                                    <div class="cp-card-meta">
+                                        <span class="cp-meta-item">
+                                            <span class="cp-meta-label" id="cp-demo-by-label">BY:</span>
+                                            <span class="community-author-name">Energizer</span>
+                                        </span>
+                                        <span class="cp-card-date">2026-12-19</span>
+                                    </div>
+                                </div>
+                                <div class="cp-card-badges">
+                                    <span class="cp-badge cp-badge-plat cp-plat-pc">PC</span>
+                                    <span class="cp-badge cp-badge-plat cp-plat-android">ANDROID</span>
+                                    <span class="cp-badge cp-badge-plat cp-plat-sas4plus">SAS4+</span>
+                                    <span class="cp-badge cp-badge-tag">UI</span>
+                                    <span class="cp-badge cp-badge-tag">SKINS</span>
+                                    <span class="cp-badge cp-badge-tag">VISUAL</span>
+                                    <span class="cp-badge cp-badge-tag">ENHANCED</span>
+                                </div>
+                                <p class="cp-card-desc cp-demo-desc" id="cp-demo-card-desc"></p>
+                                <div class="cp-card-actions">
+                                    <span class="cp-card-btn cp-card-btn-secondary" id="cp-demo-details-text">DETAILS</span>
+                                    <span class="cp-card-btn cp-card-btn-primary" id="cp-demo-download-text">DOWNLOAD</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cp-demo-cursor">
+                            <img src="Cursor1-AQ1.png" alt="" class="cp-demo-cursor-img" width="32" height="32" draggable="false">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cp-modal-footer cp-submit-footer">
+                <a href="https://discord.gg/6heUegeJWj" class="cp-submit-join-btn evo-spotlight-host" id="cp-submit-join-link" target="_blank" rel="noopener noreferrer">
+                    <span class="spot-border-fx" aria-hidden="true"></span>
+                    <span id="cp-submit-join-text">NOT ON SERVER? JOIN DISCORD</span>
+                </a>
+                <a href="https://discord.com/channels/1099025358059221102/1504209545134866472" class="btn cp-modal-dl-btn evo-spotlight-host" id="cp-submit-discord-btn" target="_blank" rel="noopener noreferrer">
+                    <span class="spot-border-fx" aria-hidden="true"></span>
+                    <span class="i18n-label" id="cp-submit-discord-text">OPEN DISCORD CHANNEL</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/community.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

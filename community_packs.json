@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sas4-flash-pack",
+    "title": "SAS4 Flash Pack",
+    "author": "Minifraga",
+    "verified": true,
+    "updated": "2026-12-26",
+    "compatible": "SAS4+",
+    "platforms": [
+      "PC",
+      "ANDROID",
+      "SAS4+"
+    ],
+    "tags": [
+      "VISUAL",
+      "UI"
+    ],
+    "cover": "SAS4_Flash_portada_512.png",
+    "screenshots": [
+      "SAS4 Flash Original Flash_2.png",
+      "SAS4 Flash Original Flash.png"
+    ],
+    "shortDescription": {
+      "ru": "Возвращает оригинальную графику Flash-версии SAS: Zombie Assault 4 для SAS4+ (PC и Android).",
+      "en": "Brings back the original Flash version art of SAS: Zombie Assault 4 for SAS4+ (PC & Android).",
+      "es": "Trae de vuelta el arte original de la versión Flash de SAS: Zombie Assault 4 para SAS4+ (PC y Android)."
+    },
+    "fullDescription": {
+      "ru": "SAS4 Flash Pack возвращает оригинальную графику Flash-версии SAS: Zombie Assault 4.\n\nСовместимость: формат модов SAS4+ (.zip для TexturePacks) — PC и Android.\n\nЧто изменено:\n- Зомби, дроиды, робот-погрузчик, черви, боссы 1, 4 и 5, VIP и гражданские (Flash-спрайты)\n- Фоны 7 карт из Flash-версии, а также ящики, бочки, яйца и объекты на картах\n- Миникарты в стиле Flash\n- Изображения оружия и брони в магазине\n- Логотип, фон меню и превью уровней\n\nПримечание: пак всё ещё в разработке (WIP). Некоторые элементы могут отсутствовать или ещё не быть перенесены (портировать можно только контент из Flash-версии, всё остальное сохраняет стандартный вид). Также возможны небольшие визуальные недочёты. Обратная связь приветствуется!",
+      "en": "SAS4 Flash Pack brings back the art of the original Flash version of SAS: Zombie Assault 4.\n\nCompatibility: SAS4+ mod format (.zip for TexturePacks) — PC & Android.\n\nWhat's changed:\n- Zombies, droids, loader bot, worms, bosses 1, 4 and 5, VIP and civilians (Flash sprites)\n- Backgrounds of the 7 Flash maps, plus crates, barrels, eggs and map objects\n- Minimaps in Flash style\n- Store weapon and armour images\n- Logo, menu background and level previews\n\nNote: this pack is still a work in progress. Some things may be missing or not converted yet (only content that exists in the Flash version could be ported, and anything not covered keeps the default look). Small visual glitches may also appear. Feedback is welcome!",
+      "es": "SAS4 Flash Pack trae de vuelta el arte de la versión Flash original de SAS: Zombie Assault 4.\n\nCompatibilidad: formato de mods SAS4+ (.zip para TexturePacks) — PC y Android.\n\nQué ha cambiado:\n- Zombis, droides, robot cargador, gusanos, jefes 1, 4 y 5, VIP y civiles (sprites de Flash)\n- Fondos de los 7 mapas de Flash, además de cajas, barriles, huevos y objetos del mapa\n- Minimapas al estilo Flash\n- Imágenes de armas y armaduras en la tienda\n- Logotipo, fondo del menú y vistas previas de niveles\n\nNota: este paquete aún está en desarrollo (WIP). Algunos elementos pueden faltar o no estar convertidos todavía (solo se pudo portar contenido existente en la versión Flash; todo lo demás conserva el aspecto predeterminado). También pueden aparecer pequeños fallos visuales. ¡Se agradecen los comentarios!"
+    },
+    "downloads": [
+      {
+        "label": "GitHub Releases",
+        "url": "https://github.com/Minixpro24/SAS4-Flash-Pack/releases/latest/download/SAS4-Flash.zip"
+      }
+    ],
+    "virusTotalUrl": "https://www.virustotal.com/gui/url/21ff3d1652b95f313274cb4241aaf4c86fd5a58ff46dc0c7884410f774feda7f",
+    "credits": "All original art belongs to Ninja Kiwi (Flash version of SAS4). Unofficial fan pack, ported and arranged by Minifraga. No art from other community packs is included."
+  }
+]
