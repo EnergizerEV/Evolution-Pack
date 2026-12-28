@@ -69,6 +69,16 @@ const SUBMIT_FORM_I18N = {
         screenshots_label: 'Скриншоты (до 6 ссылок, по одной на строку)',
         screenshots_ph: 'https://.../preview1.jpg\nhttps://.../preview2.jpg',
         screenshots_hint: 'По желанию. Используются для слайдшоу на карточке и в галерее.',
+        media_guide_summary: 'Как получить прямую ссылку на картинку?',
+        media_guide_ok_title: 'ЧТО ИСПОЛЬЗОВАТЬ',
+        media_guide_ok_items: [
+            { lead: 'GitHub Raw: ', text: 'загрузите картинку в свой репозиторий, откройте файл → кнопка Raw → скопируйте ссылку из адресной строки (', code: 'raw.githubusercontent.com/...' },
+            { lead: 'Postimages (postimages.org): ', text: 'загрузите файл → скопируйте именно Direct link (', code: 'i.postimg.cc/...' },
+            { lead: 'ImgBB (imgbb.com): ', text: 'лучше с бесплатным аккаунтом (без автоудаления) → выберите формат Direct link (', code: 'i.ibb.co/...' }
+        ],
+        media_guide_bad_title: 'ЧТО НЕ ПОДОЙДЁТ',
+        media_guide_bad_text: 'Google Drive (открывает страницу просмотра, а не файл), Discord (cdn.discordapp.com — временные ссылки, они протухают) и обычные страницы просмотра (ibb.co/..., postimg.cc/...).',
+        media_guide_ext_note: 'Ссылка должна вести прямо на .png, .jpg, .jpeg или .webp.',
         listen_label: 'Аудио-превью (по желанию, https://)',
         listen_ph: 'https://... (YouTube, SoundCloud, Drive и т. п.)',
         sec_desc: '05 // ОПИСАНИЕ',
@@ -162,6 +172,16 @@ const SUBMIT_FORM_I18N = {
         screenshots_label: 'Screenshots (up to 6 URLs, one per line)',
         screenshots_ph: 'https://.../preview1.jpg\nhttps://.../preview2.jpg',
         screenshots_hint: 'Optional. Used in the card hover slideshow and gallery.',
+        media_guide_summary: 'How to get a direct image link?',
+        media_guide_ok_title: 'RECOMMENDED HOSTS',
+        media_guide_ok_items: [
+            { lead: 'GitHub Raw: ', text: 'upload the image to your repository, open the file → click Raw → copy the URL from the address bar (', code: 'raw.githubusercontent.com/...' },
+            { lead: 'Postimages (postimages.org): ', text: 'upload your file → copy the Direct link (', code: 'i.postimg.cc/...' },
+            { lead: 'ImgBB (imgbb.com): ', text: 'use a free account (so links do not expire) → choose Direct link (', code: 'i.ibb.co/...' }
+        ],
+        media_guide_bad_title: 'WILL NOT WORK',
+        media_guide_bad_text: 'Google Drive (opens a viewer page, not the file), Discord (cdn.discordapp.com — temporary links that expire), and regular viewer pages (ibb.co/..., postimg.cc/...).',
+        media_guide_ext_note: 'The URL must point directly to a .png, .jpg, .jpeg, or .webp file.',
         listen_label: 'Audio Preview (optional, https://)',
         listen_ph: 'https://... (YouTube, SoundCloud, Drive, etc.)',
         sec_desc: '05 // DESCRIPTION',
@@ -255,6 +275,16 @@ const SUBMIT_FORM_I18N = {
         screenshots_label: 'Capturas (hasta 6 URLs, una por línea)',
         screenshots_ph: 'https://.../preview1.jpg\nhttps://.../preview2.jpg',
         screenshots_hint: 'Opcional. Para el pase de diapositivas y la galería.',
+        media_guide_summary: '¿Cómo obtener un enlace directo a una imagen?',
+        media_guide_ok_title: 'SERVICIOS RECOMENDADOS',
+        media_guide_ok_items: [
+            { lead: 'GitHub Raw: ', text: 'sube la imagen a tu repositorio, abre el archivo → botón Raw → copia el enlace de la barra de direcciones (', code: 'raw.githubusercontent.com/...' },
+            { lead: 'Postimages (postimages.org): ', text: 'sube el archivo → copia el Direct link (', code: 'i.postimg.cc/...' },
+            { lead: 'ImgBB (imgbb.com): ', text: 'mejor con cuenta gratuita (sin borrado automático) → elige Direct link (', code: 'i.ibb.co/...' }
+        ],
+        media_guide_bad_title: 'NO FUNCIONARÁ',
+        media_guide_bad_text: 'Google Drive (abre una página de vista previa, no el archivo), Discord (cdn.discordapp.com — enlaces temporales que caducan) y páginas de visor normales (ibb.co/..., postimg.cc/...).',
+        media_guide_ext_note: 'El enlace debe apuntar directamente a un archivo .png, .jpg, .jpeg o .webp.',
         listen_label: 'Vista previa de audio (opcional, https://)',
         listen_ph: 'https://... (YouTube, SoundCloud, Drive, etc.)',
         sec_desc: '05 // DESCRIPCIÓN',
@@ -902,6 +932,7 @@ function resetSubmitFormFields() {
     updateCharCounter(_cpSubmitRefs.shortEs, _cpSubmitRefs.shortEsCounter, 160);
     updateCharCounter(_cpSubmitRefs.fullEs, _cpSubmitRefs.fullEsCounter, 1500);
     _cpSubmitRefs.i18nDetails.open = false;
+    if (_cpSubmitRefs.mediaGuideDetails) _cpSubmitRefs.mediaGuideDetails.open = false;
     resetMediaPreviews();
 }
 
@@ -1214,6 +1245,19 @@ function buildCommunitySubmitForm() {
     const shotsPreviewGrid = el('div', { className: 'cp-form-shots-preview', hidden: true, 'aria-live': 'polite' });
     shotsField.append(shotsLabel, shotsInput, shotsHint, shotsPreviewGrid);
 
+    const mediaGuideDetails = el('details', { className: 'cp-form-media-guide' });
+    const mediaGuideSummary = el('summary', { className: 'cp-form-media-guide-summary' });
+    const mediaGuideBody = el('div', { className: 'cp-form-media-guide-body' });
+    const mediaGuideOkTitle = el('div', { className: 'cp-form-media-guide-heading is-ok' });
+    const mediaGuideOkList = el('ul', { className: 'cp-form-media-guide-list' });
+    const mediaGuideBadBox = el('div', { className: 'cp-form-media-guide-warn' });
+    const mediaGuideBadTitle = el('div', { className: 'cp-form-media-guide-heading is-bad' });
+    const mediaGuideBadText = el('p', { className: 'cp-form-media-guide-text' });
+    const mediaGuideExtNote = el('p', { className: 'cp-form-media-guide-ext' });
+    mediaGuideBadBox.append(mediaGuideBadTitle, mediaGuideBadText, mediaGuideExtNote);
+    mediaGuideBody.append(mediaGuideOkTitle, mediaGuideOkList, mediaGuideBadBox);
+    mediaGuideDetails.append(mediaGuideSummary, mediaGuideBody);
+
     const listenField = el('div', { className: 'cp-form-field' });
     const listenLabel = el('label', { className: 'cp-form-label', htmlFor: 'cp-f-listen' });
     const listenInput = el('input', {
@@ -1226,7 +1270,7 @@ function buildCommunitySubmitForm() {
     });
     listenField.append(listenLabel, listenInput);
 
-    secMedia.append(secMediaLabel, coverField, shotsField, listenField);
+    secMedia.append(secMediaLabel, coverField, shotsField, mediaGuideDetails, listenField);
     form.appendChild(secMedia);
 
     // 05 // Descriptions
@@ -1428,6 +1472,13 @@ function buildCommunitySubmitForm() {
         shotsInput,
         shotsHint,
         shotsPreviewGrid,
+        mediaGuideDetails,
+        mediaGuideSummary,
+        mediaGuideOkTitle,
+        mediaGuideOkList,
+        mediaGuideBadTitle,
+        mediaGuideBadText,
+        mediaGuideExtNote,
         listenLabel,
         listenInput,
         secDescLabel,
@@ -1520,6 +1571,24 @@ function updateCommunitySubmitFormLanguage() {
     }
     if (r.shotsPreviewGrid) {
         r.shotsPreviewGrid.querySelectorAll('.cp-shot-thumb').forEach(syncShotTileLanguage);
+    }
+    if (r.mediaGuideSummary) {
+        r.mediaGuideSummary.textContent = s.media_guide_summary;
+        r.mediaGuideOkTitle.textContent = s.media_guide_ok_title;
+        r.mediaGuideOkList.innerHTML = '';
+        (s.media_guide_ok_items || []).forEach((item) => {
+            const li = el('li');
+            li.appendChild(el('strong', {}, item.lead));
+            li.appendChild(document.createTextNode(item.text));
+            if (item.code) {
+                li.appendChild(el('code', { className: 'cp-form-media-code' }, item.code));
+                li.appendChild(document.createTextNode(').'));
+            }
+            r.mediaGuideOkList.appendChild(li);
+        });
+        r.mediaGuideBadTitle.textContent = s.media_guide_bad_title;
+        r.mediaGuideBadText.textContent = s.media_guide_bad_text;
+        r.mediaGuideExtNote.textContent = s.media_guide_ext_note;
     }
     r.listenLabel.textContent = s.listen_label;
     r.listenInput.placeholder = s.listen_ph;
