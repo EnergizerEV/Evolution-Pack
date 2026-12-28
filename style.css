@@ -784,15 +784,25 @@ body.red-mode #home-corner-logo .home-logo-base {
     border: 1px solid rgba(0, 255, 216, 0.25);
 }
 
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--aqua);
+    font-family: 'Source Code Pro', monospace;
+    transition: opacity 0.45s ease;
+}
+
 .progress-bar-fill {
     height: 100%;
     width: 0%;
     background: var(--aqua);
-    animation: loadProgress 3.5s forwards;
-}
-
-@keyframes loadProgress {
-    to { width: 100%; }
+    transition: width 0.25s ease-out;
 }
 
 #main-content {

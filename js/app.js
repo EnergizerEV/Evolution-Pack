@@ -1183,6 +1183,34 @@ window.addEventListener('pageshow', (event) => {
     }
 });
 
+// Плавный прогресс до момента полной загрузки страницы (максимум ~88%)
+const __loaderBar = document.querySelector('#loading-screen .progress-bar-fill');
+let __loaderProgress = 0;
+let __loaderDone = false;
+
+function setLoaderProgress(val) {
+    if (!__loaderBar) return;
+    __loaderProgress = Math.max(__loaderProgress, Math.min(100, val));
+    __loaderBar.style.width = `${__loaderProgress}%`;
+}
+
+const __loaderTrickle = setInterval(() => {
+    if (__loaderDone) {
+        clearInterval(__loaderTrickle);
+        return;
+    }
+    if (__loaderProgress < 88) {
+        const step = __loaderProgress < 45 ? 12 : __loaderProgress < 72 ? 5 : 2;
+        setLoaderProgress(__loaderProgress + step);
+    }
+}, 120);
+
+if (document.readyState !== 'loading') {
+    setLoaderProgress(35);
+} else {
+    document.addEventListener('DOMContentLoaded', () => setLoaderProgress(35));
+}
+
 window.addEventListener('load', () => {
     const loader = document.getElementById('loading-screen');
 
@@ -1223,6 +1251,11 @@ window.addEventListener('load', () => {
         enforceCleanStartIfEmptyHash(false);
     }
 
+    // Добиваем полоску до 100% и сразу плавно скрываем экран загрузки
+    __loaderDone = true;
+    clearInterval(__loaderTrickle);
+    setLoaderProgress(100);
+
     setTimeout(() => {
         if (loader) {
             loader.style.opacity = '0';
@@ -1244,9 +1277,9 @@ window.addEventListener('load', () => {
                 const widget = document.getElementById('patch-widget');
                 if (widget) widget.classList.add('loaded');
                 if (vignetteEl) vignetteEl.classList.add('visible');
-            }, 1000);
+            }, 450);
         }
-    }, 3000);
+    }, 220);
 
     const savedLang = localStorage.getItem('selectedLang') || 'en';
     setLanguage(savedLang, false);
