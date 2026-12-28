@@ -76,5 +76,54 @@
     ],
     "virusTotalUrl": "https://www.virustotal.com/gui/file/94a155e3a4e11ee934432316c88ead58ba5b947ef8747bc37dd797aeef7ea7af?nocache=1",
     "credits": "Based on EVolution Pack (by Evolution) & Project Night. Menu music by Capzlock."
+  },
+  {
+    "id": "evolution-pack",
+    "title": "EVolution Pack",
+    "author": "Energizer",
+    "platforms": [
+      "pc"
+    ],
+    "tags": [
+      "UI",
+      "VISUAL",
+      "SKINS",
+      "SFX",
+      "WEAPON",
+      "ARMOR"
+    ],
+    "cover": "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/ui/VK_AVATAR.png?raw=true",
+    "preview": "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/ui/VK_AVATAR.png?raw=true",
+    "screenshots": [
+      "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/evolution/evo_preview1.jpg?raw=true",
+      "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/evolution/evo_preview2.jpg?raw=true",
+      "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/evolution/evo_preview3.jpg?raw=true",
+      "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/evolution/evo_preview4.jpg?raw=true",
+      "https://github.com/EnergizerEV/Evolution-Pack/blob/main/assets/img/evolution/evo_preview5.jpg?raw=true"
+    ],
+    "listenUrl": "",
+    "downloads": [
+      {
+        "label": "DOWNLOAD PC",
+        "url": "https://drive.google.com/file/d/1Qw3G5LnlaEteiOD51bF1Oy1uh2A63R9O/view"
+      }
+    ],
+    "shortDescription": {
+      "ru": "Привет",
+      "en": "Testing test of the test",
+      "es": "Hola"
+    },
+    "fullDescription": {
+      "ru": "Привет",
+      "en": "Testing test of the test",
+      "es": "Hola"
+    },
+    "description": {
+      "ru": "Привет",
+      "en": "Testing test of the test",
+      "es": "Hola"
+    },
+    "verified": false,
+    "updated": "2026-12-28"
   }
 ]
