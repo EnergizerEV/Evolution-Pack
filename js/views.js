@@ -121,14 +121,13 @@ function renderShareBarHTML(hashPath, titleText = '', isNight = false) {
     const ui = SHARED_UI_STRINGS[currentLang] || SHARED_UI_STRINGS.en;
     const safeHash = String(hashPath || '').replace(/"/g, '&quot;');
     const safeTitle = String(titleText || '').replace(/"/g, '&quot;');
+    const safeLabel = String(ui.share_btn || 'LINK').replace(/"/g, '&quot;');
     return `
-        <div class="share-bar">
-            <button type="button" class="share-link-btn ${isNight ? 'is-night ' : ''}evo-spotlight-host" data-share-hash="${safeHash}" data-share-title="${safeTitle}">
-                <span class="spot-border-fx" aria-hidden="true"></span>
-                <i class="fas fa-link" aria-hidden="true"></i>
-                <span class="share-btn-label" data-ui-key="share_btn">${ui.share_btn}</span>
-            </button>
-        </div>
+        <button type="button" class="share-link-btn header-share-btn ${isNight ? 'is-night ' : ''}evo-spotlight-host" data-share-hash="${safeHash}" data-share-title="${safeTitle}" aria-label="${safeLabel}" title="${safeLabel}">
+            <span class="spot-border-fx" aria-hidden="true"></span>
+            <i class="fas fa-link share-link-icon" aria-hidden="true"></i>
+            <span class="share-btn-label" data-ui-key="share_btn">${ui.share_btn}</span>
+        </button>
     `;
 }
 
@@ -154,6 +153,10 @@ function updateShareButtonsLanguage(rootEl, targets) {
     rootEl.querySelectorAll('.share-btn-label[data-ui-key]').forEach((lbl) => {
         const key = lbl.dataset.uiKey;
         const btn = lbl.closest('button');
+        if (btn && key && ui[key]) {
+            btn.setAttribute('aria-label', ui[key]);
+            btn.setAttribute('title', ui[key]);
+        }
         if (btn && btn.classList.contains('is-copied')) return;
         if (key && ui[key]) {
             lbl.textContent = ui[key];
@@ -281,11 +284,11 @@ function renderEvoAbout(section) {
             ],
             galleryTitle: "СКРИНШОТЫ ИЗ ИГРЫ",
             screenshots: [
-                { src: "evo_preview1.jpg", caption: "FIG.01 // СТАРТОВЫЙ ЭКРАН В СТИЛЕ DARK-AQUA" },
-                { src: "evo_preview2.jpg", caption: "FIG.02 // ДЕМОНСТРАЦИЯ ОБНОВЛЁННОГО СКИНА ОРУЖИЯ" },
-                { src: "evo_preview3.jpg", caption: "FIG.03 // ДЕМОНСТРАЦИЯ ПЕРЕРАБОТАННОЙ БРОНИ" },
-                { src: "evo_preview4.jpg", caption: "FIG.04 // ЭЛИТНЫЙ ИНВЕНТАРЬ" },
-                { src: "evo_preview5.jpg", caption: "FIG.05 // БОЕВОЙ ИНТЕРФЕЙС И СКИНЫ В МАТЧЕ" }
+                { src: "assets/img/evolution/evo_preview1.jpg", caption: "FIG.01 // СТАРТОВЫЙ ЭКРАН В СТИЛЕ DARK-AQUA" },
+                { src: "assets/img/evolution/evo_preview2.jpg", caption: "FIG.02 // ДЕМОНСТРАЦИЯ ОБНОВЛЁННОГО СКИНА ОРУЖИЯ" },
+                { src: "assets/img/evolution/evo_preview3.jpg", caption: "FIG.03 // ДЕМОНСТРАЦИЯ ПЕРЕРАБОТАННОЙ БРОНИ" },
+                { src: "assets/img/evolution/evo_preview4.jpg", caption: "FIG.04 // ЭЛИТНЫЙ ИНВЕНТАРЬ" },
+                { src: "assets/img/evolution/evo_preview5.jpg", caption: "FIG.05 // БОЕВОЙ ИНТЕРФЕЙС И СКИНЫ В МАТЧЕ" }
             ],
             footerTitle: "ГОТОВЫ ОБНОВИТЬ СВОЙ SAS4?",
             footerNote: "Поддерживаются оригинальные версии для PC (Steam) и Android, а также SAS4 Plus mod.",
@@ -320,11 +323,11 @@ function renderEvoAbout(section) {
             ],
             galleryTitle: "IN-GAME SCREENSHOTS",
             screenshots: [
-                { src: "evo_preview1.jpg", caption: "FIG.01 // DARK-AQUA STARTUP SCREEN" },
-                { src: "evo_preview2.jpg", caption: "FIG.02 // CUSTOM WEAPON SKIN SHOWCASE" },
-                { src: "evo_preview3.jpg", caption: "FIG.03 // REDESIGNED ARMOR PIECE SHOWCASE" },
-                { src: "evo_preview4.jpg", caption: "FIG.04 // ELITE INVENTORY UI" },
-                { src: "evo_preview5.jpg", caption: "FIG.05 // IN-MATCH HUD & GAMEPLAY VISUALS" }
+                { src: "assets/img/evolution/evo_preview1.jpg", caption: "FIG.01 // DARK-AQUA STARTUP SCREEN" },
+                { src: "assets/img/evolution/evo_preview2.jpg", caption: "FIG.02 // CUSTOM WEAPON SKIN SHOWCASE" },
+                { src: "assets/img/evolution/evo_preview3.jpg", caption: "FIG.03 // REDESIGNED ARMOR PIECE SHOWCASE" },
+                { src: "assets/img/evolution/evo_preview4.jpg", caption: "FIG.04 // ELITE INVENTORY UI" },
+                { src: "assets/img/evolution/evo_preview5.jpg", caption: "FIG.05 // IN-MATCH HUD & GAMEPLAY VISUALS" }
             ],
             footerTitle: "READY TO UPGRADE YOUR SAS4?",
             footerNote: "Available for vanilla PC (Steam), Android, and the SAS4 Plus mod.",
@@ -359,11 +362,11 @@ function renderEvoAbout(section) {
             ],
             galleryTitle: "CAPTURAS DEL JUEGO",
             screenshots: [
-                { src: "evo_preview1.jpg", caption: "FIG.01 // PANTALLA DE INICIO DARK-AQUA" },
-                { src: "evo_preview2.jpg", caption: "FIG.02 // MUESTRA DE SKIN DE ARMA" },
-                { src: "evo_preview3.jpg", caption: "FIG.03 // MUESTRA DE ARMADURA REDISEÑADA" },
-                { src: "evo_preview4.jpg", caption: "FIG.04 // INVENTARIO ÉLITE" },
-                { src: "evo_preview5.jpg", caption: "FIG.05 // INTERFAZ Y SKINS EN PARTIDA" }
+                { src: "assets/img/evolution/evo_preview1.jpg", caption: "FIG.01 // PANTALLA DE INICIO DARK-AQUA" },
+                { src: "assets/img/evolution/evo_preview2.jpg", caption: "FIG.02 // MUESTRA DE SKIN DE ARMA" },
+                { src: "assets/img/evolution/evo_preview3.jpg", caption: "FIG.03 // MUESTRA DE ARMADURA REDISEÑADA" },
+                { src: "assets/img/evolution/evo_preview4.jpg", caption: "FIG.04 // INVENTARIO ÉLITE" },
+                { src: "assets/img/evolution/evo_preview5.jpg", caption: "FIG.05 // INTERFAZ Y SKINS EN PARTIDA" }
             ],
             footerTitle: "¿LISTO PARA ACTUALIZAR TU SAS4?",
             footerNote: "Disponible para PC (Steam), Android y SAS4 Plus mod.",
@@ -401,7 +404,7 @@ function renderEvoAbout(section) {
         <div class="evo-article-full-scroll">
             <div class="header evo-article-header">
                 <div class="evo-article-avatar-ring">
-                    <img src="VK_AVATAR.png" alt="EVolution Pack">
+                    <img src="assets/img/ui/VK_AVATAR.png" alt="EVolution Pack">
                 </div>
                 <h1>${glowSpan('EV')}olution ${glowSpan('Pa')}ck</h1>
                 <div class="evo-article-subtitle">${subHeaderTop}</div>
@@ -517,8 +520,7 @@ function renderDownloadMenu(section) {
     const lang = translations[currentLang];
     section.innerHTML = `
         ${mobileBackTopHTML(lang.btn_back)}
-        <div class="header"><h1>${lang.select_file}</h1></div>
-        ${renderShareBarHTML('#download', 'EVolution Pack — Download')}
+        <div class="header header-has-share"><h1>${lang.select_file}</h1>${renderShareBarHTML('#download', 'EVolution Pack — Download')}</div>
 
         <div class="expand-container" style="width:100%; display:flex; flex-direction:column; align-items:center;">
             <div class="card sub-card" id="main-pack-trigger" style="position: relative;">
@@ -713,13 +715,13 @@ function renderMiscMain(section) {
                 <div class="cp-showcase-bg" aria-hidden="true">
                     <div class="cp-showcase-collage">
                         <div class="cp-showcase-tile cp-showcase-tile-1">
-                            <img src="VK_AVATAR.png" alt="" draggable="false" decoding="async" data-fallback="VK_AVATAR.png">
+                            <img src="assets/img/ui/VK_AVATAR.png" alt="" draggable="false" decoding="async" data-fallback="assets/img/ui/VK_AVATAR.png">
                         </div>
                         <div class="cp-showcase-tile cp-showcase-tile-2">
-                            <img src="ProjectNight_Logo_Pack.png" alt="" draggable="false" decoding="async" data-fallback="ProjectNight_Logo_Pack.png">
+                            <img src="assets/img/night/ProjectNight_Logo_Pack.png" alt="" draggable="false" decoding="async" data-fallback="assets/img/night/ProjectNight_Logo_Pack.png">
                         </div>
                         <div class="cp-showcase-tile cp-showcase-tile-3">
-                            <img src="Icon_SFX_PACK.png" alt="" draggable="false" decoding="async" data-fallback="Icon_SFX_PACK.png">
+                            <img src="assets/img/ui/Icon_SFX_PACK.png" alt="" draggable="false" decoding="async" data-fallback="assets/img/ui/Icon_SFX_PACK.png">
                         </div>
                     </div>
                     <div class="cp-showcase-grid-fx"></div>
@@ -783,7 +785,7 @@ function renderMiscMain(section) {
     // Подтягиваем актуальный счётчик паков и обложки для витрины из единого кеша
     const cpCountEl = section.querySelector('#community-packs-count');
     const cpTileImgs = section.querySelectorAll('.cp-showcase-tile img');
-    const fallbackCovers = ['VK_AVATAR.png', 'ProjectNight_Logo_Pack.png', 'Icon_SFX_PACK.png'];
+    const fallbackCovers = ['assets/img/ui/VK_AVATAR.png', 'assets/img/night/ProjectNight_Logo_Pack.png', 'assets/img/ui/Icon_SFX_PACK.png'];
     loadCommunityPacks()
         .then((data) => {
             if (!section.isConnected || !Array.isArray(data)) return;
@@ -798,7 +800,7 @@ function renderMiscMain(section) {
                 .slice(0, 3);
             if (covers.length > 0) {
                 const orderedCovers = covers.slice();
-                const trailingFallbacks = ['Icon_SFX_PACK.png', 'ProjectNight_Logo_Pack.png', 'VK_AVATAR.png'];
+                const trailingFallbacks = ['assets/img/ui/Icon_SFX_PACK.png', 'assets/img/night/ProjectNight_Logo_Pack.png', 'assets/img/ui/VK_AVATAR.png'];
                 for (const fb of trailingFallbacks) {
                     if (orderedCovers.length >= 3) break;
                     if (!orderedCovers.includes(fb)) orderedCovers.push(fb);
@@ -877,15 +879,14 @@ function renderSas4Plus(section) {
 
     section.innerHTML = `
         ${mobileBackTopHTML(backText)}
-        <div class="header"><h1>SAS4<span>_PLUS</span></h1></div>
-        ${renderShareBarHTML('#sas4_plus', 'SAS4 Plus MOD — Evolution | Terminal')}
+        <div class="header header-has-share"><h1>SAS4<span>_PLUS</span></h1>${renderShareBarHTML('#sas4_plus', 'SAS4 Plus MOD — Evolution | Terminal')}</div>
 
         <div class="qol-logos-row">
             <div class="qol-pack-item" data-theme="aqua">
                 <div class="qol-logo-trigger">
-                    <img src="VK_AVATAR.png" alt="EVolution Pack" class="qol-logo-img">
+                    <img src="assets/img/ui/VK_AVATAR.png" alt="EVolution Pack" class="qol-logo-img">
                     <div class="sas4-plus-title-slot">
-                        <img src="EV_Pack_Text.png" alt="EVolution Pack" class="sas4-plus-title-img sas4-plus-title-img--evo" draggable="false">
+                        <img src="assets/img/ui/EV_Pack_Text.png" alt="EVolution Pack" class="sas4-plus-title-img sas4-plus-title-img--evo" draggable="false">
                     </div>
                 </div>
                 <div class="qol-dl-drawer">
@@ -895,9 +896,9 @@ function renderSas4Plus(section) {
 
             <div class="qol-pack-item" data-theme="red">
                 <div class="qol-logo-trigger">
-                    <img src="ProjectNight_Logo_Pack.png" alt="Project Night" class="qol-logo-img">
+                    <img src="assets/img/night/ProjectNight_Logo_Pack.png" alt="Project Night" class="qol-logo-img">
                     <div class="sas4-plus-title-slot sas4-plus-title-slot--night">
-                        <img src="kiwi_splash_Night_PN.png" alt="Project Night" class="sas4-plus-title-img sas4-plus-title-img--night" draggable="false">
+                        <img src="assets/img/night/kiwi_splash_Night_PN.png" alt="Project Night" class="sas4-plus-title-img sas4-plus-title-img--night" draggable="false">
                     </div>
                 </div>
                 <div class="qol-dl-drawer">
@@ -907,9 +908,9 @@ function renderSas4Plus(section) {
 
             <div class="qol-pack-item" data-theme="ny">
                 <div class="qol-logo-trigger">
-                    <img src="NewYear_Logo_Pack.png" alt="New Year Pack" class="qol-logo-img">
+                    <img src="assets/img/newyear/NewYear_Logo_Pack.png" alt="New Year Pack" class="qol-logo-img">
                     <div class="sas4-plus-title-slot">
-                        <img src="New_Year_TXT.png" alt="New Year Pack" class="sas4-plus-title-img sas4-plus-title-img--ny" draggable="false">
+                        <img src="assets/img/newyear/New_Year_TXT.png" alt="New Year Pack" class="sas4-plus-title-img sas4-plus-title-img--ny" draggable="false">
                     </div>
                 </div>
                 <div class="qol-dl-drawer">
@@ -943,7 +944,7 @@ function renderSas4Plus(section) {
             <div class="sas4-author-strip"></div>
             <div class="sas4-author-content">
                 <div class="sas4-author-avatar-wrap">
-                    <img src="Scorch_Logo.png" alt="Scorcher" class="sas4-author-logo" draggable="false">
+                    <img src="assets/img/packs/Scorch_Logo.png" alt="Scorcher" class="sas4-author-logo" draggable="false">
                     <span class="sas4-author-ring" aria-hidden="true"></span>
                 </div>
                 <div class="sas4-author-meta">
@@ -1081,8 +1082,7 @@ function renderSfxDownload(section) {
 
     section.innerHTML = `
         ${mobileBackTopHTML(lang.btn_back)}
-        <div class="header"><h1>${s.header}</h1></div>
-        ${renderShareBarHTML('#sfx_download', 'SFX Pack — Download')}
+        <div class="header header-has-share"><h1>${s.header}</h1>${renderShareBarHTML('#sfx_download', 'SFX Pack — Download')}</div>
 
         <div class="expand-container" style="width:100%; display:flex; flex-direction:column; align-items: center;">
             <div style="width:100%; display:flex; flex-direction:column; align-items:center; margin-bottom: 15px;">
@@ -1175,9 +1175,7 @@ function renderSfxDownload(section) {
 function renderNightMain(section) {
     const lang = translations[currentLang];
     section.innerHTML = `
-        ${mobileBackTopHTML(lang.btn_back, true)}
-        <div class="header"><h1>${lang.night_header}</h1></div>
-        ${renderShareBarHTML('#night_main', 'Project Night — Download', true)}
+        <div class="header header-has-share"><h1>${lang.night_header}</h1>${renderShareBarHTML('#night_main', 'Project Night — Download', true)}</div>
 
         <div class="expand-container" style="width:100%; display:flex; flex-direction:column; align-items:center;">
             <div style="width:100%; display:flex; flex-direction:column; align-items:center; margin-bottom: 15px;">
@@ -1224,9 +1222,6 @@ function renderNightMain(section) {
         const l = translations[currentLang];
         const targets = [];
 
-        const mobBackLbl = setSpotlightLabel(section.querySelector('.btn-mobile-back'), l.btn_back);
-        if (mobBackLbl) targets.push(mobBackLbl);
-
         const headerH1 = section.querySelector('.header h1');
         const dlTitle = section.querySelector('#night-download-trigger h2');
         const aboutTitle = section.querySelector('#night-about-trigger h2');
@@ -1266,10 +1261,10 @@ function renderNightAbout(section) {
             ],
             galleryLog: "-- LOG 03: VISUAL CAPTURE --",
             screenshots: [
-                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
-                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
-                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
-                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+                { src: "assets/img/night/Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "assets/img/night/Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "assets/img/night/Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "assets/img/night/Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
             ],
             footerLog: "-- END LOG // DEPLOYMENT READY --",
             footerTitle: "ИСПЫТАЙТЕ PROJECT NIGHT ПРЯМО СЕЙЧАС",
@@ -1291,10 +1286,10 @@ function renderNightAbout(section) {
             ],
             galleryLog: "-- LOG 03: VISUAL CAPTURE --",
             screenshots: [
-                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
-                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
-                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
-                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+                { src: "assets/img/night/Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "assets/img/night/Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "assets/img/night/Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "assets/img/night/Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
             ],
             footerLog: "-- END LOG // DEPLOYMENT READY --",
             footerTitle: "EXPERIENCE PROJECT NIGHT RIGHT NOW",
@@ -1316,10 +1311,10 @@ function renderNightAbout(section) {
             ],
             galleryLog: "-- LOG 03: VISUAL CAPTURE --",
             screenshots: [
-                { src: "Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
-                { src: "Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
-                { src: "Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
-                { src: "Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
+                { src: "assets/img/night/Night_preview4.jpg", caption: "REC.01 // PN.T INTERFACE VISUALIZATION" },
+                { src: "assets/img/night/Night_preview3.jpg", caption: "REC.02 // POWER OUT PITCH-BLACK LIGHTING" },
+                { src: "assets/img/night/Night_preview2.jpg", caption: "REC.03 // TACTICAL HUD & LOW VISIBILITY" },
+                { src: "assets/img/night/Night_preview1.jpg", caption: "REC.04 // CUSTOM WEAPON & ARMOR SKINS" }
             ],
             footerLog: "-- END LOG // DEPLOYMENT READY --",
             footerTitle: "¡PRUEBA PROJECT NIGHT AHORA MISMO!",
@@ -1369,9 +1364,9 @@ function renderNightAbout(section) {
                     <span class="pnt-corner tr"></span>
                     <span class="pnt-corner bl"></span>
                     <span class="pnt-corner br"></span>
-                    <img src="Project_night_Icon.png" alt="Project Night Icon">
+                    <img src="assets/img/night/Project_night_Icon.png" alt="Project Night Icon">
                 </div>
-                <img src="kiwi_splash_Night_PN.png" alt="Project Night" class="pnt-title-png">
+                <img src="assets/img/night/kiwi_splash_Night_PN.png" alt="Project Night" class="pnt-title-png">
                 <div class="pnt-subtitle">${subHeaderTop}</div>
                 <div class="pnt-author">${authorCredit}</div>
             </div>
@@ -1478,8 +1473,7 @@ function renderAquaGuide(section) {
 
     section.innerHTML = `
         ${mobileBackTopHTML(lang.btn_back)}
-        <div class="header"><h1>${lang.guide_title}</h1></div>
-        ${renderShareBarHTML('#aqua_guide', 'Installation Guide — Evolution | Terminal')}
+        <div class="header header-has-share"><h1>${lang.guide_title}</h1>${renderShareBarHTML('#aqua_guide', 'Installation Guide — Evolution | Terminal')}</div>
 
         <div style="text-align: center; margin-bottom: 15px; width: 100%;">
             <div class="guide-platform-prompt" style="font-size: 0.75rem; color: var(--current-accent); letter-spacing: 2px; margin-bottom: 10px; opacity: 0.8;">
@@ -1750,8 +1744,7 @@ function renderQolGuide(section) {
 
     section.innerHTML = `
         ${mobileBackTopHTML(lang.btn_back)}
-        <div class="header"><h1>${g.title}</h1></div>
-        ${renderShareBarHTML('#qol_guide', 'SAS4-Plus (QoL) Guide — Evolution | Terminal')}
+        <div class="header header-has-share"><h1>${g.title}</h1>${renderShareBarHTML('#qol_guide', 'SAS4-Plus (QoL) Guide — Evolution | Terminal')}</div>
 
         <div style="text-align: center; margin-bottom: 15px; width: 100%;">
             <div class="guide-platform-prompt" style="font-size: 0.75rem; color: var(--current-accent); letter-spacing: 2px; margin-bottom: 10px; opacity: 0.8;">
@@ -1773,8 +1766,8 @@ function renderQolGuide(section) {
                     <h3 class="qol-pc-header" style="color: var(--current-accent); margin-top: 0;">${g.pc_header}</h3>
                     <div class="local-video-box">
                         <video id="qol-video-pc" controls playsinline preload="metadata" class="qol-guide-video">
-                            <source src="PC_GUIDE.mp4" type="video/mp4">
-                            <source src="PC_GUIDE.webm" type="video/webm">
+                            <source src="assets/video/PC_GUIDE.mp4" type="video/mp4">
+                            <source src="assets/video/PC_GUIDE.webm" type="video/webm">
                         </video>
                         <button type="button" class="btn-fullscreen-video" data-target="qol-video-pc">
                             <i class="fas fa-expand"></i> <span class="i18n-label">${g.fullscreen_btn}</span>
@@ -1797,8 +1790,8 @@ function renderQolGuide(section) {
                     <h3 class="qol-and-header" style="color: var(--current-accent); margin-top: 0;">${g.and_header}</h3>
                     <div class="local-video-box">
                         <video id="qol-video-android" controls playsinline preload="metadata" class="qol-guide-video">
-                            <source src="ANDROID_GUIDE.mp4" type="video/mp4">
-                            <source src="ANDROID_GUIDE.webm" type="video/webm">
+                            <source src="assets/video/ANDROID_GUIDE.mp4" type="video/mp4">
+                            <source src="assets/video/ANDROID_GUIDE.webm" type="video/webm">
                         </video>
                         <button type="button" class="btn-fullscreen-video" data-target="qol-video-android">
                             <i class="fas fa-expand"></i> <span class="i18n-label">${g.fullscreen_btn}</span>

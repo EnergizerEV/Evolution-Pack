@@ -24,13 +24,13 @@
     <meta property="og:site_name" content="Evolution | Terminal">
     <meta property="og:title" content="Evolution | Terminal — SAS: ZA4 Packs &amp; Guides">
     <meta property="og:description" content="EVolution Pack &amp; Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.">
-    <meta property="og:image" content="VK_AVATAR.png">
+    <meta property="og:image" content="assets/img/ui/VK_AVATAR.png">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Evolution | Terminal — SAS: ZA4 Packs &amp; Guides">
     <meta name="twitter:description" content="EVolution Pack &amp; Project Night texture overhauls, QoL mods, SFX archives, and step-by-step installation guides for SAS: Zombie Assault 4.">
-    <meta name="twitter:image" content="VK_AVATAR.png">
+    <meta name="twitter:image" content="assets/img/ui/VK_AVATAR.png">
 
     <script>
       (function () {
@@ -43,7 +43,7 @@
         ogUrl.setAttribute('property', 'og:url');
         ogUrl.content = canonical;
         document.head.appendChild(ogUrl);
-        var imgUrl = new URL('VK_AVATAR.png', canonical).href;
+        var imgUrl = new URL('assets/img/ui/VK_AVATAR.png', canonical).href;
         var ogImg = document.querySelector('meta[property="og:image"]');
         if (ogImg) ogImg.content = imgUrl;
         var twImg = document.querySelector('meta[name="twitter:image"]');
@@ -75,10 +75,13 @@
       gtag('config', 'G-4HCTM7RPBW');
     </script>
 
-    <link rel="icon" type="image/png" href="EV_Dark_2k.png">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Tektur:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/img/evolution/EV_Dark_2k.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Tektur:wght@400..900&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="css/overrides.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body class="aqua-mode">
 
@@ -149,8 +152,8 @@
 
             <!-- Главный графический заголовок -->
             <div class="header header-title-gfx parallax-layer" data-strength="90" aria-label="EVolution">
-                <img src="EV_Title_Text.png" alt="EVolution" class="ev-title-img ev-title-aqua" draggable="false">
-                <img src="EV_Title_Text_Red.png" alt="EVolution" class="ev-title-img ev-title-red" draggable="false">
+                <img src="assets/img/ui/EV_Title_Text.png" alt="EVolution" class="ev-title-img ev-title-aqua" draggable="false">
+                <img src="assets/img/ui/EV_Title_Text_Red.png" alt="EVolution" class="ev-title-img ev-title-red" draggable="false">
             </div>
 
             <!-- КАРТОЧКА №1: EVOLUTION PACK -->
@@ -203,7 +206,7 @@
     </div>
 
     <div class="footer" id="footer-access-bar">
-        <span class="footer-default-line" id="footer-default-line"><span id="footer-access-status">UNAUTHORIZED ACCESS</span> // <span class="scramble-text" id="nickname">M45T0D0NM4N</span> // V.6.7</span>
+        <span class="footer-default-line" id="footer-default-line"><span id="footer-access-status">UNAUTHORIZED ACCESS</span> // <span class="scramble-text" id="nickname">M45T0D0NM4N</span> // V.6.3</span>
         <span class="footer-core-hint" id="footer-core-hint" aria-live="polite"></span>
     </div>
 
@@ -221,7 +224,7 @@
 
         <div class="patch-body">
             <div class="patch-img-container">
-                <img id="patch-img" src="patch_evo.jpg" alt="patch">
+                <img id="patch-img" src="assets/img/evolution/patch_evo.jpg" alt="patch">
             </div>
             <div class="patch-content">
                 <p id="patch-text">Загрузка данных...</p>
@@ -282,9 +285,10 @@
                         <span class="spot-border-fx" aria-hidden="true"></span>
                         <span id="cp-modal-vt-text">VIRUSTOTAL SCAN</span>
                     </a>
-                    <button type="button" class="cp-vt-btn cp-modal-share-btn evo-spotlight-host" id="cp-modal-share-btn">
+                    <button type="button" class="cp-vt-btn cp-modal-share-btn evo-spotlight-host" id="cp-modal-share-btn" aria-label="LINK">
                         <span class="spot-border-fx" aria-hidden="true"></span>
-                        <span id="cp-modal-share-text" data-ui-key="share_pack_btn">COPY PACK LINK</span>
+                        <i class="fas fa-link share-link-icon" aria-hidden="true"></i>
+                        <span id="cp-modal-share-text" data-ui-key="share_pack_btn">LINK</span>
                     </button>
                 </div>
                 <div class="cp-modal-downloads" id="cp-modal-downloads"></div>
@@ -298,7 +302,7 @@
             <span class="spot-border-fx" aria-hidden="true"></span>
             <div class="cp-modal-header">
                 <div class="cp-modal-title-block">
-                    <h2 class="cp-modal-title cp-submit-title" id="cp-submit-modal-title">&gt;_ SUBMIT_PACK // REQUIREMENTS</h2>
+                    <h2 class="cp-modal-title cp-submit-title" id="cp-submit-modal-title">&gt;_ SUBMIT PACK</h2>
                 </div>
                 <button type="button" class="cp-modal-close evo-spotlight-host" id="cp-submit-modal-close" aria-label="Close">
                     <span class="spot-border-fx" aria-hidden="true"></span>
@@ -306,10 +310,24 @@
                 </button>
             </div>
             <div class="cp-modal-body">
-                <div class="cp-submit-block">
-                    <div class="cp-submit-section-label" id="cp-submit-checklist-label"></div>
-                    <ol class="cp-submit-checklist selectable-text" id="cp-submit-checklist"></ol>
+                <div class="cp-submit-tabs" role="tablist">
+                    <button type="button" class="cp-submit-tab evo-spotlight-host is-active" id="cp-tab-form" role="tab" aria-selected="true" aria-controls="cp-submit-pane-form">
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span id="cp-tab-form-text">FORM</span>
+                    </button>
+                    <button type="button" class="cp-submit-tab evo-spotlight-host" id="cp-tab-rules" role="tab" aria-selected="false" aria-controls="cp-submit-pane-rules">
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span id="cp-tab-rules-text">RULES &amp; DEMO</span>
+                    </button>
                 </div>
+                <div class="cp-submit-pane is-active" id="cp-submit-pane-form" role="tabpanel" aria-labelledby="cp-tab-form">
+                    <div id="cp-submit-form-mount"></div>
+                </div>
+                <div class="cp-submit-pane" id="cp-submit-pane-rules" role="tabpanel" aria-labelledby="cp-tab-rules" hidden>
+                    <div class="cp-submit-block">
+                        <div class="cp-submit-section-label" id="cp-submit-checklist-label"></div>
+                        <ol class="cp-submit-checklist selectable-text" id="cp-submit-checklist"></ol>
+                    </div>
                 <div class="cp-submit-template-box">
                     <div class="cp-submit-template-head">
                         <span class="cp-submit-section-label" id="cp-submit-template-label"></span>
@@ -327,14 +345,14 @@
                         <div class="cp-card cp-demo-card">
                             <div class="cp-preview-box cp-demo-preview">
                                 <div class="cp-demo-cover">
-                                    <img src="VK_AVATAR.png" alt="" class="cp-demo-cover-img" draggable="false">
+                                    <img src="assets/img/ui/VK_AVATAR.png" alt="" class="cp-demo-cover-img" draggable="false">
                                 </div>
                                 <div class="cp-demo-slides">
-                                    <img src="evo_preview1.jpg" alt="" class="cp-demo-slide cp-demo-slide-1" draggable="false" decoding="async">
-                                    <img src="evo_preview2.jpg" alt="" class="cp-demo-slide cp-demo-slide-2" draggable="false" decoding="async">
-                                    <img src="evo_preview3.jpg" alt="" class="cp-demo-slide cp-demo-slide-3" draggable="false" decoding="async">
-                                    <img src="evo_preview4.jpg" alt="" class="cp-demo-slide cp-demo-slide-4" draggable="false" decoding="async">
-                                    <img src="evo_preview5.jpg" alt="" class="cp-demo-slide cp-demo-slide-5" draggable="false" decoding="async">
+                                    <img src="assets/img/evolution/evo_preview1.jpg" alt="" class="cp-demo-slide cp-demo-slide-1" draggable="false" decoding="async">
+                                    <img src="assets/img/evolution/evo_preview2.jpg" alt="" class="cp-demo-slide cp-demo-slide-2" draggable="false" decoding="async">
+                                    <img src="assets/img/evolution/evo_preview3.jpg" alt="" class="cp-demo-slide cp-demo-slide-3" draggable="false" decoding="async">
+                                    <img src="assets/img/evolution/evo_preview4.jpg" alt="" class="cp-demo-slide cp-demo-slide-4" draggable="false" decoding="async">
+                                    <img src="assets/img/evolution/evo_preview5.jpg" alt="" class="cp-demo-slide cp-demo-slide-5" draggable="false" decoding="async">
                                 </div>
                                 <div class="cp-demo-counter-wrap">
                                     <span class="cp-demo-counter-item cp-demo-c1">[ 01 / 05 ]</span>
@@ -375,20 +393,21 @@
                             </div>
                         </div>
                         <div class="cp-demo-cursor">
-                            <img src="Cursor1-AQ1.png" alt="" class="cp-demo-cursor-img" width="32" height="32" draggable="false">
+                            <img src="assets/img/ui/Cursor1-AQ1.png" alt="" class="cp-demo-cursor-img" width="32" height="32" draggable="false">
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="cp-modal-footer cp-submit-footer">
-                <a href="https://discord.gg/6heUegeJWj" class="cp-submit-join-btn evo-spotlight-host" id="cp-submit-join-link" target="_blank" rel="noopener noreferrer">
-                    <span class="spot-border-fx" aria-hidden="true"></span>
-                    <span id="cp-submit-join-text">NOT ON SERVER? JOIN DISCORD</span>
-                </a>
-                <a href="https://discord.com/channels/1099025358059221102/1504209545134866472" class="btn cp-modal-dl-btn evo-spotlight-host" id="cp-submit-discord-btn" target="_blank" rel="noopener noreferrer">
-                    <span class="spot-border-fx" aria-hidden="true"></span>
-                    <span class="i18n-label" id="cp-submit-discord-text">OPEN DISCORD CHANNEL</span>
-                </a>
+                <div class="cp-submit-rules-footer">
+                    <a href="https://discord.gg/6heUegeJWj" class="cp-submit-join-btn evo-spotlight-host" id="cp-submit-join-link" target="_blank" rel="noopener noreferrer">
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span id="cp-submit-join-text">JOIN DISCORD</span>
+                    </a>
+                    <a href="https://discord.com/channels/1099025358059221102/1504209545134866472" class="btn cp-modal-dl-btn evo-spotlight-host" id="cp-submit-discord-btn" target="_blank" rel="noopener noreferrer">
+                        <span class="spot-border-fx" aria-hidden="true"></span>
+                        <span class="i18n-label" id="cp-submit-discord-text">OPEN DISCORD</span>
+                    </a>
+                </div>
+                </div>
             </div>
         </div>
     </div>
@@ -397,6 +416,7 @@
     <script src="js/core.js"></script>
     <script src="js/views.js"></script>
     <script src="js/community.js"></script>
+    <script src="js/submit-form.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

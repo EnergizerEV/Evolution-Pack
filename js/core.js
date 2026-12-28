@@ -89,14 +89,6 @@ function shareOrCopyUrl(url, title, btn, labelEl) {
     const defaultText = (labelEl && labelEl.dataset.uiKey && ui[labelEl.dataset.uiKey])
         ? ui[labelEl.dataset.uiKey]
         : ui.share_btn;
-    const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (isCoarsePointer && navigator.share && typeof navigator.share === 'function') {
-        navigator.share({ title: title || document.title, url }).catch((err) => {
-            if (err && err.name === 'AbortError') return;
-            copyTextWithFeedback(url, btn, labelEl, ui.share_copied, defaultText);
-        });
-        return;
-    }
     copyTextWithFeedback(url, btn, labelEl, ui.share_copied, defaultText);
 }
 
@@ -1009,8 +1001,8 @@ function setNewYearMode(enable, persist = true) {
     if (isNewYearActive) {
         document.body.classList.add('ny-mode');
         if (toggleBtn) toggleBtn.classList.add('active');
-        if (logoMainEl) logoMainEl.style.backgroundImage = "url('EV_New Year LOGO SAS.png')";
-        if (cornerBase) cornerBase.style.backgroundImage = "url('EV_New Year LOGO SAS.png')";
+        if (logoMainEl) logoMainEl.style.backgroundImage = "url('assets/img/newyear/EV_New Year LOGO SAS.png')";
+        if (cornerBase) cornerBase.style.backgroundImage = "url('assets/img/newyear/EV_New Year LOGO SAS.png')";
         buildGarland(document);
         startSnowfall();
     } else {
@@ -1021,7 +1013,7 @@ function setNewYearMode(enable, persist = true) {
         stopGarlandPhysics(true);
 
         const isRed = document.body.classList.contains('red-mode');
-        const currentLogoUrl = isRed ? "url('Project_Night_Icon.png')" : "url('EV_Dark_2k.png')";
+        const currentLogoUrl = isRed ? "url('assets/img/night/Project_Night_Icon_Logo.png')" : "url('assets/img/evolution/EV_Dark_2k.png')";
         if (logoMainEl) logoMainEl.style.backgroundImage = currentLogoUrl;
         if (cornerBase) cornerBase.style.backgroundImage = currentLogoUrl;
 
@@ -1055,10 +1047,10 @@ window.addEventListener('resize', () => {
    [04] ЗВУКОВОЙ ДВИЖОК (ЭМБИЕНТ AQUA/NIGHT, SFX И MUTE)
    ============================================================================ */
 const audioFiles = {
-    ambientAqua: new Audio('Aqua_Embient.wav'),
-    ambientRed:  new Audio('Project_Night_Embient.wav'),
-    hover:       new Audio('Hover.wav'),
-    click:       new Audio('Click.wav')
+    ambientAqua: new Audio('assets/audio/Aqua_Embient.wav'),
+    ambientRed:  new Audio('assets/audio/Project_Night_Embient.wav'),
+    hover:       new Audio('assets/audio/Hover.wav'),
+    click:       new Audio('assets/audio/Click.wav')
 };
 
 [audioFiles.ambientAqua, audioFiles.ambientRed].forEach(track => {
@@ -1187,13 +1179,13 @@ function initCursorAndParallax() {
     if (!cursorEl) return;
 
     const cursorImages = {
-        aqua: { normal: 'Cursor1-AQ1.png', pressed: 'Cursor1-AQ2.png' },
-        red:  { normal: 'Cursor1-F1-32x32x32.png', pressed: 'Cursor2-F1-32x32x32.png' }
+        aqua: { normal: 'assets/img/ui/Cursor1-AQ1.png', pressed: 'assets/img/ui/Cursor1-AQ2.png' },
+        red:  { normal: 'assets/img/ui/Cursor1-F1-32x32x32.png', pressed: 'assets/img/ui/Cursor2-F1-32x32x32.png' }
     };
 
     const logoImages = {
-        aqua: { normal: 'EV_Dark_2k.png', glitch: 'EV_Dark_2k_ERR.png' },
-        red:  { normal: 'Project_Night_Icon.png', glitch: 'Project_Night_Icon_ERR.png' }
+        aqua: { normal: 'assets/img/evolution/EV_Dark_2k.png', glitch: 'assets/img/evolution/EV_Dark_2k_ERR.png' },
+        red:  { normal: 'assets/img/night/Project_Night_Icon_Logo.png', glitch: 'assets/img/night/Project_Night_Icon_ERR.png' }
     };
 
     Object.assign(cursorEl.style, {
@@ -1365,7 +1357,10 @@ const SPOTLIGHT_SELECTOR = [
     '.cp-modal-dl-btn',
     '.cp-vt-btn',
     '.cp-submit-copy-btn',
-    '.cp-submit-join-btn'
+    '.cp-submit-join-btn',
+    '.cp-submit-tab',
+    '.cp-form-submit-btn',
+    '.cp-form-pr-link'
 ].join(', ');
 
 let activeSpotHosts = [];
@@ -1590,13 +1585,16 @@ function updateStaticStrings(useScramble = false) {
         const h2 = card.querySelector('h2');
         const d3 = card.querySelector('.type-output');
 
-        const miscTitles = { ru: "Разное & Паки", en: "Misc & Packs", es: "Varios & Packs" };
+        const miscTitles = { ru: "Misc & Packs", en: "Misc & Packs", es: "Varios & Packs" };
         const qolBadgeTexts = { ru: "SAS4+  ПАКИ", en: "SAS4+  PACKS", es: "PACKS SAS4+" };
 
         if (h2) {
-            h2.innerText = miscTitles[currentLang] || miscTitles.en;
+            const nextTitle = miscTitles[currentLang] || miscTitles.en;
+            if (h2.textContent !== nextTitle) {
+                h2.textContent = nextTitle;
+                updatedTargets.push(h2);
+            }
             h2.classList.add('glow-part');
-            updatedTargets.push(h2);
         }
 
         let qolBadge = card.querySelector('.misc-qol-badge');
@@ -1762,6 +1760,7 @@ function cancelActiveLanguageAnimations(commitAll = false) {
     }
 
     clearLangHeightLocks();
+    document.documentElement.removeAttribute('data-scramble-cyrillic');
 }
 
 function isElementVisibleForScramble(el) {
@@ -1890,8 +1889,18 @@ function runLanguageTransition(candidateElements, preSnapshots, durationMs = LAN
             '.pnt-overview-box, .evo-article-cta, .pnt-cta-terminal, .patch-content, .confirm-item, ' +
             '.cp-card, .cp-state-box, .cp-info-bar'
         );
-        if (lockBlock && lockBlock.offsetHeight > 0) lockContainers.add(lockBlock);
-        if (el.offsetHeight > 0 && window.getComputedStyle(el).display !== 'inline') {
+        if (
+            lockBlock &&
+            lockBlock.offsetHeight > 0 &&
+            !lockBlock.matches('.zoom-wrapper .card, .zoom-wrapper .card .type-output, .zoom-wrapper .card .misc-qol-badge')
+        ) {
+            lockContainers.add(lockBlock);
+        }
+        if (
+            el.offsetHeight > 0 &&
+            window.getComputedStyle(el).display !== 'inline' &&
+            !el.matches('.zoom-wrapper .card, .zoom-wrapper .card .type-output, .zoom-wrapper .card .misc-qol-badge')
+        ) {
             lockContainers.add(el);
         }
 
@@ -1961,6 +1970,7 @@ function runLanguageTransition(candidateElements, preSnapshots, durationMs = LAN
             activeLangScrambleEntries = [];
             activeLangFadeEntries = [];
             clearLangHeightLocks();
+            document.documentElement.removeAttribute('data-scramble-cyrillic');
             langScrambleRaf = null;
             return;
         }
@@ -2085,7 +2095,15 @@ function setLanguage(lang, triggerFx = true) {
         ? capturePreLanguageSnapshots([mainWrapper, activeSection, patchWidget, footerAccessBar, cpModalEl, cpSubmitModalEl])
         : null;
 
+    const prevLang = currentLang;
     currentLang = lang;
+    if (triggerFx && prevLang === 'ru' && lang !== 'ru') {
+        // Keep Tektur active while old Cyrillic text scrambles to EN/ES so Orbitron & Tektur never mix in one line
+        document.documentElement.setAttribute('data-scramble-cyrillic', '1');
+    } else {
+        document.documentElement.removeAttribute('data-scramble-cyrillic');
+    }
+    document.documentElement.lang = (lang === 'ru' || lang === 'es') ? lang : 'en';
 
     document.querySelectorAll('.lang-btn:not(#ny-toggle):not(#sound-toggle)').forEach(btn => btn.classList.remove('active'));
     const selectedBtn = document.getElementById(`lang-${lang}`);
@@ -2135,7 +2153,45 @@ function setLanguage(lang, triggerFx = true) {
 
     if (triggerFx) {
         triggerLanguageFeedback(selectedBtn, scrambleTargets, preSnapshots);
+        triggerLangContentFade(activeSection, cpModalEl, cpSubmitModalEl);
     }
+}
+
+let langFadeTimer = null;
+function triggerLangContentFade(activeSection, cpModalEl, cpSubmitModalEl) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = [];
+    if (mainWrapper) targets.push(mainWrapper);
+    if (activeSection) targets.push(activeSection);
+    if (cpModalEl && cpModalEl.classList.contains('is-open')) {
+        const body = cpModalEl.querySelector('.cp-modal-body');
+        if (body) targets.push(body);
+    }
+    if (cpSubmitModalEl && cpSubmitModalEl.classList.contains('is-open')) {
+        const title = document.getElementById('cp-submit-modal-title');
+        if (title) targets.push(title);
+        const tabs = cpSubmitModalEl.querySelector('.cp-submit-tabs');
+        if (tabs) targets.push(tabs);
+        // Animate form sections individually, excluding .cp-turnstile-wrap so Turnstile stays untouched
+        cpSubmitModalEl.querySelectorAll('.cp-form-section, .cp-form-intro, .cp-form-confirm, #cp-submit-pane-rules').forEach((node) => {
+            targets.push(node);
+        });
+    }
+    if (targets.length === 0) return;
+
+    if (langFadeTimer) {
+        clearTimeout(langFadeTimer);
+        langFadeTimer = null;
+    }
+
+    targets.forEach((node) => node.classList.remove('is-lang-fade'));
+    if (targets[0]) void targets[0].offsetWidth;
+    targets.forEach((node) => node.classList.add('is-lang-fade'));
+
+    langFadeTimer = setTimeout(() => {
+        targets.forEach((node) => node.classList.remove('is-lang-fade'));
+        langFadeTimer = null;
+    }, 240);
 }
 
 
@@ -2240,7 +2296,7 @@ function runRoninEasterEgg() {
         </div>
         <div class="term-body" style="position: relative; width: 500px; height: 500px; background: #000; overflow: hidden;">
             <video id="arg-video" autoplay muted style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1;">
-                <source src="Samurai_Intro_1.mp4" type="video/mp4">
+                <source src="assets/video/Samurai_Intro_1.mp4" type="video/mp4">
             </video>
             <div class="video-pattern-overlay"></div>
             <div class="crt-overlay" style="position: absolute; inset: 0; z-index: 5; pointer-events: none;"></div>
@@ -2325,7 +2381,7 @@ function initConsoleAndTriggers() {
             } else if (cmd === 'cmd') {
                 launchCmdMinigame();
                 const isNightCmd = Boolean(window.cmdSessionState && window.cmdSessionState.isNightVariant);
-                showConsoleError(isNightCmd ? 'Mastodontman_Black_ICON.png' : 'Mastodontman_ICON.png', true, isNightCmd);
+                showConsoleError(isNightCmd ? 'assets/img/ui/Mastodontman_Black_ICON.png' : 'assets/img/ui/Mastodontman_ICON.png', true, isNightCmd);
                 setTimeout(() => { if (consoleEl) consoleEl.classList.remove('active'); }, 1400);
             } else if (cmd === 'ny' || cmd === 'newyear') {
                 setNewYearMode(true, true);
@@ -2719,11 +2775,11 @@ function initConsoleAndTriggers() {
             const isNy = document.body.classList.contains('ny-mode');
             return {
                 normal: isNy
-                    ? "url('EV_New Year LOGO SAS.png')"
-                    : (isRed ? "url('Project_Night_Icon.png')" : "url('EV_Dark_2k.png')"),
+                    ? "url('assets/img/newyear/EV_New Year LOGO SAS.png')"
+                    : (isRed ? "url('assets/img/night/Project_Night_Icon_Logo.png')" : "url('assets/img/evolution/EV_Dark_2k.png')"),
                 err: isRed
-                    ? "url('Project_Night_Icon_ERR.png')"
-                    : "url('EV_Dark_2k_ERR.png')"
+                    ? "url('assets/img/night/Project_Night_Icon_ERR.png')"
+                    : "url('assets/img/evolution/EV_Dark_2k_ERR.png')"
             };
         };
 
@@ -2868,7 +2924,7 @@ function returnToMainScreen() {
 
         if (modeTextEl) modeTextEl.innerText = "AQUA_CORE";
         if (logoMainEl && !isNewYearActive) {
-            logoMainEl.style.backgroundImage = "url('EV_Dark_2k.png')";
+            logoMainEl.style.backgroundImage = "url('assets/img/evolution/EV_Dark_2k.png')";
         }
     }
 

@@ -13,10 +13,10 @@
       "VISUAL",
       "UI"
     ],
-    "cover": "SAS4_Flash_portada_512.png",
+    "cover": "assets/img/packs/SAS4_Flash_portada_512.png",
     "screenshots": [
-      "SAS4 Flash Original Flash_2.png",
-      "SAS4 Flash Original Flash.png"
+      "assets/img/packs/SAS4 Flash Original Flash_2.png",
+      "assets/img/packs/SAS4 Flash Original Flash.png"
     ],
     "shortDescription": {
       "ru": "Возвращает оригинальную графику Flash-версии SAS: Zombie Assault 4 для SAS4+.",
@@ -51,12 +51,12 @@
       "VISUAL",
       "MUSIC"
     ],
-    "cover": "TF_White_Nightmare_logo.png",
+    "cover": "assets/img/packs/TF_White_Nightmare_logo.png",
     "screenshots": [
-      "TF_White_Nightmare_Preview1.jpg",
-      "TF_White_Nightmare_Preview2.jpg",
-      "TF_White_Nightmare_Preview3.jpg",
-      "TF_White_Nightmare_Preview4.jpg"
+      "assets/img/packs/TF_White_Nightmare_Preview1.jpg",
+      "assets/img/packs/TF_White_Nightmare_Preview2.jpg",
+      "assets/img/packs/TF_White_Nightmare_Preview3.jpg",
+      "assets/img/packs/TF_White_Nightmare_Preview4.jpg"
     ],
     "shortDescription": {
       "ru": "Белая версия оригинального красного интерфейса на базе EVolution Pack и Project Night. Только для Android.",

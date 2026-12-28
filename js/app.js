@@ -388,7 +388,7 @@ window.addEventListener('popstate', (event) => {
             document.body.classList.remove('red-mode');
             switchAmbient(false);
             if (modeTextEl) modeTextEl.innerText = "AQUA_CORE";
-            if (logoMainEl && !isNewYearActive) logoMainEl.style.backgroundImage = "url('EV_Dark_2k.png')";
+            if (logoMainEl && !isNewYearActive) logoMainEl.style.backgroundImage = "url('assets/img/evolution/EV_Dark_2k.png')";
         }
     } else if (menuId.startsWith('night') && !document.body.classList.contains('red-mode')) {
         document.body.classList.remove('aqua-mode');
@@ -440,7 +440,7 @@ function initSessionID() {
 function updatePatchUI() {
     const langData = translations[currentLang];
     const patch = langData.patches_data[currentPatchIndex];
-    const patchImages = ["patch_evo.jpg", "patch_night.jpg"];
+    const patchImages = ["assets/img/evolution/patch_evo.jpg", "assets/img/night/patch_night.jpg"];
 
     const imgEl = document.getElementById('patch-img');
     const textEl = document.getElementById('patch-text');
@@ -1156,7 +1156,7 @@ function enforceCleanStartIfEmptyHash(revealMain = true) {
         document.documentElement.style.setProperty('--vignette-color', 'rgba(0, 20, 25, 0.9)');
         if (modeTextEl) modeTextEl.innerText = "AQUA_CORE";
         if (logoMainEl && !isNewYearActive) {
-            logoMainEl.style.backgroundImage = "url('EV_Dark_2k.png')";
+            logoMainEl.style.backgroundImage = "url('assets/img/evolution/EV_Dark_2k.png')";
         }
         switchAmbient(false);
     }

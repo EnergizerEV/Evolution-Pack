@@ -115,6 +115,16 @@ function formatCommunityPlatformLabel(val) {
     return String(val || '').toUpperCase();
 }
 
+function shouldShowCompatibleMeta(pack) {
+    if (!pack || !pack.compatible) return false;
+    const compatNorm = normalizeCommunityPlatformKey(pack.compatible);
+    if (!compatNorm) return false;
+    const platforms = Array.isArray(pack.platforms) ? pack.platforms : [];
+    const matchesPlatform = platforms.some((p) => normalizeCommunityPlatformKey(p) === compatNorm);
+    if (matchesPlatform) return false;
+    return true;
+}
+
 function getCommunityDownloads(pack) {
     const result = [];
     if (pack && Array.isArray(pack.downloads)) {
@@ -504,7 +514,7 @@ function populateCommunityModal(pack) {
         if (pack.updated) appendMetaItem('updated', s.updated_label, pack.updated);
         if (pack.version) appendMetaItem('version', ui.cp_version_label || 'VER:', pack.version);
         if (pack.fileSize) appendMetaItem('size', ui.cp_size_label || 'SIZE:', pack.fileSize);
-        if (pack.compatible) appendMetaItem('compat', ui.cp_compat_label || 'SAS4:', pack.compatible);
+        if (shouldShowCompatibleMeta(pack)) appendMetaItem('compat', ui.cp_compat_label || 'COMPAT:', pack.compatible);
     }
 
     if (previewEl) {
@@ -708,9 +718,12 @@ function populateCommunityModal(pack) {
     if (shareBtnEl) {
         shareBtnEl.classList.remove('is-copied');
         shareBtnEl.hidden = !(pack && pack.id);
+        const shareLbl = uiShare.share_pack_btn || 'LINK';
+        shareBtnEl.setAttribute('aria-label', shareLbl);
+        shareBtnEl.setAttribute('title', shareLbl);
     }
     if (shareTextEl) {
-        shareTextEl.textContent = uiShare.share_pack_btn || 'COPY PACK LINK';
+        shareTextEl.textContent = uiShare.share_pack_btn || 'LINK';
     }
 
     if (downloadsWrap) {
@@ -821,9 +834,14 @@ function updateCommunityModalLanguage() {
 
     const shareBtnEl = document.getElementById('cp-modal-share-btn');
     const shareTextEl = document.getElementById('cp-modal-share-text');
-    if (shareTextEl && shareBtnEl && !shareBtnEl.hidden && !shareBtnEl.classList.contains('is-copied')) {
-        shareTextEl.textContent = ui.share_pack_btn || 'COPY PACK LINK';
-        targets.push(shareTextEl);
+    if (shareBtnEl && !shareBtnEl.hidden) {
+        const shareLbl = ui.share_pack_btn || 'LINK';
+        shareBtnEl.setAttribute('aria-label', shareLbl);
+        shareBtnEl.setAttribute('title', shareLbl);
+        if (shareTextEl && !shareBtnEl.classList.contains('is-copied')) {
+            shareTextEl.textContent = shareLbl;
+            targets.push(shareTextEl);
+        }
     }
 
     return targets;
@@ -890,6 +908,30 @@ function bindCommunityModalEvents() {
     });
 }
 
+function syncCommunityModalScrollLock() {
+    const hasOpen = !!document.querySelector('.cp-modal-backdrop.is-open');
+    document.documentElement.classList.toggle('cp-modal-open', hasOpen);
+    document.body.classList.toggle('cp-modal-open', hasOpen);
+    if (hasOpen) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
+}
+
+function resetCommunityModalScroll(modal) {
+    if (!modal) return;
+    modal.scrollTop = 0;
+    const bodyEl = modal.querySelector('.cp-modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => {
+            modal.scrollTop = 0;
+            if (bodyEl) bodyEl.scrollTop = 0;
+        });
+    }
+}
+
 function openCommunityModal(pack, openerEl = null, options = {}) {
     const modal = document.getElementById('cp-detail-modal');
     if (!modal || !pack) return;
@@ -900,6 +942,8 @@ function openCommunityModal(pack, openerEl = null, options = {}) {
     populateCommunityModal(pack);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    syncCommunityModalScrollLock();
+    resetCommunityModalScroll(modal);
 
     if (!options.skipHash && pack.id && currentMenuId === 'community_packs') {
         const deepHash = buildCommunityPackHash(pack.id);
@@ -923,6 +967,7 @@ function closeCommunityModal(restoreFocus = true, options = {}) {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    syncCommunityModalScrollLock();
 
     if (!options.skipHash && currentMenuId === 'community_packs' && parseAppHash(window.location.hash).packId) {
         history.replaceState(
@@ -958,7 +1003,10 @@ function populateCommunitySubmitModal() {
     const discordBtn = document.getElementById('cp-submit-discord-btn');
     const discordTextEl = document.getElementById('cp-submit-discord-text');
 
-    if (titleEl) titleEl.textContent = s.submit_modal_title;
+    const isRulesTab = (typeof getCommunitySubmitActiveTab === 'function')
+        ? getCommunitySubmitActiveTab() === 'rules'
+        : false;
+    if (titleEl) titleEl.textContent = isRulesTab ? (s.submit_modal_title_rules || '>_ RULES & DEMO') : s.submit_modal_title;
     if (closeBtn) closeBtn.setAttribute('aria-label', s.close_aria);
     if (listLabelEl) listLabelEl.textContent = s.submit_checklist_label;
     if (tplLabelEl) tplLabelEl.textContent = s.submit_template_label;
@@ -1000,6 +1048,10 @@ function populateCommunitySubmitModal() {
     if (demoDescEl) demoDescEl.textContent = s.demo_card_desc;
     if (demoDetailsEl) demoDetailsEl.textContent = s.details_btn;
     if (demoDownloadEl) demoDownloadEl.textContent = s.download_btn;
+
+    if (typeof updateCommunitySubmitFormLanguage === 'function') {
+        updateCommunitySubmitFormLanguage();
+    }
 }
 
 function updateCommunitySubmitModalLanguage() {
@@ -1021,7 +1073,10 @@ function updateCommunitySubmitModalLanguage() {
     if (closeBtn) closeBtn.setAttribute('aria-label', s.close_aria);
 
     if (titleEl) {
-        titleEl.textContent = s.submit_modal_title;
+        const isRulesTab = (typeof getCommunitySubmitActiveTab === 'function')
+            ? getCommunitySubmitActiveTab() === 'rules'
+            : false;
+        titleEl.textContent = isRulesTab ? (s.submit_modal_title_rules || '>_ RULES & DEMO') : s.submit_modal_title;
         targets.push(titleEl);
     }
     if (listLabelEl) {
@@ -1082,6 +1137,13 @@ function updateCommunitySubmitModalLanguage() {
     if (demoDescEl) { demoDescEl.textContent = s.demo_card_desc; targets.push(demoDescEl); }
     if (demoDetailsEl) { demoDetailsEl.textContent = s.details_btn; targets.push(demoDetailsEl); }
     if (demoDownloadEl) { demoDownloadEl.textContent = s.download_btn; targets.push(demoDownloadEl); }
+
+    if (typeof updateCommunitySubmitFormLanguage === 'function') {
+        const formTargets = updateCommunitySubmitFormLanguage();
+        if (Array.isArray(formTargets)) {
+            formTargets.forEach((t) => targets.push(t));
+        }
+    }
 
     return targets;
 }
@@ -1188,6 +1250,12 @@ function openCommunitySubmitModal(openerEl = null) {
     populateCommunitySubmitModal();
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    syncCommunityModalScrollLock();
+    resetCommunityModalScroll(modal);
+    if (typeof onCommunitySubmitModalOpen === 'function') {
+        onCommunitySubmitModalOpen();
+    }
+    resetCommunityModalScroll(modal);
     const closeBtn = document.getElementById('cp-submit-modal-close');
     if (closeBtn) {
         setTimeout(() => closeBtn.focus({ preventScroll: true }), 40);
@@ -1199,6 +1267,10 @@ function closeCommunitySubmitModal(restoreFocus = true) {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
+    syncCommunityModalScrollLock();
+    if (typeof onCommunitySubmitModalClose === 'function') {
+        onCommunitySubmitModalClose();
+    }
     if (restoreFocus && cpSubmitLastOpener && typeof cpSubmitLastOpener.focus === 'function' && document.body.contains(cpSubmitLastOpener)) {
         cpSubmitLastOpener.focus({ preventScroll: true });
     }
@@ -1244,9 +1316,9 @@ function renderCommunityPacks(section) {
                         <span class="spot-border-fx" aria-hidden="true"></span>
                         <span class="i18n-label" id="cp-submit-text"></span>
                     </button>
-                    <button type="button" class="share-link-btn evo-spotlight-host" id="cp-share-archive-btn" data-share-hash="#community_packs">
+                    <button type="button" class="share-link-btn evo-spotlight-host" id="cp-share-archive-btn" data-share-hash="#community_packs" aria-label="LINK">
                         <span class="spot-border-fx" aria-hidden="true"></span>
-                        <span class="share-link-icon" aria-hidden="true">&#8599;</span>
+                        <i class="fas fa-link share-link-icon" aria-hidden="true"></i>
                         <span class="share-btn-label" data-ui-key="share_archive_btn"></span>
                     </button>
                     <a href="${COMMUNITY_REPORT_URL}" class="cp-report-link" id="cp-report-top" target="_blank" rel="noopener noreferrer">
@@ -1627,7 +1699,7 @@ function renderCommunityPacks(section) {
             };
             if (pack.version) pushExtraChip('version', uiExtra.cp_version_label || 'VER:', pack.version);
             if (pack.fileSize) pushExtraChip('size', uiExtra.cp_size_label || 'SIZE:', pack.fileSize);
-            if (pack.compatible) pushExtraChip('compat', uiExtra.cp_compat_label || 'SAS4:', pack.compatible);
+            if (shouldShowCompatibleMeta(pack)) pushExtraChip('compat', uiExtra.cp_compat_label || 'COMPAT:', pack.compatible);
 
             const extraMetaLabelEls = [];
             if (extraChips.length > 0) {

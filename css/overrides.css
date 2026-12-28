@@ -1,0 +1,1274 @@
+/* ============================================================================
+   Display-шрифт (Orbitron EN/ES, Tektur RU) для UI-элементов + кастомные чекбоксы
+   ============================================================================ */
+.cp-info-label,
+.cp-action-btn,
+.cp-filter-label,
+.cp-filter-btn,
+.cp-count-badge,
+.cp-badge,
+.cp-badge-verified,
+.cp-card-title,
+.cp-card-btn,
+.cp-card-listen-btn,
+.cp-modal-title,
+.cp-modal-close,
+.cp-modal-dl-btn,
+.cp-modal-listen-btn,
+.cp-vt-btn,
+.cp-submit-title,
+.cp-submit-section-label,
+.cp-submit-tab,
+.cp-submit-copy-btn,
+.cp-submit-join-btn,
+.cp-form-label,
+.cp-form-hint-title,
+.cp-form-chip,
+.cp-form-tag-btn,
+.cp-form-i18n-summary,
+.cp-form-retry-btn,
+.cp-form-submit-btn,
+.cp-form-status-title,
+.cp-form-pr-link,
+.cp-meta-chip-label,
+.share-link-btn,
+.cp-modal-share-btn,
+.code-path-copy-btn {
+    font-family: var(--font-display) !important;
+}
+
+/* Тонкая подгонка ширины/межбуквенного интервала под Orbitron (EN/ES) */
+.cp-submit-title,
+.cp-modal-title {
+    letter-spacing: 0.06em;
+}
+
+.cp-submit-section-label,
+.cp-info-label,
+.cp-filter-label {
+    font-size: 0.69rem;
+    letter-spacing: 0.09em;
+}
+
+.cp-submit-tab {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.cp-badge,
+.cp-badge-verified {
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+}
+
+.cp-filter-btn {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+}
+
+.cp-card-btn,
+.cp-action-btn,
+.cp-modal-dl-btn,
+.cp-vt-btn,
+.cp-submit-copy-btn,
+.cp-submit-join-btn,
+.cp-form-submit-btn,
+.share-link-btn,
+.cp-modal-share-btn,
+.code-path-copy-btn {
+    letter-spacing: 0.06em;
+}
+
+.cp-card-btn {
+    font-size: 0.68rem;
+}
+
+.cp-form-label {
+    font-size: 0.69rem;
+    letter-spacing: 0.04em;
+}
+
+.cp-form-chip {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+}
+
+.cp-form-tag-btn {
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+}
+
+.cp-form-hint-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+}
+
+.cp-form-i18n-summary {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+}
+
+.cp-form-submit-btn {
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+}
+
+.cp-form-retry-btn,
+.cp-form-pr-link,
+.cp-form-status-title {
+    letter-spacing: 0.06em;
+}
+
+.cp-meta-chip-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+}
+
+html[lang="en"] .cp-action-btn,
+html[lang="es"] .cp-action-btn,
+html[lang="en"] .cp-modal-dl-btn,
+html[lang="es"] .cp-modal-dl-btn,
+html[lang="en"] .cp-submit-join-btn,
+html[lang="es"] .cp-submit-join-btn {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+}
+
+html[lang="en"] .cp-card-title,
+html[lang="es"] .cp-card-title {
+    letter-spacing: 0.03em;
+}
+
+/* Описания, многострочный текст, подсказки и поля ввода остаются моноширинными */
+.cp-card-desc,
+.cp-modal-desc,
+.cp-modal-credits,
+.cp-disclaimer,
+.cp-submit-checklist,
+.cp-submit-template,
+.cp-form-intro,
+.cp-form-input,
+.cp-form-textarea,
+.cp-form-hint,
+.cp-form-hint-list,
+.cp-form-confirm-text,
+.cp-form-status-body,
+.cp-form-status-id,
+.cp-search-input {
+    font-family: var(--font-mono);
+}
+
+/* Кастомные угловатые чекбоксы Dark-Aqua для всех <input type="checkbox"> в форме */
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: 0 0 16px;
+    border-radius: 0;
+    border: 1.5px solid color-mix(in srgb, var(--current-accent), transparent 44%);
+    background: rgba(2, 10, 14, 0.9);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    vertical-align: middle;
+}
+
+input[type="checkbox"]:hover,
+.cp-form-chip:hover input[type="checkbox"],
+.cp-form-confirm:hover input[type="checkbox"] {
+    border-color: var(--current-accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--current-accent), transparent 52%);
+}
+
+input[type="checkbox"]:focus-visible {
+    border-color: var(--current-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--current-accent), transparent 62%);
+    outline: none;
+}
+
+input[type="checkbox"]:checked {
+    border-color: var(--current-accent);
+    background: var(--current-accent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--current-accent), transparent 36%);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 4.5px;
+    height: 8.5px;
+    border: solid #031216;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg);
+}
+
+.cp-form-confirm input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+/* Подсветка всей плашки платформы при выборе */
+.cp-form-chip {
+    min-height: 36px;
+    padding: 0 13px;
+    gap: 8px;
+}
+
+.cp-form-chip:has(input:checked) {
+    border-color: var(--current-accent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--current-accent), transparent 72%);
+}
+
+.cp-plat-chip-pc input[type="checkbox"]:checked {
+    border-color: #3dc8ff;
+    background: #3dc8ff;
+    box-shadow: 0 0 10px rgba(61, 200, 255, 0.55);
+}
+
+.cp-plat-chip-android input[type="checkbox"]:checked {
+    border-color: #ffb142;
+    background: #ffb142;
+    box-shadow: 0 0 10px rgba(255, 177, 66, 0.55);
+}
+
+.cp-plat-chip-sas4plus input[type="checkbox"]:checked {
+    border-color: #b58cff;
+    background: #b58cff;
+    box-shadow: 0 0 10px rgba(181, 140, 255, 0.55);
+}
+
+.cp-plat-chip-pc.is-active,
+.cp-plat-chip-pc:has(input:checked) {
+    border-color: #3dc8ff;
+    box-shadow: 0 0 12px rgba(61, 200, 255, 0.28);
+}
+
+.cp-plat-chip-android.is-active,
+.cp-plat-chip-android:has(input:checked) {
+    border-color: #ffb142;
+    box-shadow: 0 0 12px rgba(255, 177, 66, 0.28);
+}
+
+.cp-plat-chip-sas4plus.is-active,
+.cp-plat-chip-sas4plus:has(input:checked) {
+    border-color: #b58cff;
+    box-shadow: 0 0 12px rgba(181, 140, 255, 0.28);
+}
+
+/* Футер ссылок Discord внутри вкладки Rules & Demo */
+.cp-submit-rules-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px dashed color-mix(in srgb, var(--current-accent), transparent 64%);
+}
+
+@media (max-width: 768px) {
+    .cp-submit-rules-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cp-submit-rules-footer > a {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}
+
+body.red-mode input[type="checkbox"]:checked::after {
+    border-color: #180406;
+}
+
+body.red-mode .confirm-item input[type="checkbox"]:checked::after {
+    border-color: #180406;
+}
+
+/* ============================================================================
+   Плавные переходы при смене языка и вкладок модалки отправки (180–210 мс)
+   ============================================================================ */
+.cp-form-vt-field {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px dashed color-mix(in srgb, var(--current-accent), transparent 72%);
+}
+
+@keyframes cpPaneEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes evoLangFade {
+    0% {
+        opacity: 0.58;
+        transform: translateY(3px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cp-submit-pane.is-tab-entering {
+    animation: cpPaneEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cp-submit-title.is-tab-entering {
+    animation: evoLangFade 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-lang-fade {
+    animation: evoLangFade 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cp-submit-pane.is-tab-entering,
+    .cp-submit-title.is-tab-entering,
+    .is-lang-fade {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================================================
+   Стабильные шрифты и геометрия основных карточек при смене RU / EN / ES
+   (по эталонному скриншоту EN-версии)
+   ============================================================================ */
+
+/* 1. Фиксированный Orbitron на логотипе, названиях карточек и бейдже FROZEN */
+#logo-main,
+.header h1,
+.zoom-wrapper .card h2,
+.zoom-wrapper .card h3,
+#samurai-title,
+#minimalism-title,
+.frozen-badge {
+    font-family: 'Orbitron', 'Tektur', sans-serif !important;
+}
+
+/* 2. Терминальный шрифт на описаниях, статусах и жёлтом бейдже 5 главных карточек:
+      EN / ES -> Orbitron, RU (и RU->EN/ES scramble) -> Tektur */
+.type-output,
+.zoom-wrapper .card .type-output,
+.misc-gold-card .type-output,
+.zoom-wrapper .card .misc-qol-badge {
+    font-family: var(--font-display) !important;
+}
+
+/* Моноширинный шрифт остаётся только для длинных текстов вне 5 главных карточек */
+.guide-card p,
+.sub-card p,
+.patch-content {
+    font-family: var(--font-mono) !important;
+}
+
+/* 3. Бейдж SAS4+ PACKS / SAS4+ ПАКИ: без переноса и скачков высоты */
+.zoom-wrapper .card .misc-qol-badge {
+    white-space: nowrap !important;
+    height: 22px;
+    min-height: 22px;
+    line-height: 1;
+    padding: 0 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* 4. Стабильная геометрия 3 основных карточек и 2 замороженных карточек */
+.zoom-wrapper .card.aqua-style,
+.zoom-wrapper .card.night-style,
+.zoom-wrapper .card.misc-gold-card,
+.zoom-wrapper .card.half-card {
+    box-sizing: border-box;
+}
+
+.zoom-wrapper .card.aqua-style .card-btns:empty {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .zoom-wrapper .card.aqua-style,
+    .zoom-wrapper .card.night-style,
+    .zoom-wrapper .card.misc-gold-card {
+        width: 100%;
+        max-width: 682px;
+        padding: 40px;
+        margin-bottom: 30px;
+        height: 176px;
+        min-height: 176px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+
+    .zoom-wrapper .card.aqua-style .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .zoom-wrapper .card h2 {
+        margin-top: 0;
+        margin-bottom: 18px;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .zoom-wrapper .card:not(.half-card) .type-output {
+        font-size: 0.78rem;
+        letter-spacing: 0px;
+        line-height: 1.6;
+        height: 1.6em;
+        min-height: 1.6em;
+        max-height: 1.6em;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    .zoom-wrapper .card.half-card {
+        height: 191px;
+        min-height: 191px;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .zoom-wrapper .card.half-card h3 {
+        margin: 0 0 14px 0;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .zoom-wrapper .card.half-card .type-output {
+        font-size: 0.78rem;
+        letter-spacing: 0.2px;
+        line-height: 1.6;
+        height: 1.6em;
+        min-height: 1.6em;
+        max-height: 1.6em;
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .zoom-wrapper .card.aqua-style,
+    .zoom-wrapper .card.night-style,
+    .zoom-wrapper .card.misc-gold-card {
+        height: auto;
+        min-height: 132px;
+        max-width: 100%;
+    }
+
+    .zoom-wrapper .card:not(.half-card) .type-output {
+        font-size: 0.78rem;
+        min-height: 2.8em;
+        height: auto;
+        max-height: none;
+        white-space: normal;
+        margin: 0;
+    }
+
+    .zoom-wrapper .card.half-card {
+        height: auto;
+        min-height: 74px !important;
+    }
+
+    .zoom-wrapper .card.half-card .type-output {
+        font-size: 0.75rem;
+        min-height: 1.5em;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .zoom-wrapper .card .misc-qol-badge {
+        height: 20px;
+        min-height: 20px;
+        padding: 0 7px !important;
+    }
+}
+
+/* ============================================================================
+   Живой предпросмотр обложки и скриншотов в форме #community-submit-modal
+   ============================================================================ */
+
+.cp-form-cover-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.cp-form-cover-row .cp-form-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cp-cover-preview {
+    position: relative;
+    flex: 0 0 auto;
+    align-self: stretch;
+    aspect-ratio: 1 / 1;
+    width: auto;
+    height: auto;
+    min-width: 38px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 58%);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        rgba(2, 10, 14, 0.92);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cp-cover-preview.is-ok {
+    border-color: color-mix(in srgb, var(--current-accent), transparent 22%);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--current-accent), transparent 82%);
+}
+
+.cp-cover-preview.is-error {
+    border-color: rgba(255, 92, 92, 0.7);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 80, 80, 0.06) 0px,
+            rgba(255, 80, 80, 0.06) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        rgba(22, 6, 8, 0.92);
+}
+
+.cp-cover-preview [hidden],
+.cp-shot-thumb [hidden] {
+    display: none !important;
+}
+
+.cp-cover-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.cp-cover-preview.is-ok .cp-cover-preview-img {
+    display: block;
+}
+
+.cp-cover-preview:not(.is-ok) .cp-cover-preview-img {
+    display: none !important;
+}
+
+.cp-cover-preview.is-ok .cp-cover-preview-badge {
+    display: none !important;
+}
+
+.cp-cover-preview-badge {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.48rem;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 0 2px;
+    max-width: 100%;
+    color: rgba(180, 212, 218, 0.72);
+    user-select: none;
+    text-transform: uppercase;
+}
+
+.cp-cover-preview.is-loading .cp-cover-preview-badge {
+    color: var(--current-accent);
+    animation: cpPreviewPulse 1s ease-in-out infinite;
+}
+
+.cp-cover-preview.is-error .cp-cover-preview-badge {
+    color: #ff7b7b;
+    text-shadow: 0 0 6px rgba(255, 70, 70, 0.35);
+}
+
+.cp-preview-error-hint {
+    color: #ff8c8c;
+    margin-top: 4px;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.cp-form-shots-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cp-shot-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--current-accent), transparent 62%);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        rgba(2, 10, 14, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-shot-thumb.is-ok {
+    border-color: color-mix(in srgb, var(--current-accent), transparent 30%);
+}
+
+.cp-shot-thumb.is-error {
+    border-color: rgba(255, 92, 92, 0.68);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 80, 80, 0.06) 0px,
+            rgba(255, 80, 80, 0.06) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        rgba(22, 6, 8, 0.92);
+}
+
+.cp-shot-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.cp-shot-thumb.is-ok .cp-shot-thumb-img {
+    display: block;
+}
+
+.cp-shot-thumb:not(.is-ok) .cp-shot-thumb-img {
+    display: none !important;
+}
+
+.cp-shot-thumb.is-ok .cp-shot-thumb-state {
+    display: none !important;
+}
+
+.cp-shot-thumb-idx {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 1px 5px;
+    font-family: var(--font-display);
+    font-size: 0.56rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    color: rgba(232, 252, 255, 0.92);
+    background: rgba(2, 10, 14, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+}
+
+.cp-shot-thumb.is-error .cp-shot-thumb-idx {
+    color: #ffb0b0;
+    border-color: rgba(255, 92, 92, 0.48);
+}
+
+.cp-shot-thumb-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px;
+    text-align: center;
+}
+
+.cp-shot-thumb-badge {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    color: var(--current-accent);
+    text-transform: uppercase;
+}
+
+.cp-shot-thumb.is-loading .cp-shot-thumb-badge {
+    animation: cpPreviewPulse 1s ease-in-out infinite;
+}
+
+.cp-shot-thumb.is-error .cp-shot-thumb-badge {
+    color: #ff7b7b;
+    text-shadow: 0 0 6px rgba(255, 70, 70, 0.35);
+}
+
+.cp-shot-thumb-sub {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: rgba(255, 178, 178, 0.88);
+}
+
+@keyframes cpPreviewPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .cp-form-cover-row {
+        gap: 8px;
+    }
+
+    .cp-cover-preview {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .cp-cover-preview-badge {
+        font-size: 0.46rem;
+    }
+
+    .cp-form-shots-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .cp-shot-thumb-badge {
+        font-size: 0.55rem;
+    }
+
+    .cp-shot-thumb-sub {
+        font-size: 0.58rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cp-cover-preview.is-loading .cp-cover-preview-badge,
+    .cp-shot-thumb.is-loading .cp-shot-thumb-badge {
+        animation: none !important;
+    }
+}
+
+/* ============================================================================
+   Сворачиваемая памятка «Как получить прямую ссылку на картинку?»
+   ============================================================================ */
+
+.cp-form-media-guide {
+    margin: 2px 0 4px;
+    border: 1px dashed color-mix(in srgb, var(--current-accent), transparent 58%);
+    background: rgba(0, 6, 10, 0.62);
+    box-sizing: border-box;
+    max-width: 100%;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cp-form-media-guide[open] {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--current-accent), transparent 44%);
+    background: rgba(2, 10, 14, 0.84);
+}
+
+.cp-form-media-guide-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-display);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    color: var(--current-accent);
+    box-sizing: border-box;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.cp-form-media-guide-summary::-webkit-details-marker {
+    display: none;
+}
+
+.cp-form-media-guide-summary::before {
+    content: '[+]';
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--current-accent);
+}
+
+.cp-form-media-guide[open] .cp-form-media-guide-summary::before {
+    content: '[-]';
+}
+
+.cp-form-media-guide-summary:hover {
+    background: color-mix(in srgb, var(--current-accent), transparent 92%);
+}
+
+.cp-form-media-guide-summary:focus-visible {
+    outline: 2px solid var(--current-accent);
+    outline-offset: -2px;
+}
+
+.cp-form-media-guide-body {
+    padding: 0 11px 11px;
+    border-top: 1px solid color-mix(in srgb, var(--current-accent), transparent 82%);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    line-height: 1.48;
+    color: rgba(214, 236, 240, 0.88);
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.cp-form-media-guide-heading {
+    margin: 9px 0 5px;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.cp-form-media-guide-heading.is-ok {
+    color: var(--current-accent);
+}
+
+.cp-form-media-guide-heading.is-bad {
+    margin-top: 0;
+    color: #ff8a8a;
+}
+
+.cp-form-media-guide-list {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cp-form-media-guide-list strong {
+    color: #ecffff;
+    font-weight: 600;
+}
+
+.cp-form-media-code {
+    padding: 1px 4px;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: #d9ffff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    word-break: break-all;
+}
+
+.cp-form-media-guide-warn {
+    margin-top: 9px;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(255, 96, 96, 0.78);
+    background: rgba(42, 10, 14, 0.48);
+}
+
+.cp-form-media-guide-text,
+.cp-form-media-guide-ext {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: rgba(255, 214, 214, 0.9);
+}
+
+.cp-form-media-guide-ext {
+    margin-top: 5px;
+    color: #ffd8d8;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .cp-form-media-guide-summary {
+        padding: 8px 9px;
+        font-size: 0.62rem;
+        gap: 6px;
+    }
+
+    .cp-form-media-guide-body {
+        padding: 0 9px 9px;
+        font-size: 0.69rem;
+    }
+
+    .cp-form-media-guide-text,
+    .cp-form-media-guide-ext {
+        font-size: 0.68rem;
+    }
+}
+
+/* ============================================================================
+   Мобильная вёрстка (<=768px): модалки, компактная кнопка LINK и центрирование
+   ============================================================================ */
+
+/* Блокировка фонового скролла при открытии #community-submit-modal / #cp-detail-modal */
+html.cp-modal-open,
+body.cp-modal-open {
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+}
+
+body.cp-modal-open #main-content {
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+}
+
+/* Единая компактная кнопка копирования ссылки (в заголовках вкладок и модалках) */
+.evo-section:not(.night-mode-article) .header.header-has-share:not(.evo-article-header) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.evo-section:not(.night-mode-article) .header.header-has-share:not(.evo-article-header) h1 {
+    min-width: 0;
+}
+
+.share-link-btn,
+.cp-modal-share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto !important;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 9px !important;
+    font-size: 0.63rem !important;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    opacity: 0.84;
+    flex: 0 0 auto;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.share-link-btn:hover,
+.share-link-btn.is-copied,
+.cp-modal-share-btn:hover,
+.cp-modal-share-btn.is-copied {
+    opacity: 1;
+}
+
+.share-link-icon {
+    font-size: 0.68rem;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.share-link-btn.is-copied .fa-link::before,
+.cp-modal-share-btn.is-copied .fa-link::before {
+    content: "\f00c";
+}
+
+.header-share-btn {
+    padding: 0 8px !important;
+    height: 26px;
+    min-height: 26px;
+    font-size: 0.6rem !important;
+}
+
+.cp-modal-footer-links .cp-modal-share-btn {
+    min-width: 0;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px !important;
+    font-size: 0.66rem !important;
+    align-self: flex-start;
+}
+
+@media screen and (max-width: 768px) {
+    /* 1. Модалки #community-submit-modal и #cp-detail-modal: равные отступы, обе рамки видны, тёмный тонкий скроллбар */
+    .cp-modal-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        display: block !important;
+        padding: 8px 8px 40px !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 255, 224, 0.35) transparent;
+    }
+
+    body.red-mode .cp-modal-backdrop {
+        scrollbar-color: rgba(220, 60, 60, 0.45) transparent;
+    }
+
+    .cp-modal-backdrop::-webkit-scrollbar {
+        width: 5px;
+        height: 0;
+    }
+
+    .cp-modal-backdrop::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .cp-modal-backdrop::-webkit-scrollbar-thumb {
+        background: rgba(0, 255, 224, 0.35);
+        border-radius: 0;
+    }
+
+    .cp-modal-backdrop::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 255, 224, 0.6);
+    }
+
+    body.red-mode .cp-modal-backdrop::-webkit-scrollbar-thumb {
+        background: rgba(220, 60, 60, 0.45);
+    }
+
+    body.red-mode .cp-modal-backdrop::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 90, 90, 0.7);
+    }
+
+    .cp-modal-backdrop::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+.cp-modal-backdrop .cp-modal-panel {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 auto 32px !important;
+        overflow: visible !important;
+    }
+
+.cp-modal-backdrop .cp-modal-header,
+    .cp-modal-backdrop .cp-modal-body,
+    .cp-modal-backdrop .cp-modal-footer {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    .cp-modal-backdrop .cp-modal-header {
+        padding: 10px 10px 9px !important;
+        gap: 8px !important;
+    }
+
+.cp-modal-backdrop .cp-modal-body {
+        padding: 10px !important;
+        gap: 10px !important;
+        overflow: visible !important;
+    }
+
+    /* Компактные внутренние блоки и box-sizing в #community-submit-modal */
+    #community-submit-modal .cp-submit-tabs,
+    #community-submit-modal .cp-submit-tab,
+    #community-submit-modal .cp-submit-pane,
+    #community-submit-modal .cp-submit-form,
+    #community-submit-modal .cp-form-section,
+    #community-submit-modal .cp-form-grid,
+    #community-submit-modal .cp-form-field,
+    #community-submit-modal .cp-form-input,
+    #community-submit-modal .cp-form-textarea,
+    #community-submit-modal .cp-form-cover-row,
+    #community-submit-modal .cp-form-media-guide,
+    #community-submit-modal .cp-submit-checklist,
+    #community-submit-modal .cp-submit-template,
+    #community-submit-modal .cp-turnstile-wrap,
+    #community-submit-modal .cp-turnstile-widget,
+    #community-submit-modal .cp-form-submit-btn,
+    #community-submit-modal .cp-demo-card {
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Вкладки ФОРМА / ПРАВИЛА И ПРИМЕР в один ряд */
+    #community-submit-modal .cp-submit-tabs {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        width: 100% !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 9px !important;
+    }
+
+    #community-submit-modal .cp-submit-tab {
+        width: 100% !important;
+        min-height: 32px !important;
+        padding: 5px 6px !important;
+        font-size: 0.62rem !important;
+        letter-spacing: 0.03em !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    #community-submit-modal .cp-submit-pane.is-active,
+    #community-submit-modal .cp-submit-form {
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    #community-submit-modal .cp-form-intro {
+        padding: 8px 10px !important;
+        font-size: 0.72rem !important;
+        line-height: 1.42 !important;
+    }
+
+    #community-submit-modal .cp-form-section {
+        width: 100% !important;
+        padding: 9px 10px !important;
+        gap: 8px !important;
+    }
+
+    #community-submit-modal .cp-form-input,
+    #community-submit-modal .cp-form-textarea {
+        width: 100% !important;
+        padding: 7px 9px !important;
+        font-size: 0.76rem !important;
+    }
+
+    #community-submit-modal .cp-turnstile-wrap {
+        padding: 8px !important;
+        overflow: hidden !important;
+    }
+
+    #community-submit-modal .cp-turnstile-widget {
+        width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    #community-submit-modal .cp-form-submit-btn {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #community-submit-modal .cp-submit-checklist {
+        padding: 9px 10px 9px 24px !important;
+    }
+
+    #community-submit-modal .cp-submit-template {
+        padding: 9px 10px !important;
+    }
+
+    /* 2. Компактная кнопка копирования ссылки на мобильном */
+    .evo-section:not(.night-mode-article) .header.header-has-share:not(.evo-article-header) {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px !important;
+    }
+
+    .evo-section:not(.night-mode-article) .header.header-has-share:not(.evo-article-header) h1 {
+        flex: 1 1 auto;
+        text-align: left;
+    }
+
+    .share-link-btn {
+        width: auto !important;
+        min-width: 28px;
+        height: 28px;
+        min-height: 28px;
+        padding: 0 7px !important;
+        font-size: 0.6rem !important;
+    }
+
+    .header-share-btn:not(.is-copied),
+    #cp-share-archive-btn:not(.is-copied) {
+        width: 28px !important;
+        padding: 0 !important;
+    }
+
+    .header-share-btn:not(.is-copied) .share-btn-label,
+    #cp-share-archive-btn:not(.is-copied) .share-btn-label {
+        display: none;
+    }
+
+    .header-share-btn.is-copied .share-btn-label,
+    #cp-share-archive-btn.is-copied .share-btn-label {
+        display: inline;
+    }
+
+    .cp-modal-footer-links .cp-modal-share-btn {
+        width: auto !important;
+        min-width: 0;
+        height: 32px;
+        min-height: 32px;
+        padding: 0 11px !important;
+        font-size: 0.64rem !important;
+        align-self: flex-start;
+    }
+
+    /* 3. Вертикальное и горизонтальное центрирование #evo_main и #night_main */
+    body:has(.evo-section[data-type="main"]:not(.nav-transition-outgoing)) #main-content,
+    body:has(.evo-section[data-type="night_main"]:not(.nav-transition-outgoing)) #main-content {
+        padding: 96px 24px 52px 24px !important;
+        min-height: 100dvh;
+        box-sizing: border-box !important;
+    }
+
+    .evo-section[data-type="main"],
+    .evo-section[data-type="night_main"] {
+        min-height: calc(100dvh - 148px) !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+}
